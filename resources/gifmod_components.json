@@ -656,7 +656,30 @@
    "delegate": "ComboBox;Sources",
    "unit": "m~^3/day"
   },
-  "helptext": "Block equivalent to the GIFMod Soil block (formulas.txt h-s relation)."
+  "helptext": "Block equivalent to the GIFMod Soil block (formulas.txt h-s relation).",
+  "gifmod_formula": {
+   "type": "string",
+   "description": "GIFMod formula",
+   "default": "_frs[(f[5]-(((1/f[53])*(((_max(_min(f[9]:1):0.001)^(f[54]/(1-f[54])))-1)^(1/f[54])))*((1-_min(f[9]:1))/(0.01+1-_min(f[9]:1))))+(_mon((f[9]-1):0.05)*(_pos(f[9]-1)*f[51]/f[57])))]",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "h_s_expression": {
+   "type": "string",
+   "description": "User head-storage expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "retention_curve": {
+   "type": "string",
+   "description": "Retention curve evaluation",
+   "delegate": "ComboBox;items:GIFMod tables,Exact formula",
+   "default": "GIFMod tables",
+   "ask_user": "true",
+   "includeinoutput": "false"
+  }
  },
  "GIFMod_Pond": {
   "type": "block",
@@ -877,7 +900,22 @@
    "delegate": "ComboBox;Sources",
    "unit": "m~^3/day"
   },
-  "helptext": "Block equivalent to the GIFMod Pond block (formulas.txt h-s relation)."
+  "helptext": "Block equivalent to the GIFMod Pond block (formulas.txt h-s relation).",
+  "gifmod_formula": {
+   "type": "string",
+   "description": "GIFMod formula",
+   "default": "f[5]+(f[4]/f[2])",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "h_s_expression": {
+   "type": "string",
+   "description": "User head-storage expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  }
  },
  "GIFMod_Storage": {
   "type": "block",
@@ -1090,7 +1128,22 @@
    "delegate": "ComboBox;Sources",
    "unit": "m~^3/day"
   },
-  "helptext": "Block equivalent to the GIFMod Storage block (formulas.txt h-s relation)."
+  "helptext": "Block equivalent to the GIFMod Storage block (formulas.txt h-s relation).",
+  "gifmod_formula": {
+   "type": "string",
+   "description": "GIFMod formula",
+   "default": "f[5]+(_pos(f[4])/(f[2]*f[51]))+(_mon((f[9]-1):0.01)*(f[9]-1)*f[51]/f[57])-(f[65]/((f[9]+0.0000001)^f[66]))",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "h_s_expression": {
+   "type": "string",
+   "description": "User head-storage expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  }
  },
  "GIFMod_Catchment": {
   "type": "block",
@@ -1311,7 +1364,22 @@
    "delegate": "ComboBox;Sources",
    "unit": "m~^3/day"
   },
-  "helptext": "Block equivalent to the GIFMod Catchment block (formulas.txt h-s relation)."
+  "helptext": "Block equivalent to the GIFMod Catchment block (formulas.txt h-s relation).",
+  "gifmod_formula": {
+   "type": "string",
+   "description": "GIFMod formula",
+   "default": "f[5]+(f[4]/f[2])",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "h_s_expression": {
+   "type": "string",
+   "description": "User head-storage expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  }
  },
  "GIFMod_Darcy": {
   "type": "block",
@@ -1524,7 +1592,22 @@
    "delegate": "ComboBox;Sources",
    "unit": "m~^3/day"
   },
-  "helptext": "Block equivalent to the GIFMod Darcy block (formulas.txt h-s relation)."
+  "helptext": "Block equivalent to the GIFMod Darcy block (formulas.txt h-s relation).",
+  "gifmod_formula": {
+   "type": "string",
+   "description": "GIFMod formula",
+   "default": "f[6]+f[5]+((f[10]-f[51])/f[57])",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "h_s_expression": {
+   "type": "string",
+   "description": "User head-storage expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  }
  },
  "GIFMod_Stream": {
   "type": "block",
@@ -1745,7 +1828,22 @@
    "delegate": "ComboBox;Sources",
    "unit": "m~^3/day"
   },
-  "helptext": "Block equivalent to the GIFMod Stream block (formulas.txt h-s relation)."
+  "helptext": "Block equivalent to the GIFMod Stream block (formulas.txt h-s relation).",
+  "gifmod_formula": {
+   "type": "string",
+   "description": "GIFMod formula",
+   "default": "f[5]+(f[4]/f[2])",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "h_s_expression": {
+   "type": "string",
+   "description": "User head-storage expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  }
  },
  "GIFMod_Catchment_Catchment": {
   "type": "link",
@@ -1823,8 +1921,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-s[5]):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-e[5]):0.01)))*(((_hsd(s[1]-e[1])*_pos(s[1]-s[5]-s[62]))+(_hsd(e[1]-s[1])*_pos(e[1]-e[5]-s[62])))^(1+f[58]))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Catchment_Catchment_va": {
@@ -1901,8 +2017,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-s[5]):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-e[5]):0.01)))*(((_hsd(s[1]-e[1])*_pos(s[1]-s[5]-s[62]))+(_hsd(e[1]-s[1])*_pos(e[1]-e[5]-s[62])))^(1+f[58]))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Catchment_Catchment_up": {
@@ -1981,8 +2115,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-s[5]):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-e[5]):0.01)))*(((_hsd(s[1]-e[1])*_pos(s[1]-s[5]-s[12]))+(_hsd(e[1]-s[1])*_pos(e[1]-e[5]-s[12])))^(1+f[58]))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Catchment_Catchment_up_va": {
@@ -2059,8 +2211,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-s[5]):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-e[5]):0.01)))*(((_hsd(s[1]-e[1])*_pos(s[1]-s[5]-s[12]))+(_hsd(e[1]-s[1])*_pos(e[1]-e[5]-s[12])))^(1+f[58]))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Catchment_Darcy": {
@@ -2121,8 +2291,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Catchment_Darcy_up": {
@@ -2183,8 +2371,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Catchment_Pond": {
@@ -2263,8 +2469,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*_sqs((s[1]-e[1])/f[6])*_mon((_abs(s[1]-e[1])/f[6]):0.0001)*((_pos(s[1]-s[5]-s[62])^(1+f[58]))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Catchment_Pond_va": {
@@ -2341,8 +2565,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*_sqs((s[1]-e[1])/f[6])*_mon((_abs(s[1]-e[1])/f[6]):0.0001)*((_pos(s[1]-s[5]-s[62])^(1+f[58]))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Catchment_Pond_up": {
@@ -2394,8 +2636,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Catchment_Pond_up_va": {
@@ -2454,8 +2714,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Catchment_Soil": {
@@ -2516,8 +2794,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(f[50]*(s[1]-e[1])/f[6]*f[2])+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Catchment_Soil_up": {
@@ -2578,8 +2874,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(f[50]*(s[1]-e[1])/f[6]*f[2])+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Catchment_Storage": {
@@ -2640,8 +2954,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Catchment_Storage_up": {
@@ -2693,8 +3025,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Catchment_Stream": {
@@ -2773,8 +3123,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*_sqs((s[1]-e[1])/f[6])*_mon((_abs(s[1]-e[1])/f[6]):0.0001)*((_pos(s[1]-s[5]-s[62])^(1+f[58]))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Catchment_Stream_va": {
@@ -2851,8 +3219,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*_sqs((s[1]-e[1])/f[6])*_mon((_abs(s[1]-e[1])/f[6]):0.0001)*((_pos(s[1]-s[5]-s[62])^(1+f[58]))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Catchment_Stream_up": {
@@ -2904,8 +3290,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Catchment_Stream_up_va": {
@@ -2964,8 +3368,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Darcy_Catchment": {
@@ -3026,8 +3448,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Darcy_Catchment_up": {
@@ -3088,8 +3528,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Darcy_Darcy": {
@@ -3150,8 +3608,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Darcy_Darcy_up": {
@@ -3203,8 +3679,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Darcy_Pond": {
@@ -3265,8 +3759,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Darcy_Pond_up": {
@@ -3318,8 +3830,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Darcy_Soil": {
@@ -3380,8 +3910,34 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(_frs[(f[50]*(_max(_min(f[9]:1):0)^e[56])*((1-((1-(_max(_min(f[9]:1):0)^(1/e[55])))^e[55]))^2))]*(s[1]-e[1])/f[6]*f[2])+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "retention_curve": {
+   "type": "string",
+   "description": "Retention curve evaluation",
+   "delegate": "ComboBox;items:GIFMod tables,Exact formula",
+   "default": "GIFMod tables",
+   "ask_user": "true",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Darcy_Soil_up": {
@@ -3442,8 +3998,34 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(_frs[(f[50]*(_max(_min(f[9]:1):0)^e[56])*((1-((1-(_max(_min(f[9]:1):0)^(1/e[55])))^e[55]))^2))]*(s[1]-e[1])/f[6]*f[2])+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "retention_curve": {
+   "type": "string",
+   "description": "Retention curve evaluation",
+   "delegate": "ComboBox;items:GIFMod tables,Exact formula",
+   "default": "GIFMod tables",
+   "ask_user": "true",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Darcy_Stream": {
@@ -3495,8 +4077,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Darcy_Stream_up": {
@@ -3557,8 +4157,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Pond_Catchment": {
@@ -3610,8 +4228,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Pond_Catchment_va": {
@@ -3670,8 +4306,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Pond_Catchment_up": {
@@ -3750,8 +4404,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(-f[85])/f[56]*_sqs((e[1]-s[1])/f[6])*_mon((_abs(e[1]-s[1])/f[6]):0.0001)*((_pos(e[1]-e[5]-e[62])^(1+f[58]))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Pond_Catchment_up_va": {
@@ -3828,8 +4500,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(-f[85])/f[56]*_sqs((e[1]-s[1])/f[6])*_mon((_abs(e[1]-s[1])/f[6]):0.0001)*((_pos(e[1]-e[5]-e[62])^(1+f[58]))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Pond_Darcy": {
@@ -3881,8 +4571,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Pond_Darcy_up": {
@@ -3943,8 +4651,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Pond_Pond": {
@@ -4023,8 +4749,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-_max(s[5]:f[60])):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-_max(e[5]:f[60])):0.01)))*(((_pos(s[1]-_max(s[5]:f[60])-s[62])+_pos(e[1]-_max(e[5]:f[60])-s[62]))/2)^1.66667)",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Pond_Pond_va": {
@@ -4101,8 +4845,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-_max(s[5]:f[60])):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-_max(e[5]:f[60])):0.01)))*(((_pos(s[1]-_max(s[5]:f[60])-s[62])+_pos(e[1]-_max(e[5]:f[60])-s[62]))/2)^1.66667)",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Pond_Pond_up": {
@@ -4181,8 +4943,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-_max(s[5]:f[60])):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-_max(e[5]:f[60])):0.01)))*(((_pos(s[1]-_max(s[5]:f[60])-s[62])+_pos(e[1]-_max(e[5]:f[60])-s[62]))/2)^1.66667)",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Pond_Pond_up_va": {
@@ -4259,8 +5039,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-_max(s[5]:f[60])):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-_max(e[5]:f[60])):0.01)))*(((_pos(s[1]-_max(s[5]:f[60])-s[62])+_pos(e[1]-_max(e[5]:f[60])-s[62]))/2)^1.66667)",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Pond_Soil": {
@@ -4339,8 +5137,34 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0.5*(_frs[(f[50]*(_max(_min(f[9]:1):0)^f[56])*((1-((1-(_max(_min(f[9]:1):0)^(1/f[55])))^f[55]))^2))]+(f[50]))*(s[1]-e[1])/f[6]*f[2]+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "retention_curve": {
+   "type": "string",
+   "description": "Retention curve evaluation",
+   "delegate": "ComboBox;items:GIFMod tables,Exact formula",
+   "default": "GIFMod tables",
+   "ask_user": "true",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond_Soil_up": {
@@ -4392,8 +5216,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Pond_Storage": {
@@ -4454,8 +5296,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Pond_Storage_up": {
@@ -4516,8 +5376,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Pond_Stream": {
@@ -4596,8 +5474,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-_max(s[5]:f[60])):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-_max(e[5]:f[60])):0.01)))*(((_pos(s[1]-_max(s[5]:f[60]))+_pos(e[1]-_max(e[5]:f[60])))/2)^1.66667)",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Pond_Stream_up": {
@@ -4676,8 +5572,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-_max(s[5]:f[60])):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-_max(e[5]:f[60])):0.01)))*(((_pos(s[1]-_max(s[5]:f[60]))+_pos(e[1]-_max(e[5]:f[60])))/2)^1.66667)",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Soil_Catchment": {
@@ -4729,8 +5643,34 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(_frs[(s[50]*(_max(_min(s[9]:1):0)^s[56])*((1-((1-(_max(_min(s[9]:1):0)^(1/s[55])))^s[55]))^2))]*(s[1]-e[1])/f[6]*f[2])+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "retention_curve": {
+   "type": "string",
+   "description": "Retention curve evaluation",
+   "delegate": "ComboBox;items:GIFMod tables,Exact formula",
+   "default": "GIFMod tables",
+   "ask_user": "true",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Soil_Catchment_up": {
@@ -4791,8 +5731,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "-(f[50]*(s[1]-e[1])/f[6]*f[2])+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Soil_Darcy": {
@@ -4853,8 +5811,34 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(_frs[(f[50]*(_max(_min(f[9]:1):0)^s[56])*((1-((1-(_max(_min(f[9]:1):0)^(1/s[55])))^s[55]))^2))]*(s[1]-e[1])/f[6]*f[2])+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "retention_curve": {
+   "type": "string",
+   "description": "Retention curve evaluation",
+   "delegate": "ComboBox;items:GIFMod tables,Exact formula",
+   "default": "GIFMod tables",
+   "ask_user": "true",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Soil_Darcy_up": {
@@ -4915,8 +5899,34 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(_frs[(f[50]*(_max(_min(f[9]:1):0)^s[56])*((1-((1-(_max(_min(f[9]:1):0)^(1/s[55])))^s[55]))^2))]*(s[1]-e[1])/f[6]*f[2])+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "retention_curve": {
+   "type": "string",
+   "description": "Retention curve evaluation",
+   "delegate": "ComboBox;items:GIFMod tables,Exact formula",
+   "default": "GIFMod tables",
+   "ask_user": "true",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Soil_Pond": {
@@ -4968,8 +5978,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Soil_Pond_up": {
@@ -5048,8 +6076,34 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0.5*(_frs[(-f[50]*(_max(_min(f[9]:1):0)^f[56])*((1-((1-(_max(_min(f[9]:1):0)^(1/f[55])))^f[55]))^2))]-(f[50]))*(e[1]-s[1])/f[6]*f[2]+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "retention_curve": {
+   "type": "string",
+   "description": "Retention curve evaluation",
+   "delegate": "ComboBox;items:GIFMod tables,Exact formula",
+   "default": "GIFMod tables",
+   "ask_user": "true",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Soil_Soil": {
@@ -5128,8 +6182,34 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(_frs[(f[50]*(_max(_min(f[9]:1):0)^f[56])*((1-((1-(_max(_min(f[9]:1):0)^(1/f[55])))^f[55]))^2)/f[6]*f[2])]*(s[1]-e[1]))+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "retention_curve": {
+   "type": "string",
+   "description": "Retention curve evaluation",
+   "delegate": "ComboBox;items:GIFMod tables,Exact formula",
+   "default": "GIFMod tables",
+   "ask_user": "true",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Soil_Soil_up": {
@@ -5208,8 +6288,34 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(_frs[(f[50]*(_max(_min(f[9]:1):0)^f[56])*((1-((1-(_max(_min(f[9]:1):0)^(1/f[55])))^f[55]))^2)/f[6]*f[2])]*(s[1]-e[1]))+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "retention_curve": {
+   "type": "string",
+   "description": "Retention curve evaluation",
+   "delegate": "ComboBox;items:GIFMod tables,Exact formula",
+   "default": "GIFMod tables",
+   "ask_user": "true",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Soil_Storage": {
@@ -5288,8 +6394,34 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(_frs[(f[50]*(_max(_min(f[9]:1):0)^f[56])*((1-((1-(_max(_min(f[9]:1):0)^(1/f[55])))^f[55]))^2))]*(_pos(s[1]-_max(e[1]:s[5]))-_pos(e[1]-s[1]))/f[6]*f[2])+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "retention_curve": {
+   "type": "string",
+   "description": "Retention curve evaluation",
+   "delegate": "ComboBox;items:GIFMod tables,Exact formula",
+   "default": "GIFMod tables",
+   "ask_user": "true",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Soil_Storage_up": {
@@ -5368,8 +6500,34 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(_frs[(f[50]*(_max(_min(f[9]:1):0)^f[56])*((1-((1-(_max(_min(f[9]:1):0)^(1/f[55])))^f[55]))^2))]*(s[1]-e[1])/f[6]*f[2])+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "retention_curve": {
+   "type": "string",
+   "description": "Retention curve evaluation",
+   "delegate": "ComboBox;items:GIFMod tables,Exact formula",
+   "default": "GIFMod tables",
+   "ask_user": "true",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Storage_Catchment": {
@@ -5421,8 +6579,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Storage_Catchment_up": {
@@ -5483,8 +6659,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Storage_Pond": {
@@ -5545,8 +6739,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Storage_Pond_up": {
@@ -5607,8 +6819,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Storage_Soil": {
@@ -5687,8 +6917,34 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(_frs[(f[50]*(_max(_min(f[9]:1):0)^f[56])*((1-((1-(_max(_min(f[9]:1):0)^(1/f[55])))^f[55]))^2))]*(s[1]-e[1])/f[6]*f[2])+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "retention_curve": {
+   "type": "string",
+   "description": "Retention curve evaluation",
+   "delegate": "ComboBox;items:GIFMod tables,Exact formula",
+   "default": "GIFMod tables",
+   "ask_user": "true",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Storage_Soil_up": {
@@ -5767,8 +7023,34 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(_frs[((-f[50])*(_max(_min(f[9]:1):0)^f[56])*((1-((1-(_max(_min(f[9]:1):0)^(1/f[55])))^f[55]))^2))]*(_pos(e[1]-_max(s[1]:e[5]))-_pos(s[1]-e[1]))/f[6]*f[2])+(((e[13]+s[13])/2*(s[10]-e[10])/f[6]*f[2]*(_pos(s[51]-s[10])+_pos(e[51]-e[10]))/2))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "retention_curve": {
+   "type": "string",
+   "description": "Retention curve evaluation",
+   "delegate": "ComboBox;items:GIFMod tables,Exact formula",
+   "default": "GIFMod tables",
+   "ask_user": "true",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Storage_Storage": {
@@ -5829,8 +7111,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Storage_Storage_va": {
@@ -5898,8 +7198,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Storage_Storage_up": {
@@ -5960,8 +7278,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Storage_Storage_up_va": {
@@ -6029,8 +7365,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Stream_Catchment": {
@@ -6082,8 +7436,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Stream_Catchment_va": {
@@ -6142,8 +7514,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Stream_Catchment_up": {
@@ -6222,8 +7612,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(-f[85])/f[56]*_sqs((e[1]-s[1])/f[6])*_mon((_abs(s[1]-e[1])/f[6]):0.0001)*((_pos(e[1]-e[5]-e[62])^(1+f[58]))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Stream_Catchment_up_va": {
@@ -6300,8 +7708,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(-f[85])/f[56]*_sqs((e[1]-s[1])/f[6])*_mon((_abs(s[1]-e[1])/f[6]):0.0001)*((_pos(e[1]-e[5]-e[62])^(1+f[58]))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Stream_Darcy": {
@@ -6362,8 +7788,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Stream_Darcy_up": {
@@ -6415,8 +7859,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "0",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Stream_Pond": {
@@ -6495,8 +7957,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-_max(s[5]:f[60])):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-_max(e[5]:f[60])):0.01)))*(((_pos(s[1]-_max(s[5]:f[60]))+_pos(e[1]-_max(e[5]:f[60])))/2)^1.66667)",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Stream_Pond_va": {
@@ -6573,8 +8053,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-_max(s[5]:f[60])):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-_max(e[5]:f[60])):0.01)))*(((_pos(s[1]-_max(s[5]:f[60]))+_pos(e[1]-_max(e[5]:f[60])))/2)^1.66667)",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Stream_Pond_up": {
@@ -6653,8 +8151,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-_max(s[5]:f[60])):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-_max(e[5]:f[60])):0.01)))*(((_pos(s[1]-_max(s[5]:f[60]))+_pos(e[1]-_max(e[5]:f[60])))/2)^1.66667)",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Stream_Pond_up_va": {
@@ -6731,8 +8247,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-_max(s[5]:f[60])):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-_max(e[5]:f[60])):0.01)))*(((_pos(s[1]-_max(s[5]:f[60]))+_pos(e[1]-_max(e[5]:f[60])))/2)^1.66667)",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Stream_Stream": {
@@ -6811,8 +8345,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-_max(s[5]:f[60])):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-_max(e[5]:f[60])):0.01)))*(((_pos(s[1]-_max(s[5]:f[60]))+_pos(e[1]-_max(e[5]:f[60])))/2)^1.66667)",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Stream_Stream_va": {
@@ -6889,8 +8441,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-_max(s[5]:f[60])):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-_max(e[5]:f[60])):0.01)))*(((_pos(s[1]-_max(s[5]:f[60]))+_pos(e[1]-_max(e[5]:f[60])))/2)^1.66667)",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Stream_Stream_up": {
@@ -6969,8 +8539,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-_max(s[5]:f[60])):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-_max(e[5]:f[60])):0.01)))*(((_pos(s[1]-_max(s[5]:f[60]))+_pos(e[1]-_max(e[5]:f[60])))/2)^1.66667)",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Stream_Stream_up_va": {
@@ -7047,8 +8635,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[1]-e[1])/f[6]):0.001)*_mon((s[1]-_max(s[5]:f[60])):0.01))-(_sq2(_pos((e[1]-s[1])/f[6]):0.001)*_mon((e[1]-_max(e[5]:f[60])):0.01)))*(((_pos(s[1]-_max(s[5]:f[60]))+_pos(e[1]-_max(e[5]:f[60])))/2)^1.66667)",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Darcy_connector": {
@@ -7102,8 +8708,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[50]*(s[1]-e[1])/f[6]*f[2]",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Pipe_connector": {
@@ -7184,8 +8808,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(f[52]^2.63)*23760*f[67]*_ply(_max(((e[1]-f[61])/f[52]):((s[1]-f[60])/f[52])))*_mo1(((((_pos(s[1]-_max(e[1]:f[61]))/f[6])^0.54))-(((_pos(e[1]-_max(s[1]:f[60]))/f[6])^0.54))):0.001)",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Normal_Flow_connector": {
@@ -7257,8 +8899,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "f[85]/f[56]*((_sq2(_pos((s[5]-e[5])/f[6]):0.001)*_mon((s[1]-s[5]):0.01))-(_sq2(_pos((e[5]-s[5])/f[6]):0.001)*_mon((e[1]-e[5]):0.01)))*(((_pos(s[1]-s[5])+_pos(e[1]-e[5]))/2)^(1+f[58])",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  },
  "GIFMod_Rating_Curve_connector": {
@@ -7330,8 +8990,26 @@
   },
   "gifmod_formula": {
    "type": "string",
+   "description": "GIFMod formula",
    "default": "(_hsd(s[1]-e[1])*f[62]*(_pos(s[1]-f[64])^f[63]))-(_hsd(e[1]-s[1])*f[62]*(_pos(e[1]-f[64])^f[63]))",
-   "ask_user": "false"
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "flow_expression": {
+   "type": "string",
+   "description": "User flow expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
+  },
+  "area_expression": {
+   "type": "string",
+   "description": "User interface area expression (GIFMod syntax)",
+   "default": "",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "String"
   }
  }
 }

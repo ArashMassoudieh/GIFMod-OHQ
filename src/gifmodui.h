@@ -34,6 +34,12 @@ bool IsGIFModSourceType(const std::string &ohqType);
 QString ResolveConnectorType(System *sys, const std::string &src, const std::string &dst,
                              bool constantArea, QString *why);
 
+// Imports a legacy .GIFM file: writes an OHQ script into a temporary folder
+// and converted time series into "<name>_files" next to the .GIFM. Returns
+// the script's path, or "" with *error set.
+QString ImportLegacy(const QString &gifm, const QString &resourceDir, QStringList *notes,
+                     QString *error, const QString &experiment = QString());
+
 // Run-time pass on the copy of the system that is about to be solved:
 // re-picks the pair type (z0 may have changed since the connector was drawn)
 // and fills parameters, area and length that are 0 from the blocks, as GIFMod

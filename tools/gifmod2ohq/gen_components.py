@@ -146,6 +146,29 @@ def expression(desc, expr, out=True, unit=None):
     return q
 
 
+def string_field(desc, default='', ask=True):
+    q = {'type': 'string', 'description': desc, 'default': default,
+         'ask_user': 'true' if ask else 'false', 'includeinoutput': 'false'}
+    if ask:
+        q['delegate'] = 'String'
+    return q
+
+
+def add_gifmod_fields(d, formula, user_field, user_desc, area_field=False):
+    """Fields the GIFMod app reads when it prepares a run (src/gifmodui.cpp):
+    the GIFMod formula behind the type, the user's own expression in GIFMod
+    syntax (empty = use the formula), and for formulas with GIFMod lookup
+    tables (_frs) whether to reproduce the tables or use the exact formula."""
+    d['gifmod_formula'] = string_field('GIFMod formula', formula, ask=False)
+    d[user_field] = string_field(user_desc)
+    if area_field:
+        d['area_expression'] = string_field('User interface area expression (GIFMod syntax)')
+    if '_frs' in formula:
+        d['retention_curve'] = {'type': 'string', 'description': 'Retention curve evaluation',
+                                'delegate': 'ComboBox;items:GIFMod tables,Exact formula',
+                                'default': 'GIFMod tables', 'ask_user': 'true', 'includeinoutput': 'false'}
+
+
 def make_block(btype, F):
     em = gexpr.Emitter(block_mapper(btype), 'block')
     head = em.emit(gexpr.parse(F['h-s'][btype]))
@@ -185,6 +208,7 @@ def make_block(btype, F):
                               'ask_user': 'true', 'delegate': 'ComboBox;Sources', 'unit': 'm~^3/day'}
         d['Storage']['inflow'] = 'inflow,Precipitation,Evapotranspiration'
     d['helptext'] = 'Block equivalent to the GIFMod %s block (formulas.txt h-s relation).' % btype
+    add_gifmod_fields(d, F['h-s'][btype], 'h_s_expression', 'User head-storage expression (GIFMod syntax)')
     return d
 
 
@@ -216,7 +240,7 @@ def make_link(name, desc, expr, src=None, dst=None, area_expr=None, pipe=False):
     # (Medium.cpp setzero/outflow_corr_factor); OHQ's equivalent is applylimit.
     d['flow']['applylimit'] = 'true'
     d['color'] = {'type': 'string', 'default': '0,0,0'}
-    d['gifmod_formula'] = {'type': 'string', 'default': expr, 'ask_user': 'false'}
+    add_gifmod_fields(d, expr, 'flow_expression', 'User flow expression (GIFMod syntax)', area_field=True)
     return d
 
 

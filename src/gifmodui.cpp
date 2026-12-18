@@ -1,6 +1,13 @@
 #include "gifmodui.h"
 
 #include "System.h"
+#include "gexpr.h"
+#include "legacy.h"
+
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QTextStream>
 
 #include <QRegularExpression>
 #include <cmath>
@@ -16,7 +23,7 @@ namespace {
 const char *kBlockTypes[] = {"Soil", "Pond", "Storage", "Catchment", "Darcy", "Stream"};
 
 // Parameters a connector inherits from its blocks when left at 0
-// (flow_params slots 0-7 share names with the block's soil parameters).
+// (flow_params slotNames 0-7 share names with the block's soil parameters).
 const char *kInherited[] = {"ks", "theta_s", "theta_r", "vg_alpha", "vg_n", "vg_m",
                             "lambda", "storativity"};
 
@@ -60,7 +67,7 @@ bool Retype(System *sys, Link *l, const string &type)
     if (!l->SetQuantities(sys, type))
         return false;
     for (const auto &kv : keep)
-        if (l->HasQuantity(kv.first) && kv.first != "flow" && kv.first != "area_expression")
+        if (l->HasQuantity(kv.first) && kv.first != "flow" && kv.first != "gifmod_formula")
             l->SetProperty(kv.first, kv.second, true, false);
     return true;
 }
@@ -70,6 +77,191 @@ bool IsPairType(const string &t)
     static const QRegularExpression re(
         "^GIFMod_(Soil|Pond|Storage|Catchment|Darcy|Stream)_(Soil|Pond|Storage|Catchment|Darcy|Stream)(_up)?(_va)?$");
     return re.match(QString::fromStdString(t)).hasMatch();
+}
+
+// ---------------------------------------------------------------------------
+// GIFMod formulas (gifmod_formula), user expressions in GIFMod syntax and
+// GIFMod's smoothed lookup tables (_frs), turned into OHQ expressions from the
+// values the objects have now, so a model stays editable in the app.
+
+// fs_params / flow_params slot -> quantity name (gen_components.py)
+const std::map<int, string> kBlockSlots = {
+    {0, "ks"}, {1, "theta_s"}, {2, "theta_r"}, {3, "vg_alpha"}, {4, "vg_n"}, {5, "vg_m"},
+    {6, "lambda"}, {7, "storativity"}, {12, "depression_storage"}, {15, "storage_epsilon"},
+    {16, "storage_n"}};
+const std::map<int, string> kLinkSlots = {
+    {0, "ks"}, {1, "theta_s"}, {2, "theta_r"}, {3, "vg_alpha"}, {4, "vg_n"}, {5, "vg_m"},
+    {6, "lambda"}, {7, "storativity"}, {8, "flow_exponent"}, {10, "z1"}, {11, "z2"},
+    {12, "rating_curve_coeff"}, {13, "rating_curve_power"}, {14, "rating_curve_datum"},
+    {17, "pipe_c"}, {35, "width"}};
+
+string StringProp(Object *o, const string &q)
+{
+    if (!o->HasQuantity(q))
+        return string();
+    return QString::fromStdString(o->Variable(q)->GetProperty()).trimmed().toStdString();
+}
+
+string BlockCode(int c)
+{
+    static const std::map<int, string> names = {
+        {1, "head"}, {2, "area"}, {3, "volume"}, {4, "Storage"}, {5, "bottom_elevation"},
+        {9, "Se"}, {10, "theta"}, {13, "vapor_diffusion"}, {14, "bulk_density"}};
+    auto it = names.find(c);
+    if (it != names.end()) return it->second;
+    if (c == 6) return "(volume/area)";
+    if (c == 7 || c == 12) return "0";
+    if (c >= 50 && c < 100 && kBlockSlots.count(c - 50)) return kBlockSlots.at(c - 50);
+    throw gexpr::Unsupported("block code f[" + std::to_string(c) + "]");
+}
+
+// CMBBlock::get_val for codes inside lookup tables; se < -1e9 means "use the block's own".
+double BlockValue(Object *b, int code, double se)
+{
+    switch (code) {
+    case 2: return Val(b, "area");
+    case 3: return Val(b, "volume");
+    case 4: return Val(b, "Storage");
+    case 5: return Val(b, "bottom_elevation");
+    case 6: return Val(b, "area") != 0 ? Val(b, "volume") / Val(b, "area") : 0;
+    case 9: return se;
+    case 10: return se * (Val(b, "theta_s") - Val(b, "theta_r")) + Val(b, "theta_r");
+    case 13: return Val(b, "vapor_diffusion");
+    case 14: return Val(b, "bulk_density");
+    }
+    if (code >= 50 && code < 100 && kBlockSlots.count(code - 50))
+        return Val(b, kBlockSlots.at(code - 50));
+    throw gexpr::Unsupported("block code " + std::to_string(code) + " in a lookup table");
+}
+
+bool UseTables(Object *o)
+{
+    return StringProp(o, "retention_curve") != "Exact formula";
+}
+
+bool SetExpressionOf(Object *o, const string &q, const string &expr)
+{
+    Quan *v = o->Variable(q);
+    if (!v) return false;
+    v->SetType(Quan::_type::expression);
+    return v->SetExpression(expr);
+}
+
+// Returns a note when the object got a GIFMod-derived expression or failed to.
+QString ApplyBlockFormula(Object *b)
+{
+    if (!b->HasQuantity("gifmod_formula") || !b->HasQuantity("head"))
+        return QString();
+    const string user = StringProp(b, "h_s_expression");
+    const string formula = user.empty() ? StringProp(b, "gifmod_formula") : user;
+    const bool tables = UseTables(b) && formula.find("_frs") != string::npos;
+    if (user.empty() && !tables)
+        return QString();   // the type's own head expression is already right
+    try
+    {
+        gexpr::Emitter::FrsHandler frs;
+        if (tables)
+            frs = [b](const gexpr::Term &inner) {
+                auto f = [&](double se, double z0) {
+                    return gexpr::eval(inner, [&](char, int c) {
+                        return c == 5 ? z0 : BlockValue(b, c, se);
+                    }, true);
+                };
+                std::vector<double> xs, y0, y1, y;
+                gexpr::smoothedTable([&](double se) { return f(se, 0.0); }, 1e-16, 2.0, xs, y0);
+                gexpr::smoothedTable([&](double se) { return f(se, 1.0); }, 1e-16, 2.0, xs, y1);
+                bool additive = y0.size() == y1.size();
+                for (size_t i = 0; additive && i < y0.size(); i++)
+                    additive = std::fabs(y0[i] + 1 - y1[i]) < 1e-9;
+                if (additive)
+                    return "(bottom_elevation+" + gexpr::rampExpression("Se", xs, y0) + ")";
+                gexpr::smoothedTable([&](double se) { return f(se, Val(b, "bottom_elevation")); }, 1e-16, 2.0, xs, y);
+                return gexpr::rampExpression("Se", xs, y);
+            };
+        gexpr::Emitter em([](char, const string &x) { return BlockCode(std::atoi(x.c_str())); }, true, frs);
+        const string head = em.translate(*gexpr::parse(formula));
+        if (!SetExpressionOf(b, "head", head))
+            return QString("%1: could not use head expression").arg(QString::fromStdString(b->GetName()));
+        return user.empty() ? QString() : QString("%1: user head expression %2").arg(QString::fromStdString(b->GetName()), QString::fromStdString(user));
+    }
+    catch (const std::exception &e)
+    {
+        return QString("%1: %2").arg(QString::fromStdString(b->GetName()), e.what());
+    }
+}
+
+QString ApplyLinkFormula(Link *l, Object *src, Object *dst)
+{
+    if (!l->HasQuantity("gifmod_formula"))
+        return QString();
+    const string user = StringProp(l, "flow_expression");
+    const string userArea = StringProp(l, "area_expression");
+    const string formula = user.empty() ? StringProp(l, "gifmod_formula") : user;
+    const bool tables = UseTables(l) && formula.find("_frs") != string::npos;
+    if (user.empty() && userArea.empty() && !tables)
+        return QString();
+    std::map<int, string> slotNames = kLinkSlots;
+    if (formula.find("f[85]") != string::npos || formula.find("f[58]") != string::npos)
+        slotNames[6] = "n_manning";
+    if (l->HasQuantity("diameter"))
+        slotNames[2] = "diameter";
+    auto mapper = [&](char kind, const string &x) -> string {
+        const int c = std::atoi(x.c_str());
+        if (kind == 's' || kind == 'e')
+        {
+            const string b = BlockCode(c);
+            if (b == "0") return "0";
+            if (b[0] == '(') return string("(volume.") + kind + "/area." + kind + ")";
+            return b + "." + kind;
+        }
+        if (c == 2) return "area";
+        if (c == 6) return "length";
+        if (c == 9) return "Se";
+        if (c >= 50 && c < 100 && slotNames.count(c - 50) && l->HasQuantity(slotNames.at(c - 50)))
+            return slotNames.at(c - 50);
+        throw gexpr::Unsupported("connector code f[" + std::to_string(c) + "]");
+    };
+    try
+    {
+        gexpr::Emitter::FrsHandler frs;
+        if (tables)
+            frs = [&](const gexpr::Term &inner) {
+                std::vector<double> xs, ys;
+                gexpr::smoothedTable([&](double se) {
+                    return gexpr::eval(inner, [&](char kind, int c) -> double {
+                        if (kind == 'f')
+                        {
+                            if (c == 9) return se;
+                            if (c == 2) return Val(l, "area");
+                            if (c == 6) return Val(l, "length");
+                            if (c >= 50 && c < 100 && slotNames.count(c - 50)) return Val(l, slotNames.at(c - 50));
+                            throw gexpr::Unsupported("connector code " + std::to_string(c) + " in a lookup table");
+                        }
+                        return BlockValue(kind == 's' ? src : dst, c, se);
+                    }, false);
+                }, -0.3, 1.3, xs, ys);
+                return gexpr::rampExpression("Se", xs, ys);
+            };
+        if (!user.empty() || tables)
+        {
+            const string flow = gexpr::Emitter(mapper, false, frs).translate(*gexpr::parse(formula));
+            if (!SetExpressionOf(l, "flow", flow))
+                return QString("%1: could not use flow expression").arg(QString::fromStdString(l->GetName()));
+        }
+        if (!userArea.empty())
+        {
+            const string area = gexpr::Emitter(mapper, false).translate(*gexpr::parse(userArea));
+            if (!SetExpressionOf(l, "area", area))
+                return QString("%1: could not use area expression").arg(QString::fromStdString(l->GetName()));
+        }
+        if (!user.empty() || !userArea.empty())
+            return QString("%1: user expression").arg(QString::fromStdString(l->GetName()));
+        return QString();
+    }
+    catch (const std::exception &e)
+    {
+        return QString("%1: %2").arg(QString::fromStdString(l->GetName()), e.what());
+    }
 }
 
 } // namespace
@@ -130,18 +322,62 @@ QString ResolveConnectorType(System *sys, const string &src, const string &dst,
     return QString();
 }
 
+QString ImportLegacy(const QString &gifm, const QString &resourceDir, QStringList *notes,
+                     QString *error, const QString &experiment)
+{
+    const QJsonObject model = legacy::ReadGifm(gifm, error);
+    if (model.isEmpty())
+        return QString();
+    const QFileInfo fi(gifm);
+    QDir dir(fi.absolutePath());
+    const QString files = fi.completeBaseName() + "_files";
+    if (!dir.exists(files) && !dir.mkdir(files))
+    {
+        if (error) *error = QObject::tr("cannot create folder %1 next to the model").arg(files);
+        return QString();
+    }
+    legacy::ImportResult r;
+    if (!legacy::ToScript(model, fi.absolutePath(), dir.absoluteFilePath(files), resourceDir, experiment, &r, error))
+        return QString();
+    if (notes)
+    {
+        *notes << QObject::tr("Imported GIFMod model '%1' (experiment '%2')").arg(fi.fileName(), r.experiment);
+        for (const QString &w : r.warnings) *notes << QObject::tr("Import: %1").arg(w);
+    }
+    QDir tmp(QDir::temp().absoluteFilePath("gifmod-import"));
+    tmp.mkpath(".");
+    const QString script = tmp.absoluteFilePath(fi.completeBaseName() + ".ohq");
+    QFile f(script);
+    if (!f.open(QIODevice::WriteOnly | QIODevice::Text))
+    {
+        if (error) *error = QObject::tr("cannot write %1").arg(script);
+        return QString();
+    }
+    QTextStream(&f) << r.script;
+    return script;
+}
+
 QStringList PrepareForRun(System *sys)
 {
     QStringList notes;
+    for (unsigned int i = 0; i < sys->BlockCount(); i++)
+    {
+        const QString n = ApplyBlockFormula(sys->block(i));
+        if (!n.isEmpty()) notes << n;
+    }
     for (unsigned int i = 0; i < sys->LinksCount(); i++)
     {
         Link *l = sys->link(i);
-        if (!IsPairType(l->GetType()))
-            continue;
         if (l->s_Block_No() >= sys->BlockCount() || l->e_Block_No() >= sys->BlockCount())
             continue;
         Block *a = sys->block(l->s_Block_No());
         Block *b = sys->block(l->e_Block_No());
+        if (!IsPairType(l->GetType()))
+        {   // Darcy, pipe, normal-flow, rating-curve and user connectors
+            const QString n = ApplyLinkFormula(l, a, b);
+            if (!n.isEmpty()) notes << n;
+            continue;
+        }
         const QString ta = BaseBlockType(a->GetType());
         const QString tb = BaseBlockType(b->GetType());
 
@@ -198,6 +434,10 @@ QStringList PrepareForRun(System *sys)
             else if (tb == "Soil" && Val(b, "area") != 0) d = Val(b, "volume") / Val(b, "area") / 2;
             if (d != 0) Set(l, "length", d);
         }
+
+        // 4. GIFMod formulas: user expressions and lookup tables.
+        const QString n = ApplyLinkFormula(l, a, b);
+        if (!n.isEmpty()) notes << n;
     }
     return notes;
 }

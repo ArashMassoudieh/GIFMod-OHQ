@@ -2,35 +2,59 @@
 //   ohq_run <model.ohq|model.json> <template_dir> <settings.json> [options]
 //   --gifmod-prepare     apply the GIFMod app's run pass (GIFModApp/gifmodui.cpp)
 //   --save-json <file>   write the loaded model as OpenHydroQual JSON and stop
+//   A .GIFM model is imported first (src/legacy.cpp); the script is written
+//   next to it as <name>.imported.ohq. --experiment <name> picks the experiment.
 #include "System.h"
 #include "Script.h"
 #include <QCoreApplication>
 #include <QFileInfo>
 #include <iostream>
 #include "gifmodui.h"
+#include "legacy.h"
+#include <QDir>
+#include <QFile>
+#include <QTextStream>
 int main(int argc, char *argv[])
 {
     QCoreApplication a(argc, argv);
     if (argc < 4) { std::cerr << "usage: ohq_run model template_dir settings.json [--gifmod-prepare] [--save-json f]\n"; return 2; }
-    bool prepare = false; std::string savejson;
+    bool prepare = false; std::string savejson, experiment;
     for (int i = 4; i < argc; i++)
     {
         std::string s = argv[i];
         if (s == "--gifmod-prepare") prepare = true;
         else if (s == "--save-json" && i + 1 < argc) savejson = argv[++i];
+        else if (s == "--experiment" && i + 1 < argc) experiment = argv[++i];
+    }
+    std::string model = argv[1];
+    if (QFileInfo(argv[1]).suffix().toLower() == "gifm")
+    {
+        QString err;
+        const QJsonObject m = legacy::ReadGifm(argv[1], &err);
+        legacy::ImportResult r;
+        const QString dir = QFileInfo(argv[1]).absolutePath();
+        if (m.isEmpty() || !legacy::ToScript(m, dir, dir, argv[2], QString::fromStdString(experiment), &r, &err))
+        { std::cerr << "import failed: " << err.toStdString() << "\n"; return 1; }
+        for (const QString &w : r.warnings) std::cerr << "warning: " << w.toStdString() << "\n";
+        model = (dir + "/" + QFileInfo(argv[1]).completeBaseName() + ".imported.ohq").toStdString();
+        QFile f(QString::fromStdString(model));
+        f.open(QIODevice::WriteOnly | QIODevice::Text);
+        QTextStream(&f) << r.script;
+        f.close();
+        prepare = true;
     }
     System *system = new System();
     system->SetDefaultTemplatePath(std::string(argv[2]) + "/");
-    system->SetWorkingFolder(QFileInfo(QString::fromStdString(argv[1])).canonicalPath().toStdString() + "/");
-    if (QFileInfo(argv[1]).suffix().toLower() == "json")
+    system->SetWorkingFolder(QFileInfo(QString::fromStdString(model)).canonicalPath().toStdString() + "/");
+    if (QFileInfo(QString::fromStdString(model)).suffix().toLower() == "json")
     {
         system->GetQuanTemplate(std::string(argv[2]) + "/main_components.json");
         system->ReadSystemSettingsTemplate(argv[3]);
-        if (!system->LoadfromJson(QString::fromStdString(argv[1]))) { std::cerr << "could not load json\n"; return 1; }
+        if (!system->LoadfromJson(QString::fromStdString(model))) { std::cerr << "could not load json\n"; return 1; }
     }
     else
     {
-        Script scr(argv[1], system);
+        Script scr(model, system);
         system->CreateFromScript(scr, argv[3]);
     }
     system->SetSilent(true);
