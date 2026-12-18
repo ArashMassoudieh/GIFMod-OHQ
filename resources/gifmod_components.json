@@ -408,7 +408,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -418,7 +418,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -459,7 +459,7 @@
    "flow": "flow",
    "inflow": "inflow,Evapotranspiration",
    "includeinoutput": "true",
-   "description": "Water storage (S)",
+   "description": "Water storage",
    "ask_user": "true",
    "delegate": "UnitBox",
    "unit": "m~^3",
@@ -467,7 +467,7 @@
   },
   "inflow": {
    "type": "timeseries",
-   "description": "Inflow",
+   "description": "Inflow time series",
    "ask_user": "true",
    "delegate": "Browser",
    "includeinoutput": "true",
@@ -475,7 +475,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Bottom area (A)",
+   "description": "Bottom area",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -485,7 +485,7 @@
   },
   "volume": {
    "type": "value",
-   "description": "Volume (V)",
+   "description": "Volume",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -495,7 +495,7 @@
   },
   "bottom_elevation": {
    "type": "value",
-   "description": "Bottom elevation (z0)",
+   "description": "Bottom elevation",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -533,7 +533,7 @@
   },
   "ks": {
    "type": "value",
-   "description": "Saturated hydraulic conductivity",
+   "description": "Saturated hydraulic conductivity (ks)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -543,7 +543,7 @@
   },
   "theta_s": {
    "type": "value",
-   "description": "Saturated moisture content",
+   "description": "Saturated moisture content (θs)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -552,7 +552,7 @@
   },
   "theta_r": {
    "type": "value",
-   "description": "Residual moisture content",
+   "description": "Residual moisture content (θr)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -561,7 +561,7 @@
   },
   "vg_alpha": {
    "type": "value",
-   "description": "van Genuchten alpha",
+   "description": "Van-Genuchten α parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -571,7 +571,7 @@
   },
   "vg_n": {
    "type": "value",
-   "description": "van Genuchten n",
+   "description": "Van-Genuchten n parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -580,7 +580,7 @@
   },
   "vg_m": {
    "type": "value",
-   "description": "van Genuchten m",
+   "description": "Van-Genuchten m parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -589,7 +589,7 @@
   },
   "lambda": {
    "type": "value",
-   "description": "Pore connectivity (lambda)",
+   "description": "Van-Genuchten λ parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -666,7 +666,7 @@
   },
   "h_s_expression": {
    "type": "string",
-   "description": "User head-storage expression (GIFMod syntax)",
+   "description": "Head-storage relationship",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -695,7 +695,7 @@
    "flow": "flow",
    "inflow": "inflow,Precipitation,Evapotranspiration",
    "includeinoutput": "true",
-   "description": "Water storage (S)",
+   "description": "Water storage",
    "ask_user": "true",
    "delegate": "UnitBox",
    "unit": "m~^3",
@@ -703,7 +703,7 @@
   },
   "inflow": {
    "type": "timeseries",
-   "description": "Inflow",
+   "description": "Inflow time series",
    "ask_user": "true",
    "delegate": "Browser",
    "includeinoutput": "true",
@@ -711,7 +711,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Bottom area (A)",
+   "description": "Bottom area",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -721,7 +721,7 @@
   },
   "volume": {
    "type": "value",
-   "description": "Volume (V)",
+   "description": "Volume",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -731,7 +731,7 @@
   },
   "bottom_elevation": {
    "type": "value",
-   "description": "Bottom elevation (z0)",
+   "description": "Bottom elevation",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -769,7 +769,7 @@
   },
   "ks": {
    "type": "value",
-   "description": "Saturated hydraulic conductivity",
+   "description": "Saturated hydraulic conductivity (ks)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -779,7 +779,7 @@
   },
   "theta_s": {
    "type": "value",
-   "description": "Saturated moisture content",
+   "description": "Saturated moisture content (θs)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -788,7 +788,7 @@
   },
   "theta_r": {
    "type": "value",
-   "description": "Residual moisture content",
+   "description": "Residual moisture content (θr)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -797,7 +797,7 @@
   },
   "vg_alpha": {
    "type": "value",
-   "description": "van Genuchten alpha",
+   "description": "Van-Genuchten α parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -807,7 +807,7 @@
   },
   "vg_n": {
    "type": "value",
-   "description": "van Genuchten n",
+   "description": "Van-Genuchten n parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -816,7 +816,7 @@
   },
   "vg_m": {
    "type": "value",
-   "description": "van Genuchten m",
+   "description": "Van-Genuchten m parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -825,7 +825,7 @@
   },
   "lambda": {
    "type": "value",
-   "description": "Pore connectivity (lambda)",
+   "description": "Van-Genuchten λ parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -910,7 +910,7 @@
   },
   "h_s_expression": {
    "type": "string",
-   "description": "User head-storage expression (GIFMod syntax)",
+   "description": "Head-storage relationship",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -931,7 +931,7 @@
    "flow": "flow",
    "inflow": "inflow,Evapotranspiration",
    "includeinoutput": "true",
-   "description": "Water storage (S)",
+   "description": "Water storage",
    "ask_user": "true",
    "delegate": "UnitBox",
    "unit": "m~^3",
@@ -939,7 +939,7 @@
   },
   "inflow": {
    "type": "timeseries",
-   "description": "Inflow",
+   "description": "Inflow time series",
    "ask_user": "true",
    "delegate": "Browser",
    "includeinoutput": "true",
@@ -947,7 +947,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Bottom area (A)",
+   "description": "Bottom area",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -957,7 +957,7 @@
   },
   "volume": {
    "type": "value",
-   "description": "Volume (V)",
+   "description": "Volume",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -967,7 +967,7 @@
   },
   "bottom_elevation": {
    "type": "value",
-   "description": "Bottom elevation (z0)",
+   "description": "Bottom elevation",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1005,7 +1005,7 @@
   },
   "ks": {
    "type": "value",
-   "description": "Saturated hydraulic conductivity",
+   "description": "Saturated hydraulic conductivity (ks)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1015,7 +1015,7 @@
   },
   "theta_s": {
    "type": "value",
-   "description": "Saturated moisture content",
+   "description": "Saturated moisture content (θs)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1024,7 +1024,7 @@
   },
   "theta_r": {
    "type": "value",
-   "description": "Residual moisture content",
+   "description": "Residual moisture content (θr)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1033,7 +1033,7 @@
   },
   "vg_alpha": {
    "type": "value",
-   "description": "van Genuchten alpha",
+   "description": "Van-Genuchten α parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1043,7 +1043,7 @@
   },
   "vg_n": {
    "type": "value",
-   "description": "van Genuchten n",
+   "description": "Van-Genuchten n parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1052,7 +1052,7 @@
   },
   "vg_m": {
    "type": "value",
-   "description": "van Genuchten m",
+   "description": "Van-Genuchten m parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1061,7 +1061,7 @@
   },
   "lambda": {
    "type": "value",
-   "description": "Pore connectivity (lambda)",
+   "description": "Van-Genuchten λ parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1138,7 +1138,7 @@
   },
   "h_s_expression": {
    "type": "string",
-   "description": "User head-storage expression (GIFMod syntax)",
+   "description": "Head-storage relationship",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -1159,7 +1159,7 @@
    "flow": "flow",
    "inflow": "inflow,Precipitation,Evapotranspiration",
    "includeinoutput": "true",
-   "description": "Water storage (S)",
+   "description": "Water storage",
    "ask_user": "true",
    "delegate": "UnitBox",
    "unit": "m~^3",
@@ -1167,7 +1167,7 @@
   },
   "inflow": {
    "type": "timeseries",
-   "description": "Inflow",
+   "description": "Inflow time series",
    "ask_user": "true",
    "delegate": "Browser",
    "includeinoutput": "true",
@@ -1175,7 +1175,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Bottom area (A)",
+   "description": "Bottom area",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1185,7 +1185,7 @@
   },
   "volume": {
    "type": "value",
-   "description": "Volume (V)",
+   "description": "Volume",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1195,7 +1195,7 @@
   },
   "bottom_elevation": {
    "type": "value",
-   "description": "Bottom elevation (z0)",
+   "description": "Bottom elevation",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1233,7 +1233,7 @@
   },
   "ks": {
    "type": "value",
-   "description": "Saturated hydraulic conductivity",
+   "description": "Saturated hydraulic conductivity (ks)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1243,7 +1243,7 @@
   },
   "theta_s": {
    "type": "value",
-   "description": "Saturated moisture content",
+   "description": "Saturated moisture content (θs)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1252,7 +1252,7 @@
   },
   "theta_r": {
    "type": "value",
-   "description": "Residual moisture content",
+   "description": "Residual moisture content (θr)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1261,7 +1261,7 @@
   },
   "vg_alpha": {
    "type": "value",
-   "description": "van Genuchten alpha",
+   "description": "Van-Genuchten α parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1271,7 +1271,7 @@
   },
   "vg_n": {
    "type": "value",
-   "description": "van Genuchten n",
+   "description": "Van-Genuchten n parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1280,7 +1280,7 @@
   },
   "vg_m": {
    "type": "value",
-   "description": "van Genuchten m",
+   "description": "Van-Genuchten m parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1289,7 +1289,7 @@
   },
   "lambda": {
    "type": "value",
-   "description": "Pore connectivity (lambda)",
+   "description": "Van-Genuchten λ parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1374,7 +1374,7 @@
   },
   "h_s_expression": {
    "type": "string",
-   "description": "User head-storage expression (GIFMod syntax)",
+   "description": "Head-storage relationship",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -1395,7 +1395,7 @@
    "flow": "flow",
    "inflow": "inflow,Evapotranspiration",
    "includeinoutput": "true",
-   "description": "Water storage (S)",
+   "description": "Water storage",
    "ask_user": "true",
    "delegate": "UnitBox",
    "unit": "m~^3",
@@ -1403,7 +1403,7 @@
   },
   "inflow": {
    "type": "timeseries",
-   "description": "Inflow",
+   "description": "Inflow time series",
    "ask_user": "true",
    "delegate": "Browser",
    "includeinoutput": "true",
@@ -1411,7 +1411,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Bottom area (A)",
+   "description": "Bottom area",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1421,7 +1421,7 @@
   },
   "volume": {
    "type": "value",
-   "description": "Volume (V)",
+   "description": "Volume",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1431,7 +1431,7 @@
   },
   "bottom_elevation": {
    "type": "value",
-   "description": "Bottom elevation (z0)",
+   "description": "Bottom elevation",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1469,7 +1469,7 @@
   },
   "ks": {
    "type": "value",
-   "description": "Saturated hydraulic conductivity",
+   "description": "Saturated hydraulic conductivity (ks)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1479,7 +1479,7 @@
   },
   "theta_s": {
    "type": "value",
-   "description": "Saturated moisture content",
+   "description": "Saturated moisture content (θs)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1488,7 +1488,7 @@
   },
   "theta_r": {
    "type": "value",
-   "description": "Residual moisture content",
+   "description": "Residual moisture content (θr)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1497,7 +1497,7 @@
   },
   "vg_alpha": {
    "type": "value",
-   "description": "van Genuchten alpha",
+   "description": "Van-Genuchten α parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1507,7 +1507,7 @@
   },
   "vg_n": {
    "type": "value",
-   "description": "van Genuchten n",
+   "description": "Van-Genuchten n parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1516,7 +1516,7 @@
   },
   "vg_m": {
    "type": "value",
-   "description": "van Genuchten m",
+   "description": "Van-Genuchten m parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1525,7 +1525,7 @@
   },
   "lambda": {
    "type": "value",
-   "description": "Pore connectivity (lambda)",
+   "description": "Van-Genuchten λ parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1602,7 +1602,7 @@
   },
   "h_s_expression": {
    "type": "string",
-   "description": "User head-storage expression (GIFMod syntax)",
+   "description": "Head-storage relationship",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -1623,7 +1623,7 @@
    "flow": "flow",
    "inflow": "inflow,Precipitation,Evapotranspiration",
    "includeinoutput": "true",
-   "description": "Water storage (S)",
+   "description": "Water storage",
    "ask_user": "true",
    "delegate": "UnitBox",
    "unit": "m~^3",
@@ -1631,7 +1631,7 @@
   },
   "inflow": {
    "type": "timeseries",
-   "description": "Inflow",
+   "description": "Inflow time series",
    "ask_user": "true",
    "delegate": "Browser",
    "includeinoutput": "true",
@@ -1639,7 +1639,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Bottom area (A)",
+   "description": "Bottom area",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1649,7 +1649,7 @@
   },
   "volume": {
    "type": "value",
-   "description": "Volume (V)",
+   "description": "Volume",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1659,7 +1659,7 @@
   },
   "bottom_elevation": {
    "type": "value",
-   "description": "Bottom elevation (z0)",
+   "description": "Bottom elevation",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1697,7 +1697,7 @@
   },
   "ks": {
    "type": "value",
-   "description": "Saturated hydraulic conductivity",
+   "description": "Saturated hydraulic conductivity (ks)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1707,7 +1707,7 @@
   },
   "theta_s": {
    "type": "value",
-   "description": "Saturated moisture content",
+   "description": "Saturated moisture content (θs)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1716,7 +1716,7 @@
   },
   "theta_r": {
    "type": "value",
-   "description": "Residual moisture content",
+   "description": "Residual moisture content (θr)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1725,7 +1725,7 @@
   },
   "vg_alpha": {
    "type": "value",
-   "description": "van Genuchten alpha",
+   "description": "Van-Genuchten α parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1735,7 +1735,7 @@
   },
   "vg_n": {
    "type": "value",
-   "description": "van Genuchten n",
+   "description": "Van-Genuchten n parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1744,7 +1744,7 @@
   },
   "vg_m": {
    "type": "value",
-   "description": "van Genuchten m",
+   "description": "Van-Genuchten m parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1753,7 +1753,7 @@
   },
   "lambda": {
    "type": "value",
-   "description": "Pore connectivity (lambda)",
+   "description": "Van-Genuchten λ parameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1838,7 +1838,7 @@
   },
   "h_s_expression": {
    "type": "string",
-   "description": "User head-storage expression (GIFMod syntax)",
+   "description": "Head-storage relationship",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -1854,7 +1854,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -1864,7 +1864,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1881,7 +1881,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1890,7 +1890,7 @@
   },
   "flow_exponent": {
    "type": "value",
-   "description": "flow exponent",
+   "description": "Flow exponent",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1899,7 +1899,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1928,7 +1928,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -1936,7 +1936,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -1952,7 +1952,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((0.5*(width))*(((head.s)-(bottom_elevation.s))+((head.e)-(bottom_elevation.e))))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -1960,7 +1960,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -1977,7 +1977,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1986,7 +1986,7 @@
   },
   "flow_exponent": {
    "type": "value",
-   "description": "flow exponent",
+   "description": "Flow exponent",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -1995,7 +1995,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -2024,7 +2024,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2032,7 +2032,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2048,7 +2048,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -2058,7 +2058,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -2075,7 +2075,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -2084,7 +2084,7 @@
   },
   "flow_exponent": {
    "type": "value",
-   "description": "flow exponent",
+   "description": "Flow exponent",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -2093,7 +2093,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -2122,7 +2122,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2130,7 +2130,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2146,7 +2146,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((0.5*(width))*(((head.s)-(bottom_elevation.s))+((head.e)-(bottom_elevation.e))))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -2154,7 +2154,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -2171,7 +2171,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -2180,7 +2180,7 @@
   },
   "flow_exponent": {
    "type": "value",
-   "description": "flow exponent",
+   "description": "Flow exponent",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -2189,7 +2189,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -2218,7 +2218,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2226,7 +2226,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2242,7 +2242,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -2252,7 +2252,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -2298,7 +2298,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2306,7 +2306,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2322,7 +2322,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -2332,7 +2332,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -2378,7 +2378,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2386,7 +2386,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2402,7 +2402,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -2412,7 +2412,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -2429,7 +2429,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -2438,7 +2438,7 @@
   },
   "flow_exponent": {
    "type": "value",
-   "description": "flow exponent",
+   "description": "Flow exponent",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -2447,7 +2447,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -2476,7 +2476,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2484,7 +2484,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2500,7 +2500,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((width)*((head.s)-(bottom_elevation.s)))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -2508,7 +2508,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -2525,7 +2525,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -2534,7 +2534,7 @@
   },
   "flow_exponent": {
    "type": "value",
-   "description": "flow exponent",
+   "description": "Flow exponent",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -2543,7 +2543,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -2572,7 +2572,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2580,7 +2580,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2596,7 +2596,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -2606,7 +2606,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -2643,7 +2643,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2651,7 +2651,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2667,7 +2667,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((width)*((head.s)-(bottom_elevation.s)))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -2675,7 +2675,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -2692,7 +2692,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -2721,7 +2721,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2729,7 +2729,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2745,7 +2745,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -2755,7 +2755,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -2801,7 +2801,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2809,7 +2809,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2825,7 +2825,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -2835,7 +2835,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -2881,7 +2881,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2889,7 +2889,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2905,7 +2905,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -2915,7 +2915,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -2961,7 +2961,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2969,7 +2969,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -2985,7 +2985,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -2995,7 +2995,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -3032,7 +3032,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3040,7 +3040,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3056,7 +3056,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -3066,7 +3066,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -3083,7 +3083,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -3092,7 +3092,7 @@
   },
   "flow_exponent": {
    "type": "value",
-   "description": "flow exponent",
+   "description": "Flow exponent",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -3101,7 +3101,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -3130,7 +3130,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3138,7 +3138,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3154,7 +3154,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((width)*((head.s)-(bottom_elevation.s)))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -3162,7 +3162,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -3179,7 +3179,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -3188,7 +3188,7 @@
   },
   "flow_exponent": {
    "type": "value",
-   "description": "flow exponent",
+   "description": "Flow exponent",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -3197,7 +3197,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -3226,7 +3226,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3234,7 +3234,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3250,7 +3250,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -3260,7 +3260,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -3297,7 +3297,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3305,7 +3305,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3321,7 +3321,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((width)*((head.s)-(bottom_elevation.s)))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -3329,7 +3329,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -3346,7 +3346,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -3375,7 +3375,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3383,7 +3383,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3399,7 +3399,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -3409,7 +3409,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -3455,7 +3455,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3463,7 +3463,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3479,7 +3479,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -3489,7 +3489,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -3535,7 +3535,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3543,7 +3543,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3559,7 +3559,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -3569,7 +3569,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -3615,7 +3615,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3623,7 +3623,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3639,7 +3639,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -3649,7 +3649,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -3686,7 +3686,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3694,7 +3694,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3710,7 +3710,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -3720,7 +3720,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -3766,7 +3766,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3774,7 +3774,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3790,7 +3790,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -3800,7 +3800,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -3837,7 +3837,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3845,7 +3845,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3861,7 +3861,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -3871,7 +3871,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -3917,7 +3917,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3925,7 +3925,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -3949,7 +3949,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -3959,7 +3959,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -4005,7 +4005,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4013,7 +4013,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4037,7 +4037,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -4047,7 +4047,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -4084,7 +4084,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4092,7 +4092,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4108,7 +4108,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -4118,7 +4118,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -4164,7 +4164,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4172,7 +4172,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4188,7 +4188,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -4198,7 +4198,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -4235,7 +4235,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4243,7 +4243,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4259,7 +4259,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((width)*((head.e)-(bottom_elevation.e)))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -4267,7 +4267,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -4284,7 +4284,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -4313,7 +4313,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4321,7 +4321,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4337,7 +4337,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -4347,7 +4347,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -4364,7 +4364,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -4373,7 +4373,7 @@
   },
   "flow_exponent": {
    "type": "value",
-   "description": "flow exponent",
+   "description": "Flow exponent",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -4382,7 +4382,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -4411,7 +4411,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4419,7 +4419,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4435,7 +4435,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((width)*((head.e)-(bottom_elevation.e)))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -4443,7 +4443,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -4460,7 +4460,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -4469,7 +4469,7 @@
   },
   "flow_exponent": {
    "type": "value",
-   "description": "flow exponent",
+   "description": "Flow exponent",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -4478,7 +4478,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -4507,7 +4507,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4515,7 +4515,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4531,7 +4531,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -4541,7 +4541,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -4578,7 +4578,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4586,7 +4586,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4602,7 +4602,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -4612,7 +4612,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -4658,7 +4658,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4666,7 +4666,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4682,7 +4682,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -4692,7 +4692,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -4709,7 +4709,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -4727,7 +4727,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -4756,7 +4756,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4764,7 +4764,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4780,7 +4780,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((0.5*(width))*(_pos(((head.s)-_max((bottom_elevation.s);(z1))))+_pos(((head.e)-_max((bottom_elevation.e);(z1))))))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -4788,7 +4788,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -4805,7 +4805,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -4823,7 +4823,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -4852,7 +4852,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4860,7 +4860,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4876,7 +4876,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -4886,7 +4886,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -4903,7 +4903,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -4921,7 +4921,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -4950,7 +4950,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4958,7 +4958,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -4974,7 +4974,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((0.5*(width))*(_pos(((head.s)-_max((bottom_elevation.s);(z1))))+_pos(((head.e)-_max((bottom_elevation.e);(z1))))))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -4982,7 +4982,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -4999,7 +4999,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -5017,7 +5017,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -5046,7 +5046,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5054,7 +5054,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5070,7 +5070,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -5080,7 +5080,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -5144,7 +5144,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5152,7 +5152,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5176,7 +5176,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -5186,7 +5186,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -5223,7 +5223,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5231,7 +5231,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5247,7 +5247,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -5257,7 +5257,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -5303,7 +5303,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5311,7 +5311,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5327,7 +5327,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -5337,7 +5337,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -5383,7 +5383,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5391,7 +5391,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5407,7 +5407,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -5417,7 +5417,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -5434,7 +5434,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -5452,7 +5452,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -5481,7 +5481,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5489,7 +5489,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5505,7 +5505,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -5515,7 +5515,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -5532,7 +5532,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -5550,7 +5550,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -5579,7 +5579,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5587,7 +5587,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5603,7 +5603,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -5613,7 +5613,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -5650,7 +5650,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5658,7 +5658,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5682,7 +5682,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -5692,7 +5692,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -5738,7 +5738,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5746,7 +5746,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5762,7 +5762,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -5772,7 +5772,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -5818,7 +5818,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5826,7 +5826,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5850,7 +5850,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -5860,7 +5860,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -5906,7 +5906,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5914,7 +5914,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5938,7 +5938,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -5948,7 +5948,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -5985,7 +5985,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -5993,7 +5993,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6009,7 +6009,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -6019,7 +6019,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -6083,7 +6083,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6091,7 +6091,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6115,7 +6115,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -6125,7 +6125,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -6189,7 +6189,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6197,7 +6197,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6221,7 +6221,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -6231,7 +6231,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -6295,7 +6295,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6303,7 +6303,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6327,7 +6327,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -6337,7 +6337,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -6401,7 +6401,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6409,7 +6409,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6433,7 +6433,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -6443,7 +6443,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -6507,7 +6507,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6515,7 +6515,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6539,7 +6539,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -6549,7 +6549,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -6586,7 +6586,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6594,7 +6594,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6610,7 +6610,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -6620,7 +6620,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -6666,7 +6666,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6674,7 +6674,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6690,7 +6690,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -6700,7 +6700,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -6746,7 +6746,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6754,7 +6754,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6770,7 +6770,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -6780,7 +6780,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -6826,7 +6826,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6834,7 +6834,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6850,7 +6850,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -6860,7 +6860,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -6924,7 +6924,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6932,7 +6932,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -6956,7 +6956,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -6966,7 +6966,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -7030,7 +7030,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7038,7 +7038,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7062,7 +7062,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -7072,7 +7072,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -7118,7 +7118,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7126,7 +7126,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7142,7 +7142,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((0.5*(width))*(((Storage.s)/((area.s)*(theta_s.s)))+((Storage.e)/((area.e)*(theta_s.e)))))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -7150,7 +7150,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -7176,7 +7176,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -7205,7 +7205,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7213,7 +7213,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7229,7 +7229,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -7239,7 +7239,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -7285,7 +7285,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7293,7 +7293,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7309,7 +7309,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((0.5*(width))*(((Storage.s)/((area.s)*(theta_s.s)))+((Storage.e)/((area.e)*(theta_s.e)))))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -7317,7 +7317,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -7343,7 +7343,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -7372,7 +7372,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7380,7 +7380,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7396,7 +7396,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -7406,7 +7406,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -7443,7 +7443,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7451,7 +7451,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7467,7 +7467,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((width)*((head.e)-(bottom_elevation.e)))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -7475,7 +7475,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -7492,7 +7492,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -7521,7 +7521,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7529,7 +7529,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7545,7 +7545,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -7555,7 +7555,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -7572,7 +7572,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -7581,7 +7581,7 @@
   },
   "flow_exponent": {
    "type": "value",
-   "description": "flow exponent",
+   "description": "Flow exponent",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -7590,7 +7590,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -7619,7 +7619,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7627,7 +7627,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7643,7 +7643,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((width)*((head.e)-(bottom_elevation.e)))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -7651,7 +7651,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -7668,7 +7668,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -7677,7 +7677,7 @@
   },
   "flow_exponent": {
    "type": "value",
-   "description": "flow exponent",
+   "description": "Flow exponent",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -7686,7 +7686,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -7715,7 +7715,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7723,7 +7723,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7739,7 +7739,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -7749,7 +7749,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -7795,7 +7795,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7803,7 +7803,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7819,7 +7819,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -7829,7 +7829,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -7866,7 +7866,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7874,7 +7874,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7890,7 +7890,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -7900,7 +7900,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -7917,7 +7917,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -7935,7 +7935,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -7964,7 +7964,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7972,7 +7972,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -7988,7 +7988,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((width)*_pos(((head.s)-_max((bottom_elevation.s);(z1)))))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -7996,7 +7996,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -8013,7 +8013,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8031,7 +8031,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8060,7 +8060,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8068,7 +8068,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8084,7 +8084,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -8094,7 +8094,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -8111,7 +8111,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8129,7 +8129,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8158,7 +8158,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8166,7 +8166,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8182,7 +8182,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((width)*_pos(((head.s)-_max((bottom_elevation.s);(z1)))))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -8190,7 +8190,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -8207,7 +8207,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8225,7 +8225,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8254,7 +8254,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8262,7 +8262,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8278,7 +8278,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -8288,7 +8288,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -8305,7 +8305,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8323,7 +8323,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8352,7 +8352,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8360,7 +8360,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8376,7 +8376,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((0.5*(width))*(_pos(((head.s)-_max((bottom_elevation.s);(z1))))+_pos(((head.e)-_max((bottom_elevation.e);(z1))))))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -8384,7 +8384,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -8401,7 +8401,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8419,7 +8419,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8448,7 +8448,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8456,7 +8456,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8472,7 +8472,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -8482,7 +8482,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -8499,7 +8499,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8517,7 +8517,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8546,7 +8546,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8554,7 +8554,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8570,7 +8570,7 @@
   },
   "area": {
    "type": "expression",
-   "description": "Interface area",
+   "description": "Interface/cross sectional area",
    "expression": "((0.5*(width))*(_pos(((head.s)-_max((bottom_elevation.s);(z1))))+_pos(((head.e)-_max((bottom_elevation.e);(z1))))))",
    "ask_user": "false",
    "includeinoutput": "true",
@@ -8578,7 +8578,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -8595,7 +8595,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8613,7 +8613,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8642,7 +8642,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8650,7 +8650,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8666,7 +8666,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -8676,7 +8676,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -8715,7 +8715,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8723,7 +8723,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8739,7 +8739,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -8749,7 +8749,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -8759,7 +8759,7 @@
   },
   "diameter": {
    "type": "value",
-   "description": "diameter",
+   "description": "Diameter",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8786,7 +8786,7 @@
   },
   "pipe_c": {
    "type": "value",
-   "description": "pipe c",
+   "description": "Pipe coefficient (C)",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8815,7 +8815,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8823,7 +8823,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8839,7 +8839,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -8849,7 +8849,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -8859,7 +8859,7 @@
   },
   "n_manning": {
    "type": "value",
-   "description": "n manning",
+   "description": "Manning's roughness coefficient",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8868,7 +8868,7 @@
   },
   "flow_exponent": {
    "type": "value",
-   "description": "flow exponent",
+   "description": "Flow exponent",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8877,7 +8877,7 @@
   },
   "width": {
    "type": "value",
-   "description": "width",
+   "description": "Width",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "ValueBox",
@@ -8906,7 +8906,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8914,7 +8914,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -8930,7 +8930,7 @@
   },
   "area": {
    "type": "value",
-   "description": "Interface / cross-sectional area",
+   "description": "Interface/cross sectional area",
    "ask_user": "true",
    "includeinoutput": "true",
    "delegate": "UnitBox",
@@ -8940,7 +8940,7 @@
   },
   "length": {
    "type": "value",
-   "description": "Length (d)",
+   "description": "Length",
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "UnitBox",
@@ -8997,7 +8997,7 @@
   },
   "flow_expression": {
    "type": "string",
-   "description": "User flow expression (GIFMod syntax)",
+   "description": "Flow expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",
@@ -9005,7 +9005,7 @@
   },
   "area_expression": {
    "type": "string",
-   "description": "User interface area expression (GIFMod syntax)",
+   "description": "Area expression",
    "default": "",
    "ask_user": "true",
    "includeinoutput": "false",

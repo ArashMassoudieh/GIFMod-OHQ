@@ -13,7 +13,7 @@ OpenHydroQual.
 | `resources/gifmod_components.json` | GIFMod's governing equations as an ordinary OHQ plugin. This file is the source of truth: edit it by hand like any OHQ template. |
 | `resources/Icons/` | GIFMod icons |
 | `src/` | App entry point and GIFMod rules (connector type choice, connector defaults inherited from blocks) |
-| `tools/gifmod2ohq/` | Python converter from legacy GIFMod models to OHQ scripts, and the generator that bootstrapped `gifmod_components.json` from GIFMod's `formulas.txt` |
+| `tools/gifmod2ohq/` | Python converter from legacy GIFMod models to OHQ scripts, and the generator that bootstrapped `gifmod_components.json` from GIFMod's `formulas.txt`. The JSON has since been edited by hand (GIFMod labels, for example), so do not regenerate it over those edits. |
 | `tools/ohq_run/` | Command-line runner used by the regression tests |
 
 ## Build (Linux)
