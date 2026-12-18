@@ -20,11 +20,12 @@ int main(int argc, char *argv[])
     QApplication::setApplicationName("GIFMod");
     a.setWindowIcon(QIcon(QString::fromStdString(RESOURCE_DIRECTORY) + "/Icons/GIFMod_template.png"));
 
-    QString file, shot;
+    QString file, shot, saveas;
     const QStringList args = a.arguments();
     for (int i = 1; i < args.size(); i++)
     {
         if (args[i] == "--screenshot" && i + 1 < args.size()) shot = args[++i];
+        else if (args[i] == "--save-as" && i + 1 < args.size()) saveas = args[++i];
         else file = args[i];
     }
 
@@ -40,6 +41,10 @@ int main(int argc, char *argv[])
     if (!file.isEmpty())
         w.OpenModelFile(QFileInfo(file).absoluteFilePath());
 
+    if (!saveas.isEmpty())
+    {   // used by the test scripts: open, save as .GIFM, quit
+        return w.SaveLegacyModel(QFileInfo(saveas).absoluteFilePath()) ? 0 : 1;
+    }
     if (!shot.isEmpty())
     {   // used by the test scripts to check the look of the app without a display
         for (int k = 0; k < 50; k++) { a.processEvents(); QThread::msleep(20); }

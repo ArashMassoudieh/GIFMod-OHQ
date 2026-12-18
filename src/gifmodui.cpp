@@ -343,6 +343,7 @@ QString ImportLegacy(const QString &gifm, const QString &resourceDir, QStringLis
         *notes << QObject::tr("Imported GIFMod model '%1' (experiment '%2')").arg(fi.fileName(), r.experiment);
         for (const QString &w : r.warnings) *notes << QObject::tr("Import: %1").arg(w);
     }
+    SetLegacySource(fi.absoluteFilePath(), r.experiment);
     QDir tmp(QDir::temp().absoluteFilePath("gifmod-import"));
     tmp.mkpath(".");
     const QString script = tmp.absoluteFilePath(fi.completeBaseName() + ".ohq");
@@ -354,6 +355,42 @@ QString ImportLegacy(const QString &gifm, const QString &resourceDir, QStringLis
     }
     QTextStream(&f) << r.script;
     return script;
+}
+
+namespace {
+QString g_legacySource, g_legacyExperiment;
+}
+
+void SetLegacySource(const QString &gifm, const QString &experiment)
+{
+    g_legacySource = gifm;
+    g_legacyExperiment = experiment;
+}
+
+QString LegacySource() { return g_legacySource; }
+
+bool SaveLegacy(System *sys, const QString &path, const QString &resourceDir,
+                QStringList *notes, QString *error)
+{
+    // Write to a temporary file first: the source may be the file being replaced.
+    const QString tmp = path + ".saving";
+    QStringList warnings;
+    QString source = g_legacySource;
+    if (!source.isEmpty() && !QFileInfo::exists(source)) source.clear();
+    if (!legacy::WriteGifm(sys, tmp, source, resourceDir, g_legacyExperiment, &warnings, error))
+    {
+        QFile::remove(tmp);
+        return false;
+    }
+    QFile::remove(path);
+    if (!QFile::rename(tmp, path))
+    {
+        if (error) *error = QObject::tr("cannot write %1").arg(path);
+        return false;
+    }
+    if (notes) for (const QString &w : warnings) *notes << QObject::tr("Save: %1").arg(w);
+    g_legacySource = QFileInfo(path).absoluteFilePath();
+    return true;
 }
 
 QStringList PrepareForRun(System *sys)

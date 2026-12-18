@@ -847,6 +847,32 @@ QString LinkGifmodType(const QString &ohqType)
     return "Default";
 }
 
+// What GIFMod gives an object that has no stored properties (its defaults).
+Values DefaultBlockValues(const QString &type, const QString &sub, const PropList &plist, const QString &experiment)
+{
+    Block b;
+    b.g = GObject(QJsonObject{{"GUI", "Block"}, {"Type", type}, {"SubType", sub}}, plist, experiment);
+    b.type = type;
+    b.build();
+    Values v{{"area", Num(b.A)}, {"volume", Num(b.V)}, {"bottom_elevation", Num(b.z0)}, {"Storage", Num(b.S)},
+             {"vapor_diffusion", Num(b.vapor)}, {"bulk_density", Num(b.bd)}};
+    for (const auto &[slot, q] : kBlockParams) v[q] = Num(b.fs[slot]);
+    return v;
+}
+
+Values DefaultLinkValues(const QString &type, const QString &sub, const PropList &plist, const QString &experiment)
+{
+    Connector c;
+    c.g = GObject(QJsonObject{{"GUI", "Connector"}, {"Type", type}, {"SubType", sub}}, plist, experiment);
+    c.type = type;
+    c.build();
+    Values v{{"area", Num(c.A)}, {"length", Num(c.d)}};
+    for (const auto &[slot, q] : kLinkParams) v[q] = Num(c.fp[slot]);
+    v["n_manning"] = Num(c.fp[6]);
+    v["diameter"] = Num(c.fp[2]);
+    return v;
+}
+
 } // namespace
 
 bool WriteGifm(System *sys, const QString &path, const QString &original,
@@ -944,7 +970,10 @@ bool WriteGifm(System *sys, const QString &path, const QString &original,
         }
         else
         {
-            item["GUI"] = "Block"; item["Name"] = name; item["Type"] = type; item["SubType"] = type;
+            // GIFMod's own subtypes: soils have texture classes, of which only
+            // "Userdefined" takes every parameter from the user.
+            item["GUI"] = "Block"; item["Name"] = name; item["Type"] = type;
+            item["SubType"] = type == "Soil" ? QString("Userdefined") : type;
             item["Connector Names"] = QStringList(); item["Constituent Initial Conditions"] = QStringList();
             item["Nutrient Half Saturation Constants"] = QStringList(); item["Particle Initial Conditions"] = QStringList();
         }
@@ -958,13 +987,15 @@ bool WriteGifm(System *sys, const QString &path, const QString &original,
         cur << GVal{"x", Num(D(now, "x")), true, D(now, "x")} << GVal{"y", Num(D(now, "y")), true, D(now, "y")};
         QList<GVal> before;
         const bool haveBase = exists && baseBlocks.count(name);
+        if (!haveBase)
+            before = BlockCodes(type, DefaultBlockValues(type, item.value("SubType").toString(), plist, experiment));
         if (haveBase)
         {
             before = BlockCodes(type, baseBlocks[name]);
             before << GVal{"x", Num(D(baseBlocks[name], "x")), true, D(baseBlocks[name], "x")}
                    << GVal{"y", Num(D(baseBlocks[name], "y")), true, D(baseBlocks[name], "y")};
         }
-        setProps(item, rows, cur, haveBase ? &before : nullptr, name);
+        setProps(item, rows, cur, &before, name);
         if (exists) items[blockItem[name]] = item;
         else added << item;
     }
@@ -998,18 +1029,38 @@ bool WriteGifm(System *sys, const QString &path, const QString &original,
         {
             item["GUI"] = "Connector"; item["Name"] = name; item["Arrow Size"] = 10.0;
             item["Type"] = LinkGifmodType(QString::fromStdString(l->GetType()));
-            item["SubType"] = "";
+            const QString ts = QString::fromStdString(sys->block(l->s_Block_No())->GetType());
+            const QString td = QString::fromStdString(sys->block(l->e_Block_No())->GetType());
+            auto porous = [](const QString &t) { return t.contains("Soil") || t.contains("Darcy") || t.contains("Storage"); };
+            item["SubType"] = item["Type"].toString() != "Default" ? QString("*")
+                              : (porous(ts) || porous(td)) ? QString("Porous") : QString("non-Porous");
         }
         item["Source Node"] = from;
         item["Dest Node"] = to;
         connectorNames[from] << item.value("Name").toString();
         connectorNames[to] << item.value("Name").toString();
         const QList<PropRow> rows = plist.props("Connector", item.value("Type").toString(), item.value("SubType").toString());
-        const QList<GVal> cur = LinkCodes(now);
+        Values nowFixed = now;
+        if (D(now, "length") == 0)
+        {   // GIFMod refuses to run a connector without a length; write the
+            // length its engine would derive (Medium.cpp).
+            Object *a = sys->block(l->s_Block_No()), *b = sys->block(l->e_Block_No());
+            auto val = [](Object *o, const char *q) { return o->HasQuantity(q) ? ToFloat(QString::fromStdString(o->Variable(q)->GetProperty())) : 0.0; };
+            const QString ta = QString::fromStdString(a->GetType()), tb = QString::fromStdString(b->GetType());
+            const bool sa = ta.startsWith("GIFMod_Soil"), sb = tb.startsWith("GIFMod_Soil");
+            double d = 0;
+            if (ta.section('_', 1, 1) == tb.section('_', 1, 1)) d = std::fabs(val(a, "bottom_elevation") - val(b, "bottom_elevation"));
+            else if (sa && val(a, "area") != 0) d = val(a, "volume") / val(a, "area") / 2;
+            else if (sb && val(b, "area") != 0) d = val(b, "volume") / val(b, "area") / 2;
+            if (d > 0) nowFixed["length"] = Num(d);
+            else warn << QObject::tr("%1: connector length is 0; GIFMod needs a length").arg(name);
+        }
+        const QList<GVal> cur = LinkCodes(nowFixed);
         QList<GVal> before;
         const bool haveBase = exists && baseLinks.count(name);
-        if (haveBase) before = LinkCodes(baseLinks[name]);
-        setProps(item, rows, cur, haveBase ? &before : nullptr, name);
+        before = haveBase ? LinkCodes(baseLinks[name])
+                          : LinkCodes(DefaultLinkValues(item.value("Type").toString(), item.value("SubType").toString(), plist, experiment));
+        setProps(item, rows, cur, &before, name);
         if (exists) items[linkItem[name]] = item;
         else added << item;
     }
@@ -1036,7 +1087,7 @@ bool WriteGifm(System *sys, const QString &path, const QString &original,
         GObject g(QJsonObject{{"GUI", "Entity"}, {"Type", n}, {"SubType", n},
                               {"Properties", DecodeProperties(items[i].value("Properties").toString())}}, plist, experiment);
         for (const GVal &c : cur) before << GVal{c.code, g.val(c.code), true, g.fval(c.code)};
-        setProps(items[i], plist.props("Entity", n, n), cur, original.isEmpty() ? nullptr : &before, n);
+        setProps(items[i], plist.props("Entity", n, n), cur, &before, n);
     }
 
     // Drop blocks and connectors that were deleted, then add the new ones.

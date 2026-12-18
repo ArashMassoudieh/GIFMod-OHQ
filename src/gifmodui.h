@@ -40,6 +40,15 @@ QString ResolveConnectorType(System *sys, const std::string &src, const std::str
 QString ImportLegacy(const QString &gifm, const QString &resourceDir, QStringList *notes,
                      QString *error, const QString &experiment = QString());
 
+// The .GIFM the current model came from and the experiment it was imported
+// for. Saving to .GIFM keeps what OHQ does not hold from that file.
+void SetLegacySource(const QString &gifm, const QString &experiment);
+QString LegacySource();
+
+// Writes sys as a legacy .GIFM (legacy::WriteGifm) and makes it the source.
+bool SaveLegacy(System *sys, const QString &path, const QString &resourceDir,
+                QStringList *notes, QString *error);
+
 // Run-time pass on the copy of the system that is about to be solved:
 // re-picks the pair type (z0 may have changed since the connector was drawn)
 // and fills parameters, area and length that are 0 from the blocks, as GIFMod
