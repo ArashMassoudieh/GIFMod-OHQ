@@ -1,0 +1,49 @@
+# GIFMod on the OpenHydroQual engine
+
+GIFMod's look and component set (Soil, Pond, Storage, Catchment, Darcy and
+Stream blocks, one connector tool, evapotranspiration models, experiments)
+running on the OpenHydroQual (OHQ) engine. Models can be exchanged with
+OpenHydroQual.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `external/OpenHydroQual` | OHQ as a git submodule (GUI and engine sources) |
+| `resources/gifmod_components.json` | GIFMod's governing equations as an ordinary OHQ plugin. This file is the source of truth: edit it by hand like any OHQ template. |
+| `resources/Icons/` | GIFMod icons |
+| `src/` | App entry point and GIFMod rules (connector type choice, connector defaults inherited from blocks) |
+| `tools/gifmod2ohq/` | Python converter from legacy GIFMod models to OHQ scripts, and the generator that bootstrapped `gifmod_components.json` from GIFMod's `formulas.txt` |
+| `tools/ohq_run/` | Command-line runner used by the regression tests |
+
+## Build (Linux)
+
+```
+git submodule update --init --recursive
+mkdir build && cd build
+qmake6 ../GIFMod.pro CONFIG+=release && make -j
+./GIFMod model.ohq
+```
+
+Needs Qt 6, Armadillo, GSL and OpenBLAS, the same as OpenHydroQual. The build
+copies OHQ's resources and GIFMod's into `build/resources`.
+
+The app needs a few generic hooks in OpenHydroQual (block icon gradients, an
+overridable resource folder, and `#ifdef GIFMOD_APP` hooks in the main window
+and diagram view). They are on the `gifmod-hooks` branch of the submodule and
+are meant to go upstream into OpenHydroQual.
+
+## Status
+
+- Converter: all 10 GIFMod wizard models convert and run. By default the
+  converter reproduces GIFMod's smoothed retention-curve tables; `--exact` uses
+  the exact van Genuchten formulas instead.
+- App: opens converted models with GIFMod-style blocks and toolbars. A connector
+  drawn between two blocks gets its flow law from the block types and their
+  elevations. Connector parameters, area and length left at 0 are filled from
+  the blocks at run time, as GIFMod does.
+- Next: open and save legacy `.GIFM` files directly, experiments, a GIFMod-style
+  Project Explorer, water quality, calibration.
+
+The test scripts in `tools/gifmod2ohq` still use the absolute paths of the
+development machine. They need a small config step before others can run them.

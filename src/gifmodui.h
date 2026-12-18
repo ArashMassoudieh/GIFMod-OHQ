@@ -1,0 +1,43 @@
+// GIFMod front end on the OpenHydroQual engine.
+//
+// GIFMod has one "connector" tool: the flow law is chosen from the types of
+// the two blocks it joins (formulas.txt), from which one sits higher, and from
+// whether the interface area is fixed. gifmod_components.json carries one OHQ
+// link type per case (GIFMod_<Src>_<Dst>[_up][_va]); the helpers here pick the
+// right one and fill in the values that GIFMod inherits from the blocks when a
+// connector leaves them at 0 (Medium.cpp, CMedium::set_default_params).
+#pragma once
+
+#include <QString>
+#include <QStringList>
+#include <string>
+
+class System;
+class Link;
+
+namespace gifmodui {
+
+// Name of the single connector action on the Links toolbar.
+inline const char *ConnectorTool() { return "GIFMod_connector"; }
+
+// Template file loaded on top of main_components.json.
+inline const char *ComponentsFile() { return "gifmod_components.json"; }
+
+// "GIFMod_Soil_table_2" -> "Soil"; "" when the type is not a GIFMod block.
+QString BaseBlockType(const std::string &ohqType);
+
+// True for the types the app offers on its toolbars.
+bool IsGIFModBlockType(const std::string &ohqType);
+bool IsGIFModSourceType(const std::string &ohqType);
+
+// Pair link type for a connector from src to dst, or "" with *why set.
+QString ResolveConnectorType(System *sys, const std::string &src, const std::string &dst,
+                             bool constantArea, QString *why);
+
+// Run-time pass on the copy of the system that is about to be solved:
+// re-picks the pair type (z0 may have changed since the connector was drawn)
+// and fills parameters, area and length that are 0 from the blocks, as GIFMod
+// does when it builds its model. Returns notes for the log.
+QStringList PrepareForRun(System *sys);
+
+}
