@@ -1,11 +1,14 @@
 #include "legacy.h"
 
+#include "System.h"
+
 #include <QDataStream>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QRegularExpression>
 #include <QMap>
 #include <QTextStream>
 #include <QVariant>
@@ -677,6 +680,408 @@ bool ToScript(const QJsonObject &model, const QString &modelDir, const QString &
     }
     out->script = L.join('\n') + "\n";
     return true;
+}
+
+// ---------------------------------------------------------------------------
+// Writer
+
+namespace {
+
+using Items = QList<QMap<QString, QVariant>>;
+using Values = std::map<QString, QString>;   // OHQ quantity -> value text
+
+bool ReadRaw(const QString &path, QString *header, Items *items)
+{
+    QFile f(path);
+    if (!f.open(QIODevice::ReadOnly)) return false;
+    QDataStream in(&f);
+    in.setVersion(QDataStream::Qt_4_5);
+    in >> *header >> *items;
+    return in.status() == QDataStream::Ok;
+}
+
+// "create block;k=v,k=v" lines of an imported script, by object name.
+void ParseScript(const QString &script, std::map<QString, Values> *blocks, std::map<QString, Values> *links)
+{
+    for (const QString &line : script.split('\n'))
+    {
+        const bool isBlock = line.startsWith("create block;"), isLink = line.startsWith("create link;");
+        if (!isBlock && !isLink) continue;
+        Values v;
+        for (const QString &kv : line.mid(line.indexOf(';') + 1).split(','))
+        {
+            const int e = kv.indexOf('=');
+            if (e > 0) v[kv.left(e).trimmed()] = kv.mid(e + 1).trimmed();
+        }
+        (isBlock ? *blocks : *links)[v["name"]] = v;
+    }
+}
+
+Values CurrentValues(Object *o)
+{
+    Values v;
+    QuanSet *vars = o->GetVars();
+    for (auto it = vars->const_begin(); it != vars->const_end(); ++it)
+    {
+        v[QString::fromStdString(it->first)] = QString::fromStdString(o->Variable(it->first)->GetProperty());
+    }
+    v["name"] = QString::fromStdString(o->GetName());
+    return v;
+}
+
+double D(const Values &v, const char *k)
+{
+    auto it = v.find(k);
+    return it == v.end() ? 0.0 : ToFloat(it->second);
+}
+QString S(const Values &v, const char *k)
+{
+    auto it = v.find(k);
+    return it == v.end() ? QString() : it->second.trimmed();
+}
+
+struct GVal { QString code; QString text; bool numeric; double num; };
+
+// OHQ values of a block -> GIFMod property codes (inverse of Block::build).
+QList<GVal> BlockCodes(const QString &type, const Values &v)
+{
+    QList<GVal> out;
+    auto n = [&](const QString &code, double x) { out.append({code, Num(x), true, x}); };
+    const bool surface = type == "Pond" || type == "Stream" || type == "Catchment";
+    const double A = D(v, "area"), V = D(v, "volume"), S0 = D(v, "Storage");
+    n("a", A);
+    n("z0", D(v, "bottom_elevation"));
+    if (surface)
+        n("h0", A != 0 ? S0 / A / (D(v, "theta_s") != 0 ? D(v, "theta_s") : 1) : 0);
+    else
+    {
+        n("depth", A != 0 ? V / A : 0);
+        n("theta", V != 0 ? S0 / V : 0);
+    }
+    const std::pair<const char *, const char *> params[] = {
+        {"ks", "ks"}, {"theta_s", "theta_s"}, {"theta_r", "theta_r"}, {"vg_alpha", "vg_alpha"},
+        {"vg_n", "vg_n"}, {"vg_m", "vg_m"}, {"lambda", "lambda"}, {"storativity", "storativity"},
+        {"depression_storage", "depression"}, {"vapor_diffusion", "vapor_diffusion"}, {"bulk_density", "bd"}};
+    for (const auto &[q, code] : params)
+        if (v.count(q)) n(code, D(v, q));
+    out.append({"h_s_expression", S(v, "h_s_expression"), false, 0});
+    return out;
+}
+
+QList<GVal> LinkCodes(const Values &v)
+{
+    QList<GVal> out;
+    auto n = [&](const QString &code, double x) { out.append({code, Num(x), true, x}); };
+    if (v.count("area")) n("a", D(v, "area"));
+    if (v.count("length")) n("d", D(v, "length"));
+    const std::pair<const char *, const char *> params[] = {
+        {"ks", "ks"}, {"theta_s", "theta_s"}, {"theta_r", "theta_r"}, {"vg_alpha", "vg_alpha"},
+        {"vg_n", "vg_n"}, {"vg_m", "vg_m"}, {"lambda", "lambda"}, {"n_manning", "nmanning"},
+        {"flow_exponent", "flow_exponent"}, {"rating_curve_coeff", "rating_curve_coeff"},
+        {"rating_curve_power", "rating_curve_power"}, {"rating_curve_datum", "rating_curve_datum"},
+        {"diameter", "diameter"}, {"pipe_c", "pipe_c"}, {"width", "width"}};
+    for (const auto &[q, code] : params)
+        if (v.count(q)) n(code, D(v, q));
+    if (v.count("z1") && D(v, "z1") > -999999) n("dam", D(v, "z1"));
+    out.append({"flow_expression", S(v, "flow_expression"), false, 0});
+    out.append({"area_expression", S(v, "area_expression"), false, 0});
+    return out;
+}
+
+bool Same(const GVal &a, const GVal &b)
+{
+    if (a.numeric && b.numeric)
+        return std::fabs(a.num - b.num) <= 1e-9 * std::max(1.0, std::fabs(b.num));
+    return a.text == b.text;
+}
+
+// Ordered (experiment, name, raw) entries of a PropList::compact() string.
+struct PropEntries {
+    QList<std::tuple<QString, QString, QString>> e;
+    explicit PropEntries(const QString &c)
+    {
+        if (c.isEmpty()) return;
+        for (const QString &entry : c.split("###"))
+        {
+            const QStringList p = entry.split("$$$");
+            if (p.size() >= 3) e.append({p[0], p[1], p.mid(2).join("$$$")});
+        }
+    }
+    void set(const QString &exp, const QString &name, const QString &raw)
+    {
+        bool found = false;
+        for (auto &[x, n, r] : e)
+            if (x == exp && n == name) { r = raw; found = true; }
+        if (!found) e.append({exp, name, raw});
+    }
+    QString compact() const
+    {
+        QStringList out;
+        for (const auto &[x, n, r] : e) out << x + "$$$" + n + "$$$" + r;
+        return out.join("###");
+    }
+};
+
+// Text GIFMod stores for a value of property row r.
+QString RawValue(const PropRow &r, const QString &value)
+{
+    if (r.dunit.isEmpty() || r.dunit == "!" || r.units.isEmpty() || r.units == "!")
+        return value;
+    QString list;
+    for (const QString &u : r.units.split(';')) list += Reform(u) + ";";
+    const QString du = Reform(r.dunit);
+    return "%compacted%" + value + ";" + du + ";" + list + du + ";";
+}
+
+const PropRow *FindRow(const QList<PropRow> &rows, const QString &code)
+{
+    for (const PropRow &r : rows)
+        if (r.code.compare(code, Qt::CaseInsensitive) == 0) return &r;
+    return nullptr;
+}
+
+QString LinkGifmodType(const QString &ohqType)
+{
+    for (const auto &[g, t] : kConnectorTypes)
+        if (t == ohqType) return g;
+    return "Default";
+}
+
+} // namespace
+
+bool WriteGifm(System *sys, const QString &path, const QString &original,
+               const QString &resourceDir, const QString &experimentIn,
+               QStringList *warnings, QString *error)
+{
+    QStringList dummy;
+    QStringList &warn = warnings ? *warnings : dummy;
+    const PropList plist(QDir(resourceDir).absoluteFilePath("GIFModGUIPropList.csv"));
+    const QString source = original.isEmpty() ? QDir(resourceDir).absoluteFilePath("gifmod_template.GIFM") : original;
+    QString header;
+    Items items;
+    if (!ReadRaw(source, &header, &items))
+    {
+        if (error) *error = QObject::tr("cannot read %1").arg(source);
+        return false;
+    }
+
+    // What the original gives, to write only what changed.
+    std::map<QString, Values> baseBlocks, baseLinks;
+    QStringList exps;
+    QString experiment = experimentIn;
+    {
+        QString err;
+        const QJsonObject model = ReadGifm(source, &err);
+        ImportResult r;
+        if (!model.isEmpty() && ToScript(model, QFileInfo(source).absolutePath(), QDir::tempPath(), resourceDir,
+                                         experimentIn, &r, &err))
+        {
+            ParseScript(r.script, &baseBlocks, &baseLinks);
+            exps = r.experiments;
+            experiment = r.experiment;
+        }
+    }
+    if (exps.isEmpty()) exps << (experiment.isEmpty() ? QString("experiment1") : experiment);
+    if (experiment.isEmpty()) experiment = exps[0];
+    const bool allExperiments = exps.size() == 1;
+    if (original.isEmpty()) baseBlocks.clear(), baseLinks.clear();
+
+    auto setProps = [&](QMap<QString, QVariant> &item, const QList<PropRow> &rows,
+                        const QList<GVal> &now, const QList<GVal> *before, const QString &objname) {
+        PropEntries pe(item.value("Properties").toString());
+        for (const GVal &g : now)
+        {
+            const GVal *b = nullptr;
+            if (before)
+                for (const GVal &x : *before) if (x.code == g.code) b = &x;
+            if (b && Same(g, *b)) continue;
+            if (!b && ((g.numeric && g.num == 0) || (!g.numeric && g.text.isEmpty()))) continue;
+            const PropRow *r = FindRow(rows, g.code);
+            if (!r)
+            {
+                warn << QObject::tr("%1: GIFMod has no property for %2; not saved").arg(objname, g.code);
+                continue;
+            }
+            const QString name = Reform(r->name).toLower();
+            const QString raw = RawValue(*r, g.text);
+            if (allExperiments) pe.set("All experiments", name, raw);
+            pe.set(experiment, name, raw);
+        }
+        item["Properties"] = pe.compact();
+    };
+
+    // Index the original's blocks and connectors.
+    std::map<QString, int> blockItem, linkItem;
+    for (int i = 0; i < items.size(); i++)
+    {
+        const QString gui = items[i].value("GUI").toString();
+        // OHQ names have ',', ';' and '=' replaced (Clean); match on that form.
+        if (gui == "Block") blockItem[Clean(items[i].value("Name").toString())] = i;
+        if (gui == "Connector") linkItem[Clean(items[i].value("Name").toString())] = i;
+    }
+    std::set<int> keep;
+    Items added;
+
+    for (unsigned int i = 0; i < sys->BlockCount(); i++)
+    {
+        Object *o = sys->block(i);
+        const QString name = QString::fromStdString(o->GetName());
+        static const QRegularExpression re("^GIFMod_([A-Za-z]+?)(_(table|custom)_\\d+)?$");
+        const auto m = re.match(QString::fromStdString(o->GetType()));
+        if (!m.hasMatch())
+        {
+            warn << QObject::tr("%1: not a GIFMod block, not saved").arg(name);
+            continue;
+        }
+        const QString type = m.captured(1);
+        const Values now = CurrentValues(o);
+        QMap<QString, QVariant> item;
+        const bool exists = blockItem.count(name);
+        if (exists)
+        {
+            item = items[blockItem[name]];
+            keep.insert(blockItem[name]);
+        }
+        else
+        {
+            item["GUI"] = "Block"; item["Name"] = name; item["Type"] = type; item["SubType"] = type;
+            item["Connector Names"] = QStringList(); item["Constituent Initial Conditions"] = QStringList();
+            item["Nutrient Half Saturation Constants"] = QStringList(); item["Particle Initial Conditions"] = QStringList();
+        }
+        if (item.value("Type").toString() != type)
+            warn << QObject::tr("%1: block type changed from %2 to %3").arg(name, item.value("Type").toString(), type);
+        item["Type"] = type;
+        item["X"] = D(now, "x"); item["Y"] = D(now, "y");
+        item["Width"] = int(D(now, "_width")); item["Height"] = int(D(now, "_height"));
+        const QList<PropRow> rows = plist.props("Block", type, item.value("SubType").toString());
+        QList<GVal> cur = BlockCodes(type, now);
+        cur << GVal{"x", Num(D(now, "x")), true, D(now, "x")} << GVal{"y", Num(D(now, "y")), true, D(now, "y")};
+        QList<GVal> before;
+        const bool haveBase = exists && baseBlocks.count(name);
+        if (haveBase)
+        {
+            before = BlockCodes(type, baseBlocks[name]);
+            before << GVal{"x", Num(D(baseBlocks[name], "x")), true, D(baseBlocks[name], "x")}
+                   << GVal{"y", Num(D(baseBlocks[name], "y")), true, D(baseBlocks[name], "y")};
+        }
+        setProps(item, rows, cur, haveBase ? &before : nullptr, name);
+        if (exists) items[blockItem[name]] = item;
+        else added << item;
+    }
+
+    std::map<QString, QStringList> connectorNames;
+    std::map<QString, QString> blockName;   // OHQ name -> GIFMod name
+    for (const auto &[clean, idx] : blockItem) blockName[clean] = items[idx].value("Name").toString();
+    for (unsigned int i = 0; i < sys->LinksCount(); i++)
+    {
+        Link *l = sys->link(i);
+        const QString name = QString::fromStdString(l->GetName());
+        if (l->s_Block_No() >= sys->BlockCount() || l->e_Block_No() >= sys->BlockCount()) continue;
+        QString from = QString::fromStdString(sys->block(l->s_Block_No())->GetName());
+        QString to = QString::fromStdString(sys->block(l->e_Block_No())->GetName());
+        if (blockName.count(from)) from = blockName[from];
+        if (blockName.count(to)) to = blockName[to];
+        if (QString::fromStdString(l->GetType()).left(7) != "GIFMod_")
+        {
+            warn << QObject::tr("%1: not a GIFMod connector, not saved").arg(name);
+            continue;
+        }
+        const Values now = CurrentValues(l);
+        QMap<QString, QVariant> item;
+        const bool exists = linkItem.count(name);
+        if (exists)
+        {
+            item = items[linkItem[name]];
+            keep.insert(linkItem[name]);
+        }
+        else
+        {
+            item["GUI"] = "Connector"; item["Name"] = name; item["Arrow Size"] = 10.0;
+            item["Type"] = LinkGifmodType(QString::fromStdString(l->GetType()));
+            item["SubType"] = "";
+        }
+        item["Source Node"] = from;
+        item["Dest Node"] = to;
+        connectorNames[from] << item.value("Name").toString();
+        connectorNames[to] << item.value("Name").toString();
+        const QList<PropRow> rows = plist.props("Connector", item.value("Type").toString(), item.value("SubType").toString());
+        const QList<GVal> cur = LinkCodes(now);
+        QList<GVal> before;
+        const bool haveBase = exists && baseLinks.count(name);
+        if (haveBase) before = LinkCodes(baseLinks[name]);
+        setProps(item, rows, cur, haveBase ? &before : nullptr, name);
+        if (exists) items[linkItem[name]] = item;
+        else added << item;
+    }
+
+    // Settings
+    for (int i = 0; i < items.size(); i++)
+    {
+        const QString n = items[i].value("Name").toString();
+        if (items[i].value("GUI").toString() != "Entity") continue;
+        if (n != "Project settings" && n != "Solver settings") continue;
+        QList<GVal> cur, before;
+        for (unsigned int k = 0; k < sys->SettingsCount(); k++)
+        {
+            Object *st = sys->Setting(k);
+            auto num = [&](const char *q) { return st->HasQuantity(q) ? ToFloat(QString::fromStdString(st->Variable(q)->GetProperty())) : NAN; };
+            if (n == "Project settings")
+            {
+                if (!std::isnan(num("simulation_start_time"))) cur << GVal{"time_min", Num(num("simulation_start_time")), true, num("simulation_start_time")};
+                if (!std::isnan(num("simulation_end_time"))) cur << GVal{"time_max", Num(num("simulation_end_time")), true, num("simulation_end_time")};
+            }
+            else if (!std::isnan(num("initial_time_step")))
+                cur << GVal{"dt", Num(num("initial_time_step")), true, num("initial_time_step")};
+        }
+        GObject g(QJsonObject{{"GUI", "Entity"}, {"Type", n}, {"SubType", n},
+                              {"Properties", DecodeProperties(items[i].value("Properties").toString())}}, plist, experiment);
+        for (const GVal &c : cur) before << GVal{c.code, g.val(c.code), true, g.fval(c.code)};
+        setProps(items[i], plist.props("Entity", n, n), cur, original.isEmpty() ? nullptr : &before, n);
+    }
+
+    // Drop blocks and connectors that were deleted, then add the new ones.
+    Items out;
+    for (int i = 0; i < items.size(); i++)
+    {
+        const QString gui = items[i].value("GUI").toString();
+        if ((gui == "Block" || gui == "Connector") && !keep.count(i)) continue;
+        out << items[i];
+    }
+    // New objects go before the first entity, as GIFMod writes them.
+    int at = out.size();
+    for (int i = 0; i < out.size(); i++)
+        if (out[i].value("GUI").toString() == "Entity") { at = i; break; }
+    for (const auto &a : added) out.insert(at++, a);
+
+    QMap<QString, QVariant> blockIndex{{"GUI", "Block Index"}}, linkIndex{{"GUI", "Connector Index"}};
+    int nb = 0, nl = 0;
+    for (auto &item : out)
+    {
+        if (item.value("GUI").toString() == "Block")
+        {
+            item["Connector Names"] = connectorNames[item.value("Name").toString()];
+            blockIndex[item.value("Name").toString()] = nb++;
+        }
+        if (item.value("GUI").toString() == "Connector")
+            linkIndex[item.value("Name").toString()] = nl++;
+    }
+    for (auto &item : out)
+    {
+        if (item.value("GUI").toString() == "Block Index") item = blockIndex;
+        if (item.value("GUI").toString() == "Connector Index") item = linkIndex;
+        if (item.value("GUI").toString() == "Graphic Widget") item["hasResults"] = false;
+    }
+
+    QFile f(path);
+    if (!f.open(QIODevice::WriteOnly))
+    {
+        if (error) *error = QObject::tr("cannot write %1").arg(path);
+        return false;
+    }
+    QDataStream o(&f);
+    o.setVersion(QDataStream::Qt_4_5);
+    o << (header.isEmpty() ? QString("GIFMod Data File version 1.3") : header) << out;
+    return o.status() == QDataStream::Ok;
 }
 
 } // namespace legacy

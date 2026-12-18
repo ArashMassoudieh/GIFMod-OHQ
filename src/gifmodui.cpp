@@ -61,8 +61,7 @@ bool Retype(System *sys, Link *l, const string &type)
     QuanSet *vars = l->GetVars();
     for (auto it = vars->const_begin(); it != vars->const_end(); ++it)
     {
-        Quan q = it->second;
-        keep[it->first] = q.GetProperty();
+        keep[it->first] = l->Variable(it->first)->GetProperty();
     }
     if (!l->SetQuantities(sys, type))
         return false;

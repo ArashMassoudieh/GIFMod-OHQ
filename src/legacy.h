@@ -12,6 +12,8 @@
 #include <QString>
 #include <QStringList>
 
+class System;
+
 namespace legacy {
 
 // .GIFM -> {"header": ..., "items": [...]} (same layout as gfm2json).
@@ -31,5 +33,15 @@ struct ImportResult {
 bool ToScript(const QJsonObject &model, const QString &modelDir, const QString &outDir,
               const QString &resourceDir, const QString &experiment, ImportResult *out,
               QString *error);
+
+// Writes the model in sys back to a legacy .GIFM file. Objects, values and
+// experiments that the OHQ model does not hold are kept from `original` (the
+// .GIFM it was imported from, or GIFMod's empty-model template in
+// resourceDir when empty). Values are written only where they differ from
+// what the original gives, for `experiment` (and for all experiments when the
+// model has only one). Returns false with *error set.
+bool WriteGifm(System *sys, const QString &path, const QString &original,
+               const QString &resourceDir, const QString &experiment,
+               QStringList *warnings, QString *error);
 
 }

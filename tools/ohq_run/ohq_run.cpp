@@ -2,6 +2,8 @@
 //   ohq_run <model.ohq|model.json> <template_dir> <settings.json> [options]
 //   --gifmod-prepare     apply the GIFMod app's run pass (GIFModApp/gifmodui.cpp)
 //   --save-json <file>   write the loaded model as OpenHydroQual JSON and stop
+//   --set obj:quantity=value   change a value after loading
+//   --save-gifm <file>   write the model as a legacy .GIFM and stop
 //   A .GIFM model is imported first (src/legacy.cpp); the script is written
 //   next to it as <name>.imported.ohq. --experiment <name> picks the experiment.
 #include "System.h"
@@ -9,6 +11,7 @@
 #include <QCoreApplication>
 #include <QFileInfo>
 #include <iostream>
+#include <vector>
 #include "gifmodui.h"
 #include "legacy.h"
 #include <QDir>
@@ -18,13 +21,15 @@ int main(int argc, char *argv[])
 {
     QCoreApplication a(argc, argv);
     if (argc < 4) { std::cerr << "usage: ohq_run model template_dir settings.json [--gifmod-prepare] [--save-json f]\n"; return 2; }
-    bool prepare = false; std::string savejson, experiment;
+    bool prepare = false; std::string savejson, experiment, savegifm; std::vector<std::string> sets;
     for (int i = 4; i < argc; i++)
     {
         std::string s = argv[i];
         if (s == "--gifmod-prepare") prepare = true;
         else if (s == "--save-json" && i + 1 < argc) savejson = argv[++i];
         else if (s == "--experiment" && i + 1 < argc) experiment = argv[++i];
+        else if (s == "--save-gifm" && i + 1 < argc) savegifm = argv[++i];
+        else if (s == "--set" && i + 1 < argc) sets.push_back(argv[++i]);
     }
     std::string model = argv[1];
     if (QFileInfo(argv[1]).suffix().toLower() == "gifm")
@@ -59,6 +64,23 @@ int main(int argc, char *argv[])
     }
     system->SetSilent(true);
     for (int i = 0; i < system->GetErrorHandler()->Count(); i++) std::cerr << "error: " << system->GetErrorHandler()->at(i)->objectname << ": " << system->GetErrorHandler()->at(i)->description << "\n";
+    for (const std::string &st : sets)
+    {
+        const size_t c = st.find(':'), e = st.find('=');
+        const std::string obj = st.substr(0, c), q = st.substr(c + 1, e - c - 1), v = st.substr(e + 1);
+        Object *o = system->block(obj) ? (Object *)system->block(obj) : (Object *)system->link(obj);
+        if (!o || !o->SetProperty(q, v, true, false)) std::cerr << "could not set " << st << "\n";
+    }
+    if (!savegifm.empty())
+    {
+        QStringList w; QString err;
+        const std::string orig = QFileInfo(argv[1]).suffix().toLower() == "gifm" ? QFileInfo(argv[1]).absoluteFilePath().toStdString() : std::string();
+        const bool ok = legacy::WriteGifm(system, QString::fromStdString(savegifm), QString::fromStdString(orig), argv[2],
+                                          QString::fromStdString(experiment), &w, &err);
+        for (const QString &x : w) std::cerr << "warning: " << x.toStdString() << "\n";
+        std::cerr << (ok ? "saved " : "failed: " + err.toStdString() + " ") << savegifm << "\n";
+        return ok ? 0 : 1;
+    }
     if (!savejson.empty())
     {
         bool ok = system->SavetoJson(savejson, system->addedtemplates, false);
