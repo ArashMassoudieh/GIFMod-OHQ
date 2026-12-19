@@ -27,6 +27,8 @@ HEADERS += src/gifmod_version.h src/calibration.h src/experiments.h src/gifmodui
 INCLUDEPATH += $$PWD/src $$OHQ
 
 TARGET = GIFMod
+# GIFMod's original program icon for GIFMod.exe (Explorer, taskbar, shortcuts).
+win32: RC_ICONS = $$PWD/resources/Icons/GIFMod.ico
 DEFINES += GIFMOD_APP
 
 # GIFMod keeps its resources next to the executable (see src/gifmod_paths.h),
