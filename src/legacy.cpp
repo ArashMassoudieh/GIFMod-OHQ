@@ -1,6 +1,7 @@
 #include "legacy.h"
 
 #include "System.h"
+#include "gexpr.h"
 
 #include <QDataStream>
 #include <QDir>
@@ -257,7 +258,10 @@ public:
         for (const QStringList &r : ReadCsv(path))
         {
             if (r.isEmpty() || r[0].startsWith("//") || r.size() < 11) continue;
-            rows.append({r[1], r[2], r[3], r[5], r[6], r[7], r[8], r[9], r[10]});
+            // GIFMod trims every field (mProplist.cpp); some names end in a space.
+            QStringList t;
+            for (const QString &x : r) t << x.trimmed();
+            rows.append({t[1], t[2], t[3], t[5], t[6], t[7], t[8], t[9], t[10]});
         }
     }
     QList<PropRow> props(const QString &gui, const QString &type, const QString &sub) const
@@ -392,8 +396,6 @@ struct Block {
             if (code == "inflow" && !v.isEmpty() && v != ".") inflow << v;
             if (code == "h_s_expression" && !v.trimmed().isEmpty()) hs = v.trimmed();
             if (code == "evapotranspiration" && !v.isEmpty()) et << v;
-            if ((code == "buildup" || code == "externalflux") && !v.isEmpty())
-                warnings << QString("%1: property %2=%3 is not translated yet").arg(name, code, v);
         }
         if (type == "Pond" || type == "Stream" || type == "Catchment") { set("bd", 1); set("depth", 1); }
         if (fs[5] == 0 && fs[4] != 0) fs[5] = 1 - 1.0 / fs[4];
@@ -489,6 +491,493 @@ QString ConstantSeries(const QString &outDir, const QString &code, double value)
     return path;
 }
 
+// ---------------------------------------------------------------------------
+// Water quality
+
+// OHQ object name for a GIFMod name: expressions need plain identifiers.
+QString OhqName(const QString &name)
+{
+    QString s = name;
+    for (const auto &[tilde, ch] : kGreek)
+        if (tilde[1] != '^' && tilde[1] != '1' && tilde[1] != '3') s.replace(QString::fromUtf8(ch), QString(tilde).mid(1));
+    QString out;
+    for (const QChar c : s)
+        out += (c.isLetterOrNumber() && c.unicode() < 128) || c == '_' ? c : QChar('_');
+    if (out.isEmpty() || out[0].isDigit()) out.prepend("c_");
+    return out;
+}
+
+// Expression without ';' (OHQ scripts split values on it): two-argument
+// _max/_min become (a+b+|a-b|)/2 and (a+b-|a-b|)/2.
+QString NoSemicolon(QString e)
+{
+    for (;;)
+    {
+        int at = -1;
+        bool isMax = false;
+        // innermost first: the last opening _max( / _min(
+        for (const char *f : {"_max(", "_min("})
+        {
+            const int k = e.lastIndexOf(f);
+            if (k > at) { at = k; isMax = QString(f) == "_max("; }
+        }
+        if (at < 0) return e;
+        const int open = at + 4;
+        int depth = 0, semi = -1, close = -1;
+        for (int i = open; i < e.size(); i++)
+        {
+            if (e[i] == '(') depth++;
+            else if (e[i] == ')') { if (--depth == 0) { close = i; break; } }
+            else if (e[i] == ';' && depth == 1 && semi < 0) semi = i;
+        }
+        if (close < 0 || semi < 0) return e;
+        const QString a = e.mid(open + 1, semi - open - 1), b = e.mid(semi + 1, close - semi - 1);
+        const QString r = QString("(((%1)+(%2)%3_abs((%1)-(%2)))/2)").arg(a, b, isMax ? "+" : "-");
+        e = e.left(at) + r + e.mid(close + 1);
+    }
+}
+
+QString Ex(double v) { return QString::fromStdString(gexpr::exact(v)); }
+
+// A GIFMod Process rate or stoichiometry (constituent and reaction-parameter
+// names, GIFMod functions and physical characteristics, process.cpp toexp)
+// as an OHQ expression without ';'.
+QString TranslateRate(const QString &text, const std::map<QString, QString> &cons,
+                      const std::map<QString, QString> &params, QString *problem)
+{
+    static const QMap<QString, QString> physical = {
+        {"a", "f[2]"}, {"h", "f[1]"}, {"v", "f[3]"}, {"s", "f[4]"}, {"z0", "f[5]"}, {"se", "f[9]"},
+        {"ks", "f[50]"}, {"vg_n", "f[54]"}, {"vg_m", "f[55]"}, {"bulk_density", "f[14]"}};
+    static const QStringList functions = {"exp", "hsd", "min", "max", "lne", "lnt", "sgm", "pos", "sq1", "sqr",
+                                          "frs", "fas", "ply", "mon", "sq2", "abs"};
+    QString g;
+    QStringList cl, pl;
+    for (int i = 0; i < text.size();)
+    {
+        if (text[i].isSpace()) { i++; continue; }
+        int l = i;
+        if (text[i].isLetter() || text[i] == '_')
+            while (i < text.size() && (text[i].isLetter() || text[i] == '_' || text[i].isNumber())) i++;
+        if (l == i) { g += text[i] == ',' ? QChar(':') : text[i]; i++; continue; }
+        const QString var = text.mid(l, i - l);
+        QString bare = var.startsWith('_') ? var.mid(1) : var;
+        if (cons.count(var)) { g += QString("c[%1]").arg(cl.size()); cl << cons.at(var); }
+        else if (params.count(var)) { g += QString("k[%1]").arg(pl.size()); pl << params.at(var); }
+        else if (functions.contains(bare)) g += "_" + bare;
+        else if (physical.contains(var.toLower())) g += physical[var.toLower()];
+        else
+        {
+            if (problem) *problem = QObject::tr("unknown name %1").arg(var);
+            return QString();
+        }
+    }
+    try
+    {
+        auto mapper = [&](char kind, const std::string &x) -> std::string {
+            const int n = std::atoi(x.c_str());
+            if (kind == 'c' && n < cl.size()) return cl[n].toStdString();
+            if (kind == 'k' && n < pl.size()) return pl[n].toStdString();
+            if (kind == 'f')
+            {
+                static const std::map<int, std::string> codes = {
+                    {1, "head"}, {2, "area"}, {3, "volume"}, {4, "Storage"}, {5, "bottom_elevation"},
+                    {9, "Se"}, {14, "bulk_density"}, {50, "ks"}, {54, "vg_n"}, {55, "vg_m"}};
+                if (codes.count(n)) return codes.at(n);
+            }
+            throw gexpr::Unsupported(std::string(1, kind) + "[" + x + "]");
+        };
+        return NoSemicolon(QString::fromStdString(gexpr::Emitter(mapper, true).translate(*gexpr::parse(g.toStdString()))));
+    }
+    catch (const std::exception &e)
+    {
+        if (problem) *problem = QString::fromStdString(e.what());
+        return QString();
+    }
+}
+
+QString PhaseName(const QString &label)
+{
+    const QString l = label.trimmed().toLower();
+    if (l == "mobile") return "mobile";
+    if (l == "attached") return "attached";
+    if (l == "reversible attached" || l == "r_attached") return "r_attached";
+    if (l == "irreversible attached" || l == "ir_attached") return "ir_attached";
+    return l;
+}
+
+QStringList Phases(const QString &particleSubType)
+{
+    if (particleSubType == "Dual phase") return {"mobile", "attached"};
+    if (particleSubType == "Triple phase") return {"mobile", "ir_attached", "r_attached"};
+    return {"mobile"};
+}
+
+bool YesNo(const QString &v) { return QStringList({"yes", "true", "on", "1"}).contains(v.trimmed().toLower()); }
+
+// Does the GIFMod time-series-set file have a column of this name?
+bool HasSeriesColumn(const QString &path, const QString &modelDir, const QString &column)
+{
+    QFile f(Resolve(path, modelDir));
+    if (!f.open(QIODevice::ReadOnly)) return false;
+    for (const QString &line : QString::fromLatin1(f.readAll()).split('\n'))
+    {
+        QStringList s;
+        for (const QString &x : line.trimmed().split(',')) s << x.trimmed().toLower();
+        if (s.isEmpty() || s[0].isEmpty()) continue;
+        if (s[0].startsWith("//"))
+        {
+            for (int i = 1; i < s.size(); i += 2) if (s[i] == column.toLower()) return true;
+            continue;
+        }
+        if (s[0].endsWith("names") || s[0].endsWith("name")) return s.mid(1).contains(column.toLower());
+        if (!s[0].endsWith("units") && !s[0].endsWith("unit")) return false;
+    }
+    return false;
+}
+
+struct WaterQuality {
+    QStringList lines;                               // sources, constituents, parameters, reactions
+    std::map<QString, QStringList> blockKv, linkKv;  // extra assignments by GIFMod name
+    std::map<QString, QString> objects, compartments; // see ImportResult
+};
+
+WaterQuality ImportWaterQuality(const QJsonArray &items, const PropList &plist, const QString &experiment,
+                                const QString &modelDir, const QString &outDir,
+                                const std::map<QString, Block> &blocks, const QList<Connector> &conns,
+                                QStringList &warn)
+{
+    WaterQuality wq;
+    QList<QJsonObject> constituents, particles, params, buildups, fluxes, processes;
+    QJsonObject projectSettings;
+    for (const QJsonValue &v : items)
+    {
+        const QJsonObject it = v.toObject();
+        const QString gui = it["GUI"].toString(), type = it["Type"].toString();
+        if (gui == "Process") processes << it;
+        if (gui != "Entity") continue;
+        if (type == "Constituent") constituents << it;
+        else if (type == "Particle") particles << it;
+        else if (type == "Reaction parameter") params << it;
+        else if (type == "Build-up") buildups << it;
+        else if (type == "External flux") fluxes << it;
+        else if (type == "Project settings") projectSettings = it;
+    }
+    if (constituents.isEmpty() && particles.isEmpty()) return wq;
+
+    const GObject proj(projectSettings, plist, experiment);
+    const bool sorption = projectSettings.isEmpty() || proj.val("sorption").isEmpty() || YesNo(proj.val("sorption"));
+
+    std::map<QString, QString> consName, paramName, partName;   // GIFMod -> OHQ
+    std::map<QString, QStringList> partPhases;                  // GIFMod particle -> phases
+    std::map<QString, GObject> partObj;
+    std::set<QString> used;
+    auto unique = [&](QString n) { QString b = n; for (int i = 2; used.count(n); i++) n = b + QString::number(i); used.insert(n); return n; };
+    for (const QJsonObject &c : constituents) consName[c["Name"].toString()] = unique(OhqName(c["Name"].toString()));
+    for (const QJsonObject &p : particles)
+    {
+        const QString n = p["Name"].toString();
+        partName[n] = unique(OhqName(n));
+        partPhases[n] = Phases(p["SubType"].toString());
+        partObj[n] = GObject(p, plist, experiment);
+    }
+    for (const QJsonObject &p : params) paramName[p["Name"].toString()] = unique(OhqName(p["Name"].toString()));
+
+    // Which sorbed compartments the model needs: exchange parameters, initial
+    // concentrations or build-up there.
+    struct Exchange { double rate = 0, kd = 0; };
+    std::map<std::pair<QString, QString>, Exchange> exch;   // (constituent, "Soil" or particle)
+    std::set<std::tuple<QString, QString, QString>> sorbed; // (constituent, solid, phase); solid "" = soil
+    for (const QJsonObject &c : constituents)
+        for (const QJsonValue &x : c["Solid exchange parameters"].toArray())
+        {
+            const QStringList f = x.toString().split(';');
+            if (f.size() < 3) continue;
+            Exchange e{ToFloat(f[1]), ToFloat(f[2])};
+            const QString solid = f[0] == "Soil" ? QString() : f[0];
+            if (!solid.isEmpty() && !partName.count(solid)) continue;
+            exch[{c["Name"].toString(), solid}] = e;
+            if (solid.isEmpty()) sorbed.insert({c["Name"].toString(), "", ""});
+            else for (const QString &ph : partPhases[solid]) sorbed.insert({c["Name"].toString(), solid, ph});
+        }
+
+    // Initial conditions of the experiment (or of all experiments).
+    auto icEntries = [&](const QJsonObject &b, const char *key, int fields) {
+        QList<QStringList> mine, all;
+        for (const QJsonValue &x : b[key].toArray())
+        {
+            QStringList f = x.toString().split(';');
+            if (f.size() == fields - 1) f.prepend("All experiments");
+            if (f.size() < fields) continue;
+            if (f[0] == experiment) mine << f.mid(1);
+            else if (f[0] == "All experiments") all << f.mid(1);
+        }
+        return mine.isEmpty() ? all : mine;
+    };
+    std::map<QString, QJsonObject> blockItems;
+    for (const QJsonValue &v : items)
+        if (v.toObject()["GUI"].toString() == "Block") blockItems[v.toObject()["Name"].toString()] = v.toObject();
+    for (const auto &[bn, it] : blockItems)
+        for (const QStringList &f : icEntries(it, "Constituent Initial Conditions", 5))
+        {
+            const QString c = f[0], solid = f[1], ph = PhaseName(f[2]);
+            if (!consName.count(c) || ToFloat(f[3]) == 0) continue;
+            if (solid.compare("Soil", Qt::CaseInsensitive) == 0 || solid == "sorbed") sorbed.insert({c, "", ""});
+            else if (partName.count(solid) && partPhases[solid].contains(ph)) sorbed.insert({c, solid, ph});
+        }
+    {   // a constituent bound to one phase of a particle moves through all of them
+        std::set<std::tuple<QString, QString, QString>> all = sorbed;
+        for (const auto &[c, solid, ph] : sorbed)
+            if (!solid.isEmpty()) for (const QString &x : partPhases[solid]) all.insert({c, solid, x});
+        sorbed = all;
+    }
+    if (!sorption && !sorbed.empty())
+    {
+        warn << QObject::tr("sorption is off in the project settings; sorbed phases are left out");
+        sorbed.clear();
+    }
+
+    auto compartment = [&](const QString &c, const QString &solid, const QString &ph) {
+        if (solid.isEmpty()) return consName[c] + "_sorbed";
+        return consName[c] + "_" + partName[solid] + "_" + ph;
+    };
+    auto phaseName = [&](const QString &p, const QString &ph) { return partName[p] + "_" + ph; };
+
+    // Build-up and external flux sources.
+    std::map<QString, QPair<QString, QString>> sourceTarget;  // GIFMod source name -> (OHQ source, compartment)
+    for (const QJsonObject &b : buildups)
+    {
+        const GObject g(b, plist, experiment);
+        const QString name = b["Name"].toString(), target = g.val("Constituent");
+        const bool sorb = YesNo(g.val("sorb"));
+        QString comp;
+        if (consName.count(target))
+        {
+            comp = sorb ? compartment(target, "", "") : consName[target];
+            if (sorb && sorption) sorbed.insert({target, "", ""});
+        }
+        else if (partName.count(target))
+        {
+            const QString ph = sorb ? "attached" : "mobile";
+            if (partPhases[target].contains(ph)) comp = phaseName(target, ph);
+        }
+        if (comp.isEmpty() || (sorb && !sorption && consName.count(target)))
+        {
+            warn << QObject::tr("build-up %1 has no target in the model; left out").arg(name);
+            continue;
+        }
+        const bool expo = g.val("Model").toLower() == "exponential";
+        const QString src = unique(OhqName(name));
+        QStringList kv = {"type=" + QString(expo ? "GIFMod_Buildup_Exponential" : "GIFMod_Buildup_Linear"),
+                          "name=" + src, "accumulation_rate=" + Num(g.fval("acc_rate"))};
+        if (expo) kv << "saturation=" + Num(g.fval("saturation"));
+        wq.lines << "create source;" + kv.join(',');
+        sourceTarget[name] = {src, comp};
+    }
+    for (const QJsonObject &f : fluxes)
+    {
+        const GObject g(f, plist, experiment);
+        const QString name = f["Name"].toString(), target = g.val("constituent");
+        if (!consName.count(target)) { warn << QObject::tr("external flux %1 has no constituent; left out").arg(name); continue; }
+        if (!g.val("expression").trimmed().isEmpty())
+            warn << QObject::tr("external flux %1: its own transfer-rate expression is not translated; the model's formula is used").arg(name);
+        const QString model = g.val("external_flux_model").toLower();
+        QString type = "GIFMod_Flux_Constant_Rate";
+        if (model == "soil") type = "GIFMod_Flux_Soil";
+        else if (model == "free surface") type = "GIFMod_Flux_Free_Surface";
+        else if (model == "constant influx") type = "GIFMod_Flux_Constant_Influx";
+        const QString src = unique(OhqName(name));
+        QStringList kv = {"type=" + type, "name=" + src, "coefficient_value=" + Num(g.fval("coefficient"))};
+        if (type != "GIFMod_Flux_Constant_Influx") kv << "saturation=" + Num(g.fval("saturation"));
+        if (type == "GIFMod_Flux_Free_Surface")
+            kv << "velocity_exponent=" + Num(g.fval("velocity_exponent")) << "depth_exponent=" + Num(g.fval("depth_exponent"));
+        wq.lines << "create source;" + kv.join(',');
+        sourceTarget[name] = {src, consName[target]};
+    }
+
+    // Constituents and their sorbed compartments.
+    for (const QJsonObject &c : constituents)
+    {
+        const GObject g(c, plist, experiment);
+        const QString n = c["Name"].toString();
+        const bool de = g.sub.toLower().contains("exponential");
+        QStringList kv = {"type=GIFMod_Constituent", "name=" + consName[n],
+                          "diffusion_coefficient=" + Num(g.fval("diffusion")), "settling_velocity=" + Num(g.fval("vs")),
+                          "double_exponential_settling=" + QString(de ? "1" : "0"),
+                          "r_hin=" + Num(g.fval("r_hin")), "r_floc=" + Num(g.fval("r_floc")), "x_min=" + Num(g.fval("x_min")),
+                          "mobile=" + QString(g.val("mobile").isEmpty() || YesNo(g.val("mobile")) ? "1" : "0")};
+        const QString factor = g.val("exchange_rate_factor").trimmed();
+        bool numeric = false;
+        const double fv = factor.toDouble(&numeric);
+        if (factor.isEmpty() || numeric) kv << "exchange_rate_factor=" + Num(factor.isEmpty() ? 1.0 : fv);
+        else kv << "exchange_rate_factor_expression=" + factor;
+        wq.lines << "create constituent;" + kv.join(',');
+    }
+    for (const QJsonObject &p : particles)
+    {
+        const GObject &g = partObj[p["Name"].toString()];
+        const QString n = p["Name"].toString();
+        const bool de = g.val("settling_model").toLower().contains("exponential");
+        QStringList common = {"air_partitioning=" + Num(g.fval("kair")), "particle_bulk_density=" + Num(g.fval("bulkdensity")),
+                              "gifmod_particle=" + Clean(n)};
+        QStringList kv = {"type=GIFMod_Particle_Mobile", "name=" + phaseName(n, "mobile"),
+                          "phases=" + QString::number(partPhases[n].size()),
+                          "diffusion_coefficient=" + Num(g.fval("diffusion")), "particle_dispersivity=" + Num(g.fval("dispersivity")),
+                          "settling_velocity=" + Num(g.fval("vs")), "double_exponential_settling=" + QString(de ? "1" : "0"),
+                          "r_hin=" + Num(g.fval("r_hin")), "r_floc=" + Num(g.fval("r_floc")), "x_min=" + Num(g.fval("x_min"))};
+        // GIFMod's own defaults (Solid_Phase.cpp): dual phase has every
+        // attachment irreversible-type (fraction 1, no GUI property), and an
+        // unset jamming limit is 1e12.
+        for (const char *k : {"irrevcolfraction", "specsurfarea", "attachmenteff", "collectioneff", "gmax", "releasecoeff", "critvel"})
+        {
+            const QString v = g.val(k).trimmed();
+            double x = g.fval(k);
+            if (QString(k) == "irrevcolfraction" && partPhases[n].size() == 2) x = 1;
+            if (QString(k) == "gmax" && (v.isEmpty() || v == "!")) x = 1e12;
+            kv << QString(k) + "=" + Num(x);
+        }
+        wq.lines << "create constituent;" + (kv + common).join(',');
+        for (const QString &ph : partPhases[n].mid(1))
+            wq.lines << "create constituent;" + (QStringList{"type=GIFMod_Particle_Attached", "name=" + phaseName(n, ph),
+                                                             "gifmod_phase=" + ph} + common).join(',');
+    }
+    for (const auto &[c, solid, ph] : sorbed)
+    {
+        const Exchange e = exch.count({c, solid}) ? exch[{c, solid}] : Exchange();
+        QStringList kv = {"name=" + compartment(c, solid, ph), "gifmod_of=" + consName[c],
+                          "exchange_rate=" + Num(e.rate), "partitioning_coefficient=" + Num(e.kd)};
+        if (solid.isEmpty()) kv.prepend("type=GIFMod_Sorbed");
+        else
+        {
+            const GObject &g = partObj[solid];
+            kv << "gifmod_particle=" + Clean(solid) << "air_partitioning=" + Num(g.fval("kair"))
+               << "particle_bulk_density=" + Num(g.fval("bulkdensity"));
+            if (ph == "mobile")
+            {
+                kv.prepend("type=GIFMod_Sorbed_Mobile_Particle");
+                kv << "settling_velocity=" + Num(g.fval("vs")) << "diffusion_coefficient=" + Num(g.fval("diffusion"))
+                   << "particle_dispersivity=" + Num(g.fval("dispersivity"));
+                if (g.val("settling_model").toLower().contains("exponential") && g.fval("vs") != 0)
+                    warn << QObject::tr("%1: double exponential settling of particle-bound %2 uses a constant settling factor").arg(solid, c);
+            }
+            else kv << "type=GIFMod_Sorbed_Attached_Particle" << "gifmod_phase=" + ph;
+        }
+        wq.lines << "create constituent;" + kv.join(',');
+    }
+
+    // Reaction parameters and processes.
+    for (const QJsonObject &p : params)
+    {
+        const GObject g(p, plist, experiment);
+        if (!g.val("temperature_correction").isEmpty() && g.fval("temperature_correction") != 1)
+            warn << QObject::tr("reaction parameter %1: GIFMod ignores its temperature correction, and so does this model").arg(p["Name"].toString());
+        wq.lines << QString("create reaction_parameter;type=ReactionParameter,name=%1,base_value=%2")
+                        .arg(paramName[p["Name"].toString()], Num(g.fval("value")));
+    }
+    for (const QJsonObject &r : processes)
+    {
+        const QString name = r["Name"].toString();
+        QString problem;
+        const QString rate = TranslateRate(r["Rate"].toString(), consName, paramName, &problem);
+        if (rate.isEmpty())
+        {
+            warn << QObject::tr("process %1: rate %2 not translated (%3); left out").arg(name, r["Rate"].toString(), problem);
+            continue;
+        }
+        QStringList kv = {"type=GIFMod_Reaction", "name=" + unique(OhqName(name)), "rate_expression=" + rate};
+        for (const auto &[gn, on] : consName)
+        {
+            const QString st = r[gn].toString().trimmed();
+            if (st.isEmpty()) continue;
+            const QString t = TranslateRate(st, consName, paramName, &problem);
+            if (t.isEmpty()) { warn << QObject::tr("process %1: stoichiometry of %2 not translated").arg(name, gn); continue; }
+            kv << on + ":stoichiometric_constant=" + t;
+        }
+        wq.lines << "create reaction;" + kv.join(',');
+    }
+
+    // Blocks: initial concentrations, reactions switch, sources, inflow.
+    std::set<QString> seriesColumns;
+    for (const auto &[bn, b] : blocks)
+    {
+        QStringList &kv = wq.blockKv[bn];
+        if (!b.g.val("perform_rxn").isEmpty() && !YesNo(b.g.val("perform_rxn"))) kv << "perform_rxn=0";
+        const QJsonObject &it = blockItems[bn];
+        for (const QStringList &f : icEntries(it, "Particle Initial Conditions", 4))
+        {
+            const QString ph = PhaseName(f[1]);
+            if (partName.count(f[0]) && partPhases[f[0]].contains(ph))
+                kv << phaseName(f[0], ph) + ":concentration=" + Num(ToFloat(f[2]));
+        }
+        for (const QStringList &f : icEntries(it, "Constituent Initial Conditions", 5))
+        {
+            const QString c = f[0], solid = f[1], ph = PhaseName(f[2]);
+            if (!consName.count(c)) continue;
+            QString comp;
+            if (solid.isEmpty() || solid.compare("Aqueous", Qt::CaseInsensitive) == 0) comp = consName[c];
+            else if (solid.compare("Soil", Qt::CaseInsensitive) == 0 || solid == "sorbed") comp = compartment(c, "", "");
+            else if (partName.count(solid)) comp = compartment(c, solid, ph);
+            if (comp.isEmpty() || (comp != consName[c] && !sorbed.count({c, solid.compare("Soil", Qt::CaseInsensitive) == 0 || solid == "sorbed" ? QString() : solid,
+                                                                          solid.compare("Soil", Qt::CaseInsensitive) == 0 || solid == "sorbed" ? QString() : ph})))
+                continue;
+            kv << comp + ":concentration=" + Num(ToFloat(f[3]));
+        }
+        QStringList srcs;
+        const QString bu = b.g.val("buildup").trimmed();
+        if (!bu.isEmpty()) srcs << bu;
+        for (const QString &x : b.g.val("externalflux").split(';'))
+            if (!x.trimmed().isEmpty()) srcs << x.trimmed();
+        std::set<QString> taken;
+        for (const QString &s : srcs)
+        {
+            if (!sourceTarget.count(s)) continue;
+            const auto &[src, comp] = sourceTarget[s];
+            if (taken.count(comp))
+            {
+                warn << QObject::tr("%1: only one build-up or external flux per constituent is used (%2 left out)").arg(bn, s);
+                continue;
+            }
+            taken.insert(comp);
+            kv << comp + ":external_source=" + src;
+        }
+        if (!b.inflow.isEmpty())
+        {
+            auto addInflow = [&](const QString &gname, const QString &comp) {
+                if (HasSeriesColumn(b.inflow[0], modelDir, gname))
+                    kv << comp + ":inflow_concentration=" + ConvertSeries(b.inflow[0], outDir, modelDir, gname.toLower(), &warn);
+            };
+            for (const auto &[gn, on] : consName) addInflow(gn, on);
+            for (const auto &[gn, on] : partName) addInflow(gn, phaseName(gn, "mobile"));
+        }
+    }
+    for (const Connector &c : conns)
+    {
+        if (YesNo(c.g.val("settling"))) wq.linkKv[c.name] << "settling=1";
+        if (!c.g.val("dispersion_expression").trimmed().isEmpty())
+            warn << QObject::tr("%1: dispersion expression is not translated yet").arg(c.name);
+    }
+    auto label = [](const QString &ph) {
+        if (ph == "mobile") return QString("Mobile");
+        if (ph == "attached") return QString("Attached");
+        if (ph == "r_attached") return QString("Reversible attached");
+        return QString("Irreversible attached");
+    };
+    for (const auto &[g, o] : consName)
+    {
+        wq.objects[g] = o;
+        wq.compartments[o] = "C|" + g + "||";
+    }
+    for (const auto &[g, o] : paramName) wq.objects[g] = o;
+    for (const auto &[g, st] : sourceTarget) wq.objects[g] = st.first;
+    for (const auto &[g, o] : partName)
+    {
+        wq.objects[g] = phaseName(g, "mobile");
+        for (const QString &ph : partPhases[g]) wq.compartments[phaseName(g, ph)] = "P|" + g + "|" + label(ph);
+    }
+    for (const auto &[c, solid, ph] : sorbed)
+        wq.compartments[compartment(c, solid, ph)] = "C|" + c + "|" + (solid.isEmpty() ? QString("Soil") : solid) + "|" + (solid.isEmpty() ? QString() : label(ph));
+    return wq;
+}
+
 } // namespace
 
 bool ToScript(const QJsonObject &model, const QString &modelDir, const QString &outDir,
@@ -560,6 +1049,9 @@ bool ToScript(const QJsonObject &model, const QString &modelDir, const QString &
         conns << c;
     }
 
+    const WaterQuality wq = ImportWaterQuality(items, plist, experiment, modelDir, outDir, blocks, conns, warn);
+    out->wqObjects = wq.objects;
+    out->wqCompartments = wq.compartments;
     auto ent = [&](const QString &n) -> const GObject * { auto i = ents.find(n); return i == ents.end() ? nullptr : &i->second; };
     const GObject *proj = ent("Project settings"), *solver = ent("Solver settings"), *climate = ent("Climate settings");
     QStringList L;
@@ -620,6 +1112,7 @@ bool ToScript(const QJsonObject &model, const QString &modelDir, const QString &
         createdEt.insert(name);
     }
 
+    L << wq.lines;
     for (const QString &n : blockOrder)
     {
         const Block &b = blocks[n];
@@ -640,6 +1133,7 @@ bool ToScript(const QJsonObject &model, const QString &modelDir, const QString &
             if (b.inflow.size() > 1) warn << QObject::tr("%1: only the first of %2 inflow files is used").arg(b.name).arg(b.inflow.size());
             kv << "inflow=" + ConvertSeries(b.inflow[0], outDir, modelDir, "flow", &warn);
         }
+        if (wq.blockKv.count(b.name)) kv << wq.blockKv.at(b.name);
         L << "create block;" + kv.join(',');
     }
 
@@ -676,6 +1170,7 @@ bool ToScript(const QJsonObject &model, const QString &modelDir, const QString &
                 kv << q + "=" + Num(c.fp[slot]);
         if (!c.flowExpr.isEmpty()) kv << "flow_expression=" + c.flowExpr;
         if (!c.areaExpr.isEmpty()) kv << "area_expression=" + c.areaExpr;
+        if (wq.linkKv.count(c.name)) kv << wq.linkKv.at(c.name);
         L << "create link;" + kv.join(',');
     }
     out->script = L.join('\n') + "\n";
@@ -701,11 +1196,25 @@ bool ReadRaw(const QString &path, QString *header, Items *items)
 }
 
 // "create block;k=v,k=v" lines of an imported script, by object name.
-void ParseScript(const QString &script, std::map<QString, Values> *blocks, std::map<QString, Values> *links)
+void ParseScript(const QString &script, std::map<QString, Values> *blocks, std::map<QString, Values> *links,
+                 std::map<QString, Values> *others = nullptr)
 {
     for (const QString &line : script.split('\n'))
     {
         const bool isBlock = line.startsWith("create block;"), isLink = line.startsWith("create link;");
+        const bool isOther = line.startsWith("create constituent;") || line.startsWith("create source;")
+                             || line.startsWith("create reaction_parameter;");
+        if (isOther && others)
+        {
+            Values v;
+            for (const QString &kv : line.mid(line.indexOf(';') + 1).split(','))
+            {
+                const int e = kv.indexOf('=');
+                if (e > 0) v[kv.left(e).trimmed()] = kv.mid(e + 1).trimmed();
+            }
+            (*others)[v["name"]] = v;
+            continue;
+        }
         if (!isBlock && !isLink) continue;
         Values v;
         for (const QString &kv : line.mid(line.indexOf(';') + 1).split(','))
@@ -723,7 +1232,9 @@ Values CurrentValues(Object *o)
     QuanSet *vars = o->GetVars();
     for (auto it = vars->const_begin(); it != vars->const_end(); ++it)
     {
-        v[QString::fromStdString(it->first)] = QString::fromStdString(o->Variable(it->first)->GetProperty());
+        // A constituent's initial concentration is an expression quantity holding a value.
+        const bool ic = QString::fromStdString(it->first).endsWith(":concentration");
+        v[QString::fromStdString(it->first)] = QString::fromStdString(o->Variable(it->first)->GetProperty(ic));
     }
     v["name"] = QString::fromStdString(o->GetName());
     return v;
@@ -765,6 +1276,7 @@ QList<GVal> BlockCodes(const QString &type, const Values &v)
     for (const auto &[q, code] : params)
         if (v.count(q)) n(code, D(v, q));
     out.append({"h_s_expression", S(v, "h_s_expression"), false, 0});
+    out.append({"perform_rxn", v.count("perform_rxn") && D(v, "perform_rxn") == 0 ? QString("No") : QString("Yes"), false, 0});
     return out;
 }
 
@@ -785,6 +1297,7 @@ QList<GVal> LinkCodes(const Values &v)
     if (v.count("z1") && D(v, "z1") > -999999) n("dam", D(v, "z1"));
     out.append({"flow_expression", S(v, "flow_expression"), false, 0});
     out.append({"area_expression", S(v, "area_expression"), false, 0});
+    out.append({"settling", v.count("settling") && D(v, "settling") != 0 ? QString("Yes") : QString("No"), false, 0});
     return out;
 }
 
@@ -847,6 +1360,62 @@ QString LinkGifmodType(const QString &ohqType)
     return "Default";
 }
 
+// GIFMod entity property code -> OHQ quantity, by entity type.
+QList<std::pair<QString, QString>> EntityQuantities(const QString &type)
+{
+    if (type == "Constituent")
+        return {{"diffusion", "diffusion_coefficient"}, {"vs", "settling_velocity"}, {"r_hin", "r_hin"},
+                {"r_floc", "r_floc"}, {"x_min", "x_min"}};
+    if (type == "Particle")
+        return {{"kair", "air_partitioning"}, {"bulkdensity", "particle_bulk_density"}, {"diffusion", "diffusion_coefficient"},
+                {"dispersivity", "particle_dispersivity"}, {"vs", "settling_velocity"}, {"r_hin", "r_hin"},
+                {"r_floc", "r_floc"}, {"x_min", "x_min"}, {"irrevcolfraction", "irrevcolfraction"},
+                {"specsurfarea", "specsurfarea"}, {"attachmenteff", "attachmenteff"}, {"collectioneff", "collectioneff"},
+                {"gmax", "gmax"}, {"releasecoeff", "releasecoeff"}, {"critvel", "critvel"}};
+    if (type == "Reaction parameter") return {{"value", "base_value"}};
+    if (type == "Build-up") return {{"acc_rate", "accumulation_rate"}, {"saturation", "saturation"}};
+    if (type == "External flux")
+        return {{"coefficient", "coefficient_value"}, {"saturation", "saturation"},
+                {"velocity_exponent", "velocity_exponent"}, {"depth_exponent", "depth_exponent"}};
+    return {};
+}
+
+// Rewrites a block's initial concentrations for the experiment when any
+// differs from what the original file gave.
+void WriteInitialConcentrations(QMap<QString, QVariant> &item, const Values &now, const Values *base,
+                                const std::map<QString, QString> &compartments, const QString &experiment,
+                                bool allExperiments)
+{
+    if (compartments.empty()) return;
+    bool changed = false;
+    QStringList cons, parts;
+    for (const auto &[comp, key] : compartments)
+    {
+        const QString q = comp + ":concentration";
+        const double v = D(now, q.toUtf8().constData());
+        const double b = base ? D(*base, q.toUtf8().constData()) : 0.0;
+        if (std::fabs(v - b) > 1e-12 * std::max(1.0, std::fabs(b))) changed = true;
+        if (v == 0) continue;
+        const QStringList f = key.split('|');
+        if (f[0] == "C") cons << experiment + ";" + f[1] + ";" + f[2] + ";" + f[3] + ";" + Num(v);
+        else parts << experiment + ";" + f[1] + ";" + f[2] + ";" + Num(v);
+    }
+    if (!changed) return;
+    auto rewrite = [&](const char *k, const QStringList &mine, int fields) {
+        QStringList keep;
+        for (const QString &x : item.value(k).toStringList())
+        {
+            const QStringList f = x.split(';');
+            const QString e = f.size() == fields - 1 ? QString("All experiments") : f.value(0);
+            if (e == experiment || (allExperiments && e == "All experiments")) continue;
+            keep << x;
+        }
+        item[k] = keep + mine;
+    };
+    rewrite("Constituent Initial Conditions", cons, 5);
+    rewrite("Particle Initial Conditions", parts, 4);
+}
+
 // What GIFMod gives an object that has no stored properties (its defaults).
 Values DefaultBlockValues(const QString &type, const QString &sub, const PropList &plist, const QString &experiment)
 {
@@ -892,7 +1461,8 @@ bool WriteGifm(System *sys, const QString &path, const QString &original,
     }
 
     // What the original gives, to write only what changed.
-    std::map<QString, Values> baseBlocks, baseLinks;
+    std::map<QString, Values> baseBlocks, baseLinks, baseOthers;
+    std::map<QString, QString> wqObjects, wqCompartments;
     QStringList exps;
     QString experiment = experimentIn;
     {
@@ -902,7 +1472,9 @@ bool WriteGifm(System *sys, const QString &path, const QString &original,
         if (!model.isEmpty() && ToScript(model, QFileInfo(source).absolutePath(), QDir::tempPath(), resourceDir,
                                          experimentIn, &r, &err))
         {
-            ParseScript(r.script, &baseBlocks, &baseLinks);
+            ParseScript(r.script, &baseBlocks, &baseLinks, &baseOthers);
+            wqObjects = r.wqObjects;
+            wqCompartments = r.wqCompartments;
             exps = r.experiments;
             experiment = r.experiment;
         }
@@ -910,7 +1482,7 @@ bool WriteGifm(System *sys, const QString &path, const QString &original,
     if (exps.isEmpty()) exps << (experiment.isEmpty() ? QString("experiment1") : experiment);
     if (experiment.isEmpty()) experiment = exps[0];
     const bool allExperiments = exps.size() == 1;
-    if (original.isEmpty()) baseBlocks.clear(), baseLinks.clear();
+    if (original.isEmpty()) baseBlocks.clear(), baseLinks.clear(), baseOthers.clear();
 
     auto setProps = [&](QMap<QString, QVariant> &item, const QList<PropRow> &rows,
                         const QList<GVal> &now, const QList<GVal> *before, const QString &objname) {
@@ -996,6 +1568,7 @@ bool WriteGifm(System *sys, const QString &path, const QString &original,
                    << GVal{"y", Num(D(baseBlocks[name], "y")), true, D(baseBlocks[name], "y")};
         }
         setProps(item, rows, cur, &before, name);
+        WriteInitialConcentrations(item, now, haveBase ? &baseBlocks[name] : nullptr, wqCompartments, experiment, allExperiments);
         if (exists) items[blockItem[name]] = item;
         else added << item;
     }
@@ -1088,6 +1661,39 @@ bool WriteGifm(System *sys, const QString &path, const QString &original,
                               {"Properties", DecodeProperties(items[i].value("Properties").toString())}}, plist, experiment);
         for (const GVal &c : cur) before << GVal{c.code, g.val(c.code), true, g.fval(c.code)};
         setProps(items[i], plist.props("Entity", n, n), cur, &before, n);
+    }
+
+    // Water-quality entities: parameters edited in the app.
+    for (int i = 0; i < items.size(); i++)
+    {
+        if (items[i].value("GUI").toString() != "Entity") continue;
+        const QString n = items[i].value("Name").toString(), type = items[i].value("Type").toString();
+        const auto map = EntityQuantities(type);
+        if (map.isEmpty() || !wqObjects.count(n)) continue;
+        const QString on = wqObjects[n];
+        Object *obj = sys->constituent(on.toStdString());
+        if (!obj) obj = sys->source(on.toStdString());
+        if (!obj) obj = sys->reactionparameter(on.toStdString());
+        if (!obj || !baseOthers.count(on)) continue;
+        const Values now = CurrentValues(obj), &was = baseOthers[on];
+        const QList<PropRow> rows = plist.props("Entity", type, items[i].value("SubType").toString());
+        QList<GVal> cur, before;
+        for (const auto &[code, q] : map)
+        {
+            if (!was.count(q) || !now.count(q) || !FindRow(rows, code)) continue;
+            cur << GVal{code, S(now, q.toUtf8().constData()), true, D(now, q.toUtf8().constData())};
+            before << GVal{code, S(was, q.toUtf8().constData()), true, D(was, q.toUtf8().constData())};
+        }
+        setProps(items[i], rows, cur, &before, n);
+    }
+    {   // what the app cannot save into GIFMod's format
+        std::set<QString> known;
+        for (const auto &[g, o] : wqObjects) known.insert(o);
+        for (const auto &[c, k] : wqCompartments) known.insert(c);
+        for (unsigned int k = 0; k < sys->ConstituentsCount(); k++)
+            if (!known.count(QString::fromStdString(sys->constituent(k)->GetName())))
+                warn << QObject::tr("constituent %1 was added in this app; GIFMod files cannot hold it yet, not saved")
+                        .arg(QString::fromStdString(sys->constituent(k)->GetName()));
     }
 
     // Drop blocks and connectors that were deleted, then add the new ones.
@@ -1189,6 +1795,101 @@ bool RestructureExperiments(const QString &source, const QString &path, const QS
     QDataStream o(&f);
     o.setVersion(QDataStream::Qt_4_5);
     o << (header.isEmpty() ? QString("GIFMod Data File version 1.3") : header) << items;
+    return o.status() == QDataStream::Ok;
+}
+
+// Test and scripting helper: edits raw .GIFM items (see legacy.h).
+bool PatchGifm(const QString &in, const QJsonArray &ops, const QString &out, const QString &resourceDir, QString *error)
+{
+    const PropList plist(QDir(resourceDir).absoluteFilePath("GIFModGUIPropList.csv"));
+    QString header;
+    Items items;
+    if (!ReadRaw(in, &header, &items))
+    {
+        if (error) *error = QObject::tr("cannot read %1").arg(in);
+        return false;
+    }
+    QStringList exps;
+    for (const auto &it : items)
+        if (it.value("GUI").toString() == "Graphic Widget") exps = it.value("Experiments").toStringList();
+    auto toVariant = [](const QJsonValue &v) -> QVariant {
+        if (v.isArray())
+        {
+            QStringList l;
+            for (const QJsonValue &x : v.toArray()) l << x.toString();
+            return l;
+        }
+        if (v.isDouble()) return v.toDouble();
+        if (v.isBool()) return v.toBool();
+        return v.toString();
+    };
+    for (const QJsonValue &opv : ops)
+    {
+        const QJsonObject op = opv.toObject();
+        int idx = -1;
+        if (op.contains("new"))
+        {
+            QMap<QString, QVariant> item;
+            const QJsonObject n = op["new"].toObject();
+            for (auto it = n.begin(); it != n.end(); ++it) item[it.key()] = toVariant(it.value());
+            if (item.value("GUI").toString() == "Entity")
+            {
+                if (!item.contains("Properties")) item["Properties"] = QString();
+                if (!item.contains("Solid exchange parameters")) item["Solid exchange parameters"] = QStringList();
+            }
+            items << item;
+            idx = items.size() - 1;
+        }
+        else
+        {
+            const QJsonObject f = op["find"].toObject();
+            for (int i = 0; i < items.size() && idx < 0; i++)
+            {
+                bool ok = true;
+                for (auto it = f.begin(); it != f.end(); ++it)
+                    if (items[i].value(it.key()).toString() != it.value().toString()) ok = false;
+                if (ok) idx = i;
+            }
+            if (idx < 0)
+            {
+                if (error) *error = QObject::tr("no item matches %1").arg(QString(QJsonDocument(f).toJson(QJsonDocument::Compact)));
+                return false;
+            }
+        }
+        auto &item = items[idx];
+        if (op["delete"].toBool()) { items.removeAt(idx); continue; }
+        const QJsonObject set = op["set"].toObject();
+        for (auto it = set.begin(); it != set.end(); ++it) item[it.key()] = toVariant(it.value());
+        const QJsonObject props = op["props"].toObject();
+        if (!props.isEmpty())
+        {
+            const QList<PropRow> rows = plist.props(item.value("GUI").toString(), item.value("Type").toString(),
+                                                    item.value("SubType").toString());
+            PropEntries pe(item.value("Properties").toString());
+            for (auto it = props.begin(); it != props.end(); ++it)
+            {
+                const PropRow *r = FindRow(rows, it.key());
+                if (!r)
+                {
+                    if (error) *error = QObject::tr("%1 has no property %2").arg(item.value("Name").toString(), it.key());
+                    return false;
+                }
+                const QString name = Reform(r->name).toLower(), raw = RawValue(*r, it.value().toVariant().toString());
+                pe.set("All experiments", name, raw);
+                for (const QString &e : exps) pe.set(e, name, raw);
+            }
+            item["Properties"] = pe.compact();
+        }
+    }
+    QFile f(out);
+    if (!f.open(QIODevice::WriteOnly))
+    {
+        if (error) *error = QObject::tr("cannot write %1").arg(out);
+        return false;
+    }
+    QDataStream o(&f);
+    o.setVersion(QDataStream::Qt_4_5);
+    o << header << items;
     return o.status() == QDataStream::Ok;
 }
 

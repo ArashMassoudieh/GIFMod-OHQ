@@ -455,6 +455,171 @@ bool SaveLegacy(System *sys, const QString &path, const QString &resourceDir,
     return true;
 }
 
+// Two-argument _max/_min as (a+b+|a-b|)/2 and (a+b-|a-b|)/2 (no ';', which
+// OHQ scripts split values on).
+string NoSemicolon(string e)
+{
+    for (;;)
+    {
+        size_t at = string::npos;
+        bool isMax = false;
+        for (const char *f : {"_max(", "_min("})
+        {
+            const size_t k = e.rfind(f);
+            if (k != string::npos && (at == string::npos || k > at)) { at = k; isMax = string(f) == "_max("; }
+        }
+        if (at == string::npos) return e;
+        const size_t open = at + 4;
+        int depth = 0;
+        size_t semi = string::npos, close = string::npos;
+        for (size_t i = open; i < e.size(); i++)
+        {
+            if (e[i] == '(') depth++;
+            else if (e[i] == ')') { if (--depth == 0) { close = i; break; } }
+            else if (e[i] == ';' && depth == 1 && semi == string::npos) semi = i;
+        }
+        if (close == string::npos || semi == string::npos) return e;
+        const string a = e.substr(open + 1, semi - open - 1), b = e.substr(semi + 1, close - semi - 1);
+        e = e.substr(0, at) + "(((" + a + ")+(" + b + ")" + (isMax ? "+" : "-") + "_abs((" + a + ")-(" + b + ")))/2)" + e.substr(close + 1);
+    }
+}
+
+// GIFMod's sorption exchange and particle phase transfer as OHQ reactions
+// (CMedium::getres_C/getres_Q), made on the copy that is solved from the
+// parameters on the constituents, so that editing those takes effect.
+void PrepareWaterQuality(System *sys, QStringList &notes)
+{
+    const string tiny = "0.0000000001";
+    std::map<string, Constituent *> particle;          // GIFMod particle -> mobile phase
+    std::map<string, std::map<string, string>> phaseOf; // particle -> phase -> OHQ name
+    std::map<std::pair<string, string>, std::map<string, string>> boundTo;  // (constituent, particle) -> phase -> name
+    for (unsigned int i = 0; i < sys->ConstituentsCount(); i++)
+    {
+        Constituent *c = sys->constituent(i);
+        const string t = c->GetType(), p = StringProp(c, "gifmod_particle");
+        if (t == "GIFMod_Particle_Mobile") { particle[p] = c; phaseOf[p]["mobile"] = c->GetName(); }
+        if (t == "GIFMod_Particle_Attached") phaseOf[p][StringProp(c, "gifmod_phase")] = c->GetName();
+        if (t == "GIFMod_Sorbed_Mobile_Particle") boundTo[{StringProp(c, "gifmod_of"), p}]["mobile"] = c->GetName();
+        if (t == "GIFMod_Sorbed_Attached_Particle") boundTo[{StringProp(c, "gifmod_of"), p}][StringProp(c, "gifmod_phase")] = c->GetName();
+    }
+    // Phase compartments take the particle's own parameters.
+    for (unsigned int i = 0; i < sys->ConstituentsCount(); i++)
+    {
+        Constituent *c = sys->constituent(i);
+        const string t = c->GetType();
+        if (t != "GIFMod_Particle_Attached" && t.rfind("GIFMod_Sorbed_", 0) != 0) continue;
+        auto it = particle.find(StringProp(c, "gifmod_particle"));
+        if (it == particle.end()) continue;
+        for (const char *q : {"air_partitioning", "particle_bulk_density", "settling_velocity", "diffusion_coefficient", "particle_dispersivity"})
+            if (c->HasQuantity(q)) Set(c, q, Val(it->second, q));
+    }
+
+    int n = 0;
+    auto create = [&](const string &rate, const std::vector<std::pair<string, double>> &stoich) {
+        // as Command::Execute does for "create reaction"
+        const string name = "gifmod_exchange_" + std::to_string(++n);
+        Reaction r;
+        r.SetName(name);
+        r.SetType("GIFMod_Exchange");
+        sys->AddReaction(r);
+        Reaction *x = sys->reaction(name);
+        bool ok = x && x->SetProperty("rate_expression", NoSemicolon(rate), true, false);
+        for (const auto &[c, v] : stoich)
+            ok = ok && x->SetProperty(c + ":stoichiometric_constant", gexpr::exact(v), true, false);
+        if (!ok)
+            notes << QObject::tr("water quality: could not create the exchange %1").arg(QString::fromStdString(rate));
+    };
+    auto factorOf = [&](Constituent *c) -> string {
+        const string e = StringProp(c, "exchange_rate_factor_expression");
+        if (!e.empty())
+        {
+            try
+            {
+                gexpr::Emitter em([](char, const string &x) { return BlockCode(std::atoi(x.c_str())); }, true);
+                return "(" + em.translate(*gexpr::parse(e)) + ")";
+            }
+            catch (const std::exception &ex)
+            {
+                notes << QObject::tr("%1: exchange rate factor %2 not translated (%3); 1 is used")
+                             .arg(QString::fromStdString(c->GetName()), QString::fromStdString(e), ex.what());
+            }
+        }
+        return gexpr::exact(Val(c, "exchange_rate_factor"));
+    };
+    auto mobileCap = [&](Constituent *c) {
+        return "_max(Storage+" + gexpr::exact(Val(c, "air_partitioning")) + "*gifmod_air_content;" + tiny + ")";
+    };
+    auto attachedCap = [&](Constituent *c) {
+        const double rho = Val(c, "particle_bulk_density");
+        return "(" + (rho != 0 ? gexpr::exact(rho) : string("bulk_density")) + "*volume+" + tiny + ")";
+    };
+
+    // Sorption exchange: k * f * (kd * C - Cs) per unit capacity.
+    for (unsigned int i = 0; i < sys->ConstituentsCount(); i++)
+    {
+        Constituent *c = sys->constituent(i);
+        const string t = c->GetType();
+        if (t.rfind("GIFMod_Sorbed", 0) != 0) continue;
+        const double k = Val(c, "exchange_rate"), kd = Val(c, "partitioning_coefficient");
+        Constituent *aq = sys->constituent(StringProp(c, "gifmod_of"));
+        if (k == 0 || !aq) continue;
+        const string f = factorOf(aq), C = aq->GetName(), S = c->GetName();
+        if (t == "GIFMod_Sorbed")
+            create(gexpr::exact(k) + "*" + f + "*(" + gexpr::exact(kd) + "*" + C + "-" + S + ")*(volume*bulk_density)",
+                   {{C, -1}, {S, 1}});
+        else
+        {
+            const string p = StringProp(c, "gifmod_particle");
+            const string ph = t == "GIFMod_Sorbed_Mobile_Particle" ? "mobile" : StringProp(c, "gifmod_phase");
+            if (!phaseOf[p].count(ph)) continue;
+            const string G = phaseOf[p][ph];
+            const string cap = ph == "mobile" ? mobileCap(c) : attachedCap(c);
+            create(gexpr::exact(k) + "*" + f + "*(" + gexpr::exact(kd) + "*" + C + "*" + G + "-" + S + ")*" + cap,
+                   {{C, -1}, {S, 1}});
+        }
+    }
+
+    // Particle phase transfer, K[l][k] * G_l * V, for the particle and for
+    // what is sorbed on it.
+    for (const auto &[p, mob] : particle)
+    {
+        const int phases = int(Val(mob, "phases") + 0.5);
+        if (phases < 2) continue;
+        const double irr = Val(mob, "irrevcolfraction"), ssa = Val(mob, "specsurfarea"), ae = Val(mob, "attachmenteff"),
+                     ce = Val(mob, "collectioneff"), gmax = Val(mob, "gmax"), rel = Val(mob, "releasecoeff"),
+                     vc = Val(mob, "critvel");
+        auto &ph = phaseOf[p];
+        std::vector<std::tuple<string, string, string>> K;   // from, to, coefficient
+        const string release = gexpr::exact(ssa * rel) + "*_pos(_abs(gifmod_velocity)-" + gexpr::exact(vc) + ")";
+        if (gmax == 0 && ssa * ae * ce != 0)
+            notes << QObject::tr("particle %1: saturation attachment concentration is 0; no attachment").arg(QString::fromStdString(p));
+        if (phases == 2 && ph.count("attached"))
+        {
+            if (gmax != 0)
+                K.push_back({"mobile", "attached", gexpr::exact(irr * ssa * ae * ce) + "*_abs(gifmod_velocity)*(" + gexpr::exact(gmax) + "-" + ph["attached"] + ")/" + gexpr::exact(gmax)});
+            K.push_back({"attached", "mobile", release});
+        }
+        if (phases == 3 && ph.count("ir_attached") && ph.count("r_attached"))
+        {
+            const string room = "(" + gexpr::exact(gmax) + "-" + ph["ir_attached"] + "-" + ph["r_attached"] + ")/" + gexpr::exact(gmax);
+            if (gmax != 0)
+            {
+                K.push_back({"mobile", "ir_attached", gexpr::exact(irr * ssa * ae * ce) + "*_abs(gifmod_velocity)*" + room});
+                K.push_back({"mobile", "r_attached", gexpr::exact((1 - irr) * ssa * ae * ce) + "*_abs(gifmod_velocity)*" + room});
+            }
+            K.push_back({"r_attached", "mobile", release});
+        }
+        for (const auto &[from, to, coef] : K)
+        {
+            if (!ph.count(from) || !ph.count(to)) continue;
+            create("(" + coef + ")*" + ph[from] + "*volume", {{ph[from], -1}, {ph[to], 1}});
+            for (auto &[key, bound] : boundTo)
+                if (key.second == p && bound.count(from) && bound.count(to))
+                    create("(" + coef + ")*" + bound[from] + "*volume", {{bound[from], -1}, {bound[to], 1}});
+        }
+    }
+}
+
 QStringList PrepareForRun(System *sys)
 {
     QStringList notes;
@@ -537,6 +702,7 @@ QStringList PrepareForRun(System *sys)
         const QString n = ApplyLinkFormula(l, a, b);
         if (!n.isEmpty()) notes << n;
     }
+    PrepareWaterQuality(sys, notes);
     return notes;
 }
 

@@ -7,6 +7,7 @@
 //   --save-gifm <file>   write the model as a legacy .GIFM and stop
 //   A .GIFM model is imported first (src/legacy.cpp); the script is written
 //   next to it as <name>.imported.ohq. --experiment <name> picks the experiment.
+#include <QJsonDocument>
 #include "System.h"
 #include "Script.h"
 #include <QCoreApplication>
@@ -22,6 +23,15 @@
 int main(int argc, char *argv[])
 {
     QCoreApplication a(argc, argv);
+    if (argc == 6 && std::string(argv[1]) == "--patch-gifm")
+    {   // ohq_run --patch-gifm in.GIFM patch.json out.GIFM resource_dir
+        QFile pf(argv[3]);
+        if (!pf.open(QIODevice::ReadOnly)) { std::cerr << "cannot read " << argv[3] << "\n"; return 1; }
+        QString err;
+        if (!legacy::PatchGifm(argv[2], QJsonDocument::fromJson(pf.readAll()).array(), argv[4], argv[5], &err))
+        { std::cerr << err.toStdString() << "\n"; return 1; }
+        return 0;
+    }
     if (argc < 4) { std::cerr << "usage: ohq_run model template_dir settings.json [--gifmod-prepare] [--save-json f]\n"; return 2; }
     bool prepare = false; std::string savejson, experiment, savegifm, exportohq, compareohq; std::vector<std::pair<std::string, std::string>> ops;
     for (int i = 4; i < argc; i++)

@@ -1,0 +1,2 @@
+[{"find": {"GUI": "Block", "Name": "Pond"},
+  "set": {"Constituent Initial Conditions": ["experiment1;DO;;;8", "experiment1;DOC;;;20", "experiment1;NH3;;;5", "experiment1;NOx;;;0.5"]}}]

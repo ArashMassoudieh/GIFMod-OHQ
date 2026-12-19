@@ -2,3 +2,4 @@ build/
 *.pro.user
 __pycache__/
 recentFiles.txt
+tools/gifmod2ohq/runs_cpp/

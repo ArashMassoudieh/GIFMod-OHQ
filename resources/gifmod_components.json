@@ -443,6 +443,27 @@
    "type": "string",
    "default": "",
    "ask_user": "false"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Soil": {
@@ -679,6 +700,39 @@
    "default": "GIFMod tables",
    "ask_user": "true",
    "includeinoutput": "false"
+  },
+  "perform_rxn": {
+   "type": "value",
+   "description": "Conduct reactions (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "1",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_unit": {
+   "type": "expression",
+   "expression": "1",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_rxn_capacity": {
+   "type": "expression",
+   "expression": "(Storage+0.001)*perform_rxn",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_air_content": {
+   "type": "expression",
+   "expression": "_pos(volume*theta_s-Storage)",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_velocity": {
+   "type": "expression",
+   "expression": "gifmod_link_velocity.m",
+   "ask_user": "false",
+   "includeinoutput": "false",
+   "description": "Largest |Q|/A over the block's connectors (GIFMod's block velocity)"
   }
  },
  "GIFMod_Pond": {
@@ -915,6 +969,39 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "perform_rxn": {
+   "type": "value",
+   "description": "Conduct reactions (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "1",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_unit": {
+   "type": "expression",
+   "expression": "1",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_rxn_capacity": {
+   "type": "expression",
+   "expression": "(Storage+0.001)*perform_rxn",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_air_content": {
+   "type": "expression",
+   "expression": "0",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_velocity": {
+   "type": "expression",
+   "expression": "gifmod_link_velocity.m",
+   "ask_user": "false",
+   "includeinoutput": "false",
+   "description": "Largest |Q|/A over the block's connectors (GIFMod's block velocity)"
   }
  },
  "GIFMod_Storage": {
@@ -1143,6 +1230,39 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "perform_rxn": {
+   "type": "value",
+   "description": "Conduct reactions (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "1",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_unit": {
+   "type": "expression",
+   "expression": "1",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_rxn_capacity": {
+   "type": "expression",
+   "expression": "(Storage+0.001)*perform_rxn",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_air_content": {
+   "type": "expression",
+   "expression": "0",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_velocity": {
+   "type": "expression",
+   "expression": "gifmod_link_velocity.m",
+   "ask_user": "false",
+   "includeinoutput": "false",
+   "description": "Largest |Q|/A over the block's connectors (GIFMod's block velocity)"
   }
  },
  "GIFMod_Catchment": {
@@ -1379,6 +1499,39 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "perform_rxn": {
+   "type": "value",
+   "description": "Conduct reactions (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "1",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_unit": {
+   "type": "expression",
+   "expression": "1",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_rxn_capacity": {
+   "type": "expression",
+   "expression": "(Storage+0.001)*perform_rxn",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_air_content": {
+   "type": "expression",
+   "expression": "0",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_velocity": {
+   "type": "expression",
+   "expression": "gifmod_link_velocity.m",
+   "ask_user": "false",
+   "includeinoutput": "false",
+   "description": "Largest |Q|/A over the block's connectors (GIFMod's block velocity)"
   }
  },
  "GIFMod_Darcy": {
@@ -1607,6 +1760,39 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "perform_rxn": {
+   "type": "value",
+   "description": "Conduct reactions (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "1",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_unit": {
+   "type": "expression",
+   "expression": "1",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_rxn_capacity": {
+   "type": "expression",
+   "expression": "(Storage+0.001)*perform_rxn",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_air_content": {
+   "type": "expression",
+   "expression": "0",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_velocity": {
+   "type": "expression",
+   "expression": "gifmod_link_velocity.m",
+   "ask_user": "false",
+   "includeinoutput": "false",
+   "description": "Largest |Q|/A over the block's connectors (GIFMod's block velocity)"
   }
  },
  "GIFMod_Stream": {
@@ -1843,6 +2029,39 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "perform_rxn": {
+   "type": "value",
+   "description": "Conduct reactions (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "1",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_unit": {
+   "type": "expression",
+   "expression": "1",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_rxn_capacity": {
+   "type": "expression",
+   "expression": "(Storage+0.001)*perform_rxn",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_air_content": {
+   "type": "expression",
+   "expression": "0",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_velocity": {
+   "type": "expression",
+   "expression": "gifmod_link_velocity.m",
+   "ask_user": "false",
+   "includeinoutput": "false",
+   "description": "Largest |Q|/A over the block's connectors (GIFMod's block velocity)"
   }
  },
  "GIFMod_Catchment_Catchment": {
@@ -1941,6 +2160,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Catchment_va": {
@@ -2037,6 +2277,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Catchment_up": {
@@ -2135,6 +2396,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Catchment_up_va": {
@@ -2231,6 +2513,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Darcy": {
@@ -2311,6 +2614,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Darcy_up": {
@@ -2391,6 +2715,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Pond": {
@@ -2489,6 +2834,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Pond_va": {
@@ -2585,6 +2951,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Pond_up": {
@@ -2656,6 +3043,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Pond_up_va": {
@@ -2734,6 +3142,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Soil": {
@@ -2814,6 +3243,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Soil_up": {
@@ -2894,6 +3344,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Storage": {
@@ -2974,6 +3445,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Storage_up": {
@@ -3045,6 +3537,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Stream": {
@@ -3143,6 +3656,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Stream_va": {
@@ -3239,6 +3773,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Stream_up": {
@@ -3310,6 +3865,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Stream_up_va": {
@@ -3388,6 +3964,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Darcy_Catchment": {
@@ -3468,6 +4065,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Darcy_Catchment_up": {
@@ -3548,6 +4166,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Darcy_Darcy": {
@@ -3628,6 +4267,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Darcy_Darcy_up": {
@@ -3699,6 +4359,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Darcy_Pond": {
@@ -3779,6 +4460,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Darcy_Pond_up": {
@@ -3850,6 +4552,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Darcy_Soil": {
@@ -3937,6 +4660,27 @@
    "delegate": "ComboBox;items:GIFMod tables,Exact formula",
    "default": "GIFMod tables",
    "ask_user": "true",
+   "includeinoutput": "false"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
    "includeinoutput": "false"
   }
  },
@@ -4026,6 +4770,27 @@
    "default": "GIFMod tables",
    "ask_user": "true",
    "includeinoutput": "false"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Darcy_Stream": {
@@ -4097,6 +4862,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Darcy_Stream_up": {
@@ -4177,6 +4963,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond_Catchment": {
@@ -4248,6 +5055,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond_Catchment_va": {
@@ -4326,6 +5154,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond_Catchment_up": {
@@ -4424,6 +5273,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond_Catchment_up_va": {
@@ -4520,6 +5390,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond_Darcy": {
@@ -4591,6 +5482,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond_Darcy_up": {
@@ -4671,6 +5583,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond_Pond": {
@@ -4769,6 +5702,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond_Pond_va": {
@@ -4865,6 +5819,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond_Pond_up": {
@@ -4963,6 +5938,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond_Pond_up_va": {
@@ -5059,6 +6055,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond_Soil": {
@@ -5165,6 +6182,27 @@
    "default": "GIFMod tables",
    "ask_user": "true",
    "includeinoutput": "false"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond_Soil_up": {
@@ -5236,6 +6274,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond_Storage": {
@@ -5316,6 +6375,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond_Storage_up": {
@@ -5396,6 +6476,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond_Stream": {
@@ -5494,6 +6595,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond_Stream_up": {
@@ -5592,6 +6714,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Soil_Catchment": {
@@ -5670,6 +6813,27 @@
    "delegate": "ComboBox;items:GIFMod tables,Exact formula",
    "default": "GIFMod tables",
    "ask_user": "true",
+   "includeinoutput": "false"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
    "includeinoutput": "false"
   }
  },
@@ -5751,6 +6915,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Soil_Darcy": {
@@ -5838,6 +7023,27 @@
    "delegate": "ComboBox;items:GIFMod tables,Exact formula",
    "default": "GIFMod tables",
    "ask_user": "true",
+   "includeinoutput": "false"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
    "includeinoutput": "false"
   }
  },
@@ -5927,6 +7133,27 @@
    "default": "GIFMod tables",
    "ask_user": "true",
    "includeinoutput": "false"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Soil_Pond": {
@@ -5998,6 +7225,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Soil_Pond_up": {
@@ -6103,6 +7351,27 @@
    "delegate": "ComboBox;items:GIFMod tables,Exact formula",
    "default": "GIFMod tables",
    "ask_user": "true",
+   "includeinoutput": "false"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
    "includeinoutput": "false"
   }
  },
@@ -6210,6 +7479,27 @@
    "default": "GIFMod tables",
    "ask_user": "true",
    "includeinoutput": "false"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Soil_Soil_up": {
@@ -6315,6 +7605,27 @@
    "delegate": "ComboBox;items:GIFMod tables,Exact formula",
    "default": "GIFMod tables",
    "ask_user": "true",
+   "includeinoutput": "false"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
    "includeinoutput": "false"
   }
  },
@@ -6422,6 +7733,27 @@
    "default": "GIFMod tables",
    "ask_user": "true",
    "includeinoutput": "false"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Soil_Storage_up": {
@@ -6528,6 +7860,27 @@
    "default": "GIFMod tables",
    "ask_user": "true",
    "includeinoutput": "false"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Storage_Catchment": {
@@ -6599,6 +7952,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Storage_Catchment_up": {
@@ -6679,6 +8053,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Storage_Pond": {
@@ -6759,6 +8154,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Storage_Pond_up": {
@@ -6839,6 +8255,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Storage_Soil": {
@@ -6944,6 +8381,27 @@
    "delegate": "ComboBox;items:GIFMod tables,Exact formula",
    "default": "GIFMod tables",
    "ask_user": "true",
+   "includeinoutput": "false"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
    "includeinoutput": "false"
   }
  },
@@ -7051,6 +8509,27 @@
    "default": "GIFMod tables",
    "ask_user": "true",
    "includeinoutput": "false"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Storage_Storage": {
@@ -7131,6 +8610,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Storage_Storage_va": {
@@ -7218,6 +8718,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Storage_Storage_up": {
@@ -7298,6 +8819,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Storage_Storage_up_va": {
@@ -7385,6 +8927,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Stream_Catchment": {
@@ -7456,6 +9019,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Stream_Catchment_va": {
@@ -7534,6 +9118,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Stream_Catchment_up": {
@@ -7632,6 +9237,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Stream_Catchment_up_va": {
@@ -7728,6 +9354,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Stream_Darcy": {
@@ -7808,6 +9455,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Stream_Darcy_up": {
@@ -7879,6 +9547,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Stream_Pond": {
@@ -7977,6 +9666,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Stream_Pond_va": {
@@ -8073,6 +9783,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Stream_Pond_up": {
@@ -8171,6 +9902,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Stream_Pond_up_va": {
@@ -8267,6 +10019,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Stream_Stream": {
@@ -8365,6 +10138,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Stream_Stream_va": {
@@ -8461,6 +10255,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Stream_Stream_up": {
@@ -8559,6 +10374,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Stream_Stream_up_va": {
@@ -8655,6 +10491,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Darcy_connector": {
@@ -8728,6 +10585,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pipe_connector": {
@@ -8828,6 +10706,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Normal_Flow_connector": {
@@ -8919,6 +10818,27 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Rating_Curve_connector": {
@@ -9010,6 +10930,1158 @@
    "ask_user": "true",
    "includeinoutput": "false",
    "delegate": "String"
+  },
+  "settling": {
+   "type": "value",
+   "description": "Settling (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "includeinoutput": "false"
+  },
+  "gifmod_dispersion": {
+   "type": "value",
+   "description": "Dispersion coefficient added to diffusion",
+   "ask_user": "false",
+   "default": "0",
+   "includeinoutput": "false"
+  },
+  "gifmod_link_velocity": {
+   "type": "expression",
+   "expression": "_abs(flow)/(area+0.0000000001)",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  }
+ },
+ "GIFMod_Constituent": {
+  "type": "constituent",
+  "typecategory": "Constituents",
+  "description": "GIFMod constituent (dissolved)",
+  "icon": {
+   "filename": "constituent.png"
+  },
+  "concentration": {
+   "type": "expression",
+   "expression": "mass/gifmod_capacity",
+   "description": "Concentration",
+   "ask_user": "true",
+   "role": "copytoblocks",
+   "includeinoutput": "true",
+   "delegate": "UnitBox",
+   "estimate": "true",
+   "unit": "g/m^3",
+   "helptext": "Initial concentration; during a run, mass over the phase's capacity."
+  },
+  "gifmod_capacity": {
+   "type": "expression",
+   "expression": "Storage+0.001",
+   "description": "Capacity",
+   "ask_user": "false",
+   "role": "copytoblocks",
+   "includeinoutput": "false"
+  },
+  "stoichiometric_constant": {
+   "type": "expression",
+   "description": "Stoichiometric Constant",
+   "ask_user": "true",
+   "role": "copytoreactions",
+   "includeinoutput": "false",
+   "delegate": "expressionEditor"
+  },
+  "mass": {
+   "type": "balance",
+   "description": "Mass",
+   "massbalance": "true",
+   "flow": "masstransfer",
+   "inflow": "inflow_loading,external_source",
+   "includeinoutput": "true",
+   "ask_user": "false",
+   "role": "copytoblocks",
+   "initial_value_expression": "concentration*gifmod_capacity",
+   "unit": "g"
+  },
+  "inflow_loading": {
+   "type": "expression",
+   "expression": "inflow*inflow_concentration",
+   "description": "Inflow loading",
+   "role": "copytoblocks",
+   "includeinoutput": "false",
+   "ask_user": "false"
+  },
+  "external_source": {
+   "type": "source",
+   "description": "Build-up / external flux",
+   "ask_user": "true",
+   "role": "copytoblocks",
+   "includeinoutput": "false",
+   "delegate": "ComboBox;Sources"
+  },
+  "inflow_concentration": {
+   "type": "timeseries",
+   "description": "Inflow concentration",
+   "ask_user": "true",
+   "role": "copytoblocks",
+   "includeinoutput": "false",
+   "delegate": "Browser"
+  },
+  "settling_velocity": {
+   "type": "value",
+   "description": "Settling velocity",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "UnitBox",
+   "estimate": "true",
+   "unit": "m/day;m/s;cm/day;cm/s"
+  },
+  "double_exponential_settling": {
+   "type": "value",
+   "description": "Double exponential settling (1 = yes, 0 = constant velocity)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox"
+  },
+  "r_hin": {
+   "type": "value",
+   "description": "Hindered zone settling parameter",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "r_floc": {
+   "type": "value",
+   "description": "Flocculant zone settling parameter",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "x_min": {
+   "type": "value",
+   "description": "Minimum concentration for double exponential settling",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "vs_coefficient": {
+   "type": "expression",
+   "ask_user": "false",
+   "role": "copytoblocks",
+   "includeinoutput": "false",
+   "description": "Settling velocity factor",
+   "expression": "(1-double_exponential_settling)+double_exponential_settling*_max(_exp((0-r_hin)*(concentration-x_min))-_exp((0-r_floc)*(concentration-x_min));0)"
+  },
+  "settling_flow": {
+   "type": "expression",
+   "ask_user": "false",
+   "role": "copytolinks",
+   "includeinoutput": "false",
+   "description": "Settling flow",
+   "expression": "settling*settling_velocity*_sgn(bottom_elevation.s-bottom_elevation.e)*area*0.5*(vs_coefficient.s+vs_coefficient.e)"
+  },
+  "diffusion_coefficient": {
+   "type": "value",
+   "description": "Diffusion coefficient",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "UnitBox",
+   "estimate": "true",
+   "unit": "m^2/day;m^2/s"
+  },
+  "mobile": {
+   "type": "value",
+   "description": "Mobile (1 = yes, 0 = no)",
+   "ask_user": "true",
+   "default": "1",
+   "delegate": "ValueBox"
+  },
+  "exchange_rate_factor": {
+   "type": "value",
+   "description": "Exchange rate factor",
+   "ask_user": "true",
+   "default": "1",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "exchange_rate_factor_expression": {
+   "type": "string",
+   "description": "Exchange rate factor, GIFMod expression (overrides the value)",
+   "ask_user": "true",
+   "delegate": "String",
+   "includeinoutput": "false"
+  },
+  "masstransfer": {
+   "type": "expression",
+   "role": "copytolinks",
+   "ask_user": "false",
+   "includeinoutput": "true",
+   "description": "Mass transfer rate",
+   "unit": "g/day",
+   "expression": "mobile*((flow+settling_flow)*(_hsd(flow+settling_flow)*concentration.s+(1-_hsd(flow+settling_flow))*concentration.e)+area*(diffusion_coefficient+gifmod_dispersion)/(length+0.0000000001)*(concentration.s-concentration.e))"
+  }
+ },
+ "GIFMod_Sorbed": {
+  "type": "constituent",
+  "typecategory": "Constituents",
+  "description": "GIFMod constituent sorbed on the soil",
+  "icon": {
+   "filename": "immobile_constituent.png"
+  },
+  "concentration": {
+   "type": "expression",
+   "expression": "mass/gifmod_capacity",
+   "description": "Concentration",
+   "ask_user": "true",
+   "role": "copytoblocks",
+   "includeinoutput": "true",
+   "delegate": "UnitBox",
+   "estimate": "true",
+   "unit": "g/m^3",
+   "helptext": "Initial concentration; during a run, mass over the phase's capacity."
+  },
+  "gifmod_capacity": {
+   "type": "expression",
+   "expression": "volume*bulk_density+0.0000000001",
+   "description": "Capacity",
+   "ask_user": "false",
+   "role": "copytoblocks",
+   "includeinoutput": "false"
+  },
+  "stoichiometric_constant": {
+   "type": "expression",
+   "description": "Stoichiometric Constant",
+   "ask_user": "true",
+   "role": "copytoreactions",
+   "includeinoutput": "false",
+   "delegate": "expressionEditor"
+  },
+  "mass": {
+   "type": "balance",
+   "description": "Mass",
+   "massbalance": "true",
+   "flow": "masstransfer",
+   "inflow": "inflow_loading,external_source",
+   "includeinoutput": "true",
+   "ask_user": "false",
+   "role": "copytoblocks",
+   "initial_value_expression": "concentration*gifmod_capacity",
+   "unit": "g"
+  },
+  "inflow_loading": {
+   "type": "expression",
+   "expression": "0",
+   "description": "Inflow loading",
+   "role": "copytoblocks",
+   "includeinoutput": "false",
+   "ask_user": "false"
+  },
+  "external_source": {
+   "type": "source",
+   "description": "Build-up / external flux",
+   "ask_user": "true",
+   "role": "copytoblocks",
+   "includeinoutput": "false",
+   "delegate": "ComboBox;Sources"
+  },
+  "masstransfer": {
+   "type": "expression",
+   "expression": "0",
+   "role": "copytolinks",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_of": {
+   "type": "string",
+   "description": "Dissolved constituent it exchanges with",
+   "ask_user": "true",
+   "delegate": "String",
+   "includeinoutput": "false"
+  },
+  "exchange_rate": {
+   "type": "value",
+   "description": "Exchange rate",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "partitioning_coefficient": {
+   "type": "value",
+   "description": "Partitioning coefficient (kd)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  }
+ },
+ "GIFMod_Particle_Mobile": {
+  "type": "constituent",
+  "typecategory": "Constituents",
+  "description": "GIFMod particle, mobile phase",
+  "icon": {
+   "filename": "Particle.png"
+  },
+  "concentration": {
+   "type": "expression",
+   "expression": "mass/gifmod_capacity",
+   "description": "Concentration",
+   "ask_user": "true",
+   "role": "copytoblocks",
+   "includeinoutput": "true",
+   "delegate": "UnitBox",
+   "estimate": "true",
+   "unit": "g/m^3",
+   "helptext": "Initial concentration; during a run, mass over the phase's capacity."
+  },
+  "gifmod_capacity": {
+   "type": "expression",
+   "expression": "_max(Storage+air_partitioning*gifmod_air_content;0.0000000001)",
+   "description": "Capacity",
+   "ask_user": "false",
+   "role": "copytoblocks",
+   "includeinoutput": "false"
+  },
+  "stoichiometric_constant": {
+   "type": "expression",
+   "description": "Stoichiometric Constant",
+   "ask_user": "true",
+   "role": "copytoreactions",
+   "includeinoutput": "false",
+   "delegate": "expressionEditor"
+  },
+  "mass": {
+   "type": "balance",
+   "description": "Mass",
+   "massbalance": "true",
+   "flow": "masstransfer",
+   "inflow": "inflow_loading,external_source",
+   "includeinoutput": "true",
+   "ask_user": "false",
+   "role": "copytoblocks",
+   "initial_value_expression": "concentration*gifmod_capacity",
+   "unit": "g"
+  },
+  "inflow_loading": {
+   "type": "expression",
+   "expression": "inflow*inflow_concentration",
+   "description": "Inflow loading",
+   "role": "copytoblocks",
+   "includeinoutput": "false",
+   "ask_user": "false"
+  },
+  "external_source": {
+   "type": "source",
+   "description": "Build-up / external flux",
+   "ask_user": "true",
+   "role": "copytoblocks",
+   "includeinoutput": "false",
+   "delegate": "ComboBox;Sources"
+  },
+  "inflow_concentration": {
+   "type": "timeseries",
+   "description": "Inflow concentration",
+   "ask_user": "true",
+   "role": "copytoblocks",
+   "includeinoutput": "false",
+   "delegate": "Browser"
+  },
+  "settling_velocity": {
+   "type": "value",
+   "description": "Settling velocity",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "UnitBox",
+   "estimate": "true",
+   "unit": "m/day;m/s;cm/day;cm/s"
+  },
+  "double_exponential_settling": {
+   "type": "value",
+   "description": "Double exponential settling (1 = yes, 0 = constant velocity)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox"
+  },
+  "r_hin": {
+   "type": "value",
+   "description": "Hindered zone settling parameter",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "r_floc": {
+   "type": "value",
+   "description": "Flocculant zone settling parameter",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "x_min": {
+   "type": "value",
+   "description": "Minimum concentration for double exponential settling",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "vs_coefficient": {
+   "type": "expression",
+   "ask_user": "false",
+   "role": "copytoblocks",
+   "includeinoutput": "false",
+   "description": "Settling velocity factor",
+   "expression": "(1-double_exponential_settling)+double_exponential_settling*_max(_exp((0-r_hin)*(concentration-x_min))-_exp((0-r_floc)*(concentration-x_min));0)"
+  },
+  "settling_flow": {
+   "type": "expression",
+   "ask_user": "false",
+   "role": "copytolinks",
+   "includeinoutput": "false",
+   "description": "Settling flow",
+   "expression": "settling*settling_velocity*_sgn(bottom_elevation.s-bottom_elevation.e)*area*0.5*(vs_coefficient.s+vs_coefficient.e)"
+  },
+  "air_partitioning": {
+   "type": "value",
+   "description": "Partitioning coefficient to air-water interface",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "particle_bulk_density": {
+   "type": "value",
+   "description": "Medium bulk density (0 = the block's)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "diffusion_coefficient": {
+   "type": "value",
+   "description": "Diffusion coefficient",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "UnitBox",
+   "estimate": "true",
+   "unit": "m^2/day;m^2/s"
+  },
+  "particle_dispersivity": {
+   "type": "value",
+   "description": "Dispersivity",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "UnitBox",
+   "estimate": "true",
+   "unit": "m"
+  },
+  "phases": {
+   "type": "value",
+   "description": "Phases (1 single, 2 dual, 3 triple)",
+   "ask_user": "true",
+   "default": "1",
+   "delegate": "ValueBox"
+  },
+  "irrevcolfraction": {
+   "type": "value",
+   "description": "Irreversible collection fraction",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "specsurfarea": {
+   "type": "value",
+   "description": "Specific surface area",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "attachmenteff": {
+   "type": "value",
+   "description": "Attachment efficiency",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "collectioneff": {
+   "type": "value",
+   "description": "Collection efficiency",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "gmax": {
+   "type": "value",
+   "description": "Saturation attachment concentration",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "releasecoeff": {
+   "type": "value",
+   "description": "Release rate coefficient",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "critvel": {
+   "type": "value",
+   "description": "Critical velocity for release",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "gifmod_particle": {
+   "type": "string",
+   "description": "GIFMod particle",
+   "ask_user": "true",
+   "delegate": "String",
+   "includeinoutput": "false"
+  },
+  "masstransfer": {
+   "type": "expression",
+   "role": "copytolinks",
+   "ask_user": "false",
+   "includeinoutput": "true",
+   "description": "Mass transfer rate",
+   "unit": "g/day",
+   "expression": "(flow+settling_flow)*(_hsd(flow+settling_flow)*concentration.s+(1-_hsd(flow+settling_flow))*concentration.e)+area*(diffusion_coefficient+particle_dispersivity*gifmod_link_velocity)/(length+0.0000000001)*(concentration.s-concentration.e)"
+  }
+ },
+ "GIFMod_Particle_Attached": {
+  "type": "constituent",
+  "typecategory": "Constituents",
+  "description": "GIFMod particle, attached phase",
+  "icon": {
+   "filename": "Particle.png"
+  },
+  "concentration": {
+   "type": "expression",
+   "expression": "mass/gifmod_capacity",
+   "description": "Concentration",
+   "ask_user": "true",
+   "role": "copytoblocks",
+   "includeinoutput": "true",
+   "delegate": "UnitBox",
+   "estimate": "true",
+   "unit": "g/m^3",
+   "helptext": "Initial concentration; during a run, mass over the phase's capacity."
+  },
+  "gifmod_capacity": {
+   "type": "expression",
+   "expression": "(particle_bulk_density+_hsd(0.0000001-particle_bulk_density)*bulk_density)*volume+0.0000000001",
+   "description": "Capacity",
+   "ask_user": "false",
+   "role": "copytoblocks",
+   "includeinoutput": "false"
+  },
+  "stoichiometric_constant": {
+   "type": "expression",
+   "description": "Stoichiometric Constant",
+   "ask_user": "true",
+   "role": "copytoreactions",
+   "includeinoutput": "false",
+   "delegate": "expressionEditor"
+  },
+  "mass": {
+   "type": "balance",
+   "description": "Mass",
+   "massbalance": "true",
+   "flow": "masstransfer",
+   "inflow": "inflow_loading,external_source",
+   "includeinoutput": "true",
+   "ask_user": "false",
+   "role": "copytoblocks",
+   "initial_value_expression": "concentration*gifmod_capacity",
+   "unit": "g"
+  },
+  "inflow_loading": {
+   "type": "expression",
+   "expression": "0",
+   "description": "Inflow loading",
+   "role": "copytoblocks",
+   "includeinoutput": "false",
+   "ask_user": "false"
+  },
+  "external_source": {
+   "type": "source",
+   "description": "Build-up / external flux",
+   "ask_user": "true",
+   "role": "copytoblocks",
+   "includeinoutput": "false",
+   "delegate": "ComboBox;Sources"
+  },
+  "air_partitioning": {
+   "type": "value",
+   "description": "Partitioning coefficient to air-water interface",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "particle_bulk_density": {
+   "type": "value",
+   "description": "Medium bulk density (0 = the block's)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "masstransfer": {
+   "type": "expression",
+   "expression": "0",
+   "role": "copytolinks",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_particle": {
+   "type": "string",
+   "description": "GIFMod particle",
+   "ask_user": "true",
+   "delegate": "String",
+   "includeinoutput": "false"
+  },
+  "gifmod_phase": {
+   "type": "string",
+   "description": "Phase (attached, ir_attached or r_attached)",
+   "ask_user": "true",
+   "delegate": "String",
+   "includeinoutput": "false"
+  }
+ },
+ "GIFMod_Sorbed_Mobile_Particle": {
+  "type": "constituent",
+  "typecategory": "Constituents",
+  "description": "GIFMod constituent sorbed on mobile particles",
+  "icon": {
+   "filename": "constituent.png"
+  },
+  "concentration": {
+   "type": "expression",
+   "expression": "mass/gifmod_capacity",
+   "description": "Concentration",
+   "ask_user": "true",
+   "role": "copytoblocks",
+   "includeinoutput": "true",
+   "delegate": "UnitBox",
+   "estimate": "true",
+   "unit": "g/m^3",
+   "helptext": "Initial concentration; during a run, mass over the phase's capacity."
+  },
+  "gifmod_capacity": {
+   "type": "expression",
+   "expression": "_max(Storage+air_partitioning*gifmod_air_content;0.0000000001)",
+   "description": "Capacity",
+   "ask_user": "false",
+   "role": "copytoblocks",
+   "includeinoutput": "false"
+  },
+  "stoichiometric_constant": {
+   "type": "expression",
+   "description": "Stoichiometric Constant",
+   "ask_user": "true",
+   "role": "copytoreactions",
+   "includeinoutput": "false",
+   "delegate": "expressionEditor"
+  },
+  "mass": {
+   "type": "balance",
+   "description": "Mass",
+   "massbalance": "true",
+   "flow": "masstransfer",
+   "inflow": "inflow_loading,external_source",
+   "includeinoutput": "true",
+   "ask_user": "false",
+   "role": "copytoblocks",
+   "initial_value_expression": "concentration*gifmod_capacity",
+   "unit": "g"
+  },
+  "inflow_loading": {
+   "type": "expression",
+   "expression": "0",
+   "description": "Inflow loading",
+   "role": "copytoblocks",
+   "includeinoutput": "false",
+   "ask_user": "false"
+  },
+  "external_source": {
+   "type": "source",
+   "description": "Build-up / external flux",
+   "ask_user": "true",
+   "role": "copytoblocks",
+   "includeinoutput": "false",
+   "delegate": "ComboBox;Sources"
+  },
+  "settling_velocity": {
+   "type": "value",
+   "description": "Settling velocity",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "UnitBox",
+   "estimate": "true",
+   "unit": "m/day;m/s;cm/day;cm/s"
+  },
+  "double_exponential_settling": {
+   "type": "value",
+   "description": "Double exponential settling (1 = yes, 0 = constant velocity)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox"
+  },
+  "r_hin": {
+   "type": "value",
+   "description": "Hindered zone settling parameter",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "r_floc": {
+   "type": "value",
+   "description": "Flocculant zone settling parameter",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "x_min": {
+   "type": "value",
+   "description": "Minimum concentration for double exponential settling",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "vs_coefficient": {
+   "type": "expression",
+   "ask_user": "false",
+   "role": "copytoblocks",
+   "includeinoutput": "false",
+   "description": "Settling velocity factor",
+   "expression": "(1-double_exponential_settling)+double_exponential_settling*_max(_exp((0-r_hin)*(concentration-x_min))-_exp((0-r_floc)*(concentration-x_min));0)"
+  },
+  "settling_flow": {
+   "type": "expression",
+   "ask_user": "false",
+   "role": "copytolinks",
+   "includeinoutput": "false",
+   "description": "Settling flow",
+   "expression": "settling*settling_velocity*_sgn(bottom_elevation.s-bottom_elevation.e)*0.5*(vs_coefficient.s+vs_coefficient.e)"
+  },
+  "air_partitioning": {
+   "type": "value",
+   "description": "Partitioning coefficient to air-water interface",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "particle_bulk_density": {
+   "type": "value",
+   "description": "Medium bulk density (0 = the block's)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "diffusion_coefficient": {
+   "type": "value",
+   "description": "Particle diffusion coefficient",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "UnitBox",
+   "estimate": "true",
+   "unit": "m^2/day;m^2/s"
+  },
+  "particle_dispersivity": {
+   "type": "value",
+   "description": "Particle dispersivity",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "UnitBox",
+   "estimate": "true",
+   "unit": "m"
+  },
+  "masstransfer": {
+   "type": "expression",
+   "role": "copytolinks",
+   "ask_user": "false",
+   "includeinoutput": "true",
+   "description": "Mass transfer rate",
+   "unit": "g/day",
+   "expression": "(flow+settling_flow)*(_hsd(flow+settling_flow)*concentration.s+(1-_hsd(flow+settling_flow))*concentration.e)+area*(diffusion_coefficient+particle_dispersivity*gifmod_link_velocity)/(length+0.0000000001)*(concentration.s-concentration.e)"
+  },
+  "gifmod_of": {
+   "type": "string",
+   "description": "Dissolved constituent it exchanges with",
+   "ask_user": "true",
+   "delegate": "String",
+   "includeinoutput": "false"
+  },
+  "exchange_rate": {
+   "type": "value",
+   "description": "Exchange rate",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "partitioning_coefficient": {
+   "type": "value",
+   "description": "Partitioning coefficient (kd)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "gifmod_particle": {
+   "type": "string",
+   "description": "GIFMod particle",
+   "ask_user": "true",
+   "delegate": "String",
+   "includeinoutput": "false"
+  }
+ },
+ "GIFMod_Sorbed_Attached_Particle": {
+  "type": "constituent",
+  "typecategory": "Constituents",
+  "description": "GIFMod constituent sorbed on attached particles",
+  "icon": {
+   "filename": "immobile_constituent.png"
+  },
+  "concentration": {
+   "type": "expression",
+   "expression": "mass/gifmod_capacity",
+   "description": "Concentration",
+   "ask_user": "true",
+   "role": "copytoblocks",
+   "includeinoutput": "true",
+   "delegate": "UnitBox",
+   "estimate": "true",
+   "unit": "g/m^3",
+   "helptext": "Initial concentration; during a run, mass over the phase's capacity."
+  },
+  "gifmod_capacity": {
+   "type": "expression",
+   "expression": "(particle_bulk_density+_hsd(0.0000001-particle_bulk_density)*bulk_density)*volume+0.0000000001",
+   "description": "Capacity",
+   "ask_user": "false",
+   "role": "copytoblocks",
+   "includeinoutput": "false"
+  },
+  "stoichiometric_constant": {
+   "type": "expression",
+   "description": "Stoichiometric Constant",
+   "ask_user": "true",
+   "role": "copytoreactions",
+   "includeinoutput": "false",
+   "delegate": "expressionEditor"
+  },
+  "mass": {
+   "type": "balance",
+   "description": "Mass",
+   "massbalance": "true",
+   "flow": "masstransfer",
+   "inflow": "inflow_loading,external_source",
+   "includeinoutput": "true",
+   "ask_user": "false",
+   "role": "copytoblocks",
+   "initial_value_expression": "concentration*gifmod_capacity",
+   "unit": "g"
+  },
+  "inflow_loading": {
+   "type": "expression",
+   "expression": "0",
+   "description": "Inflow loading",
+   "role": "copytoblocks",
+   "includeinoutput": "false",
+   "ask_user": "false"
+  },
+  "external_source": {
+   "type": "source",
+   "description": "Build-up / external flux",
+   "ask_user": "true",
+   "role": "copytoblocks",
+   "includeinoutput": "false",
+   "delegate": "ComboBox;Sources"
+  },
+  "air_partitioning": {
+   "type": "value",
+   "description": "Partitioning coefficient to air-water interface",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "particle_bulk_density": {
+   "type": "value",
+   "description": "Medium bulk density (0 = the block's)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "masstransfer": {
+   "type": "expression",
+   "expression": "0",
+   "role": "copytolinks",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "gifmod_of": {
+   "type": "string",
+   "description": "Dissolved constituent it exchanges with",
+   "ask_user": "true",
+   "delegate": "String",
+   "includeinoutput": "false"
+  },
+  "exchange_rate": {
+   "type": "value",
+   "description": "Exchange rate",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "partitioning_coefficient": {
+   "type": "value",
+   "description": "Partitioning coefficient (kd)",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "gifmod_particle": {
+   "type": "string",
+   "description": "GIFMod particle",
+   "ask_user": "true",
+   "delegate": "String",
+   "includeinoutput": "false"
+  },
+  "gifmod_phase": {
+   "type": "string",
+   "description": "Phase (attached, ir_attached or r_attached)",
+   "ask_user": "true",
+   "delegate": "String",
+   "includeinoutput": "false"
+  }
+ },
+ "GIFMod_Reaction": {
+  "type": "Reaction",
+  "typecategory": "Reactions",
+  "description": "GIFMod process",
+  "normalizing_quantity": "gifmod_rxn_capacity",
+  "icon": {
+   "filename": "reaction.png"
+  },
+  "rate_expression": {
+   "type": "expression",
+   "description": "Rate expression",
+   "ask_user": "true",
+   "delegate": "expressionEditor"
+  }
+ },
+ "GIFMod_Exchange": {
+  "type": "Reaction",
+  "typecategory": "Reactions",
+  "description": "Sorption exchange or particle phase transfer, made from the GIFMod objects when the model runs",
+  "normalizing_quantity": "gifmod_unit",
+  "icon": {
+   "filename": "reaction.png"
+  },
+  "rate_expression": {
+   "type": "expression",
+   "description": "Rate expression",
+   "ask_user": "true",
+   "delegate": "expressionEditor"
+  }
+ },
+ "GIFMod_Buildup_Linear": {
+  "type": "source",
+  "typecategory": "Sources",
+  "description": "GIFMod build-up, linear",
+  "icon": {
+   "filename": "build_up.png"
+  },
+  "coefficient": {
+   "type": "expression",
+   "expression": "accumulation_rate*volume",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "accumulation_rate": {
+   "type": "value",
+   "description": "Accumulation rate",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  }
+ },
+ "GIFMod_Buildup_Exponential": {
+  "type": "source",
+  "typecategory": "Sources",
+  "description": "GIFMod build-up, exponential",
+  "icon": {
+   "filename": "build_up.png"
+  },
+  "coefficient": {
+   "type": "expression",
+   "expression": "(accumulation_rate-accumulation_rate*concentration/(saturation+0.0000000001))*volume",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "accumulation_rate": {
+   "type": "value",
+   "description": "Accumulation rate",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "saturation": {
+   "type": "value",
+   "description": "Saturation",
+   "ask_user": "true",
+   "default": "1",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  }
+ },
+ "GIFMod_Flux_Constant_Rate": {
+  "type": "source",
+  "typecategory": "Sources",
+  "description": "GIFMod external flux, constant rate",
+  "icon": {
+   "filename": "build_up.png"
+  },
+  "coefficient": {
+   "type": "expression",
+   "expression": "coefficient_value*(saturation-concentration)*Storage",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "coefficient_value": {
+   "type": "value",
+   "description": "Coefficient",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "saturation": {
+   "type": "value",
+   "description": "Saturation",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  }
+ },
+ "GIFMod_Flux_Constant_Influx": {
+  "type": "source",
+  "typecategory": "Sources",
+  "description": "GIFMod external flux, constant influx",
+  "icon": {
+   "filename": "build_up.png"
+  },
+  "coefficient": {
+   "type": "expression",
+   "expression": "coefficient_value*Storage",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "coefficient_value": {
+   "type": "value",
+   "description": "Coefficient",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  }
+ },
+ "GIFMod_Flux_Soil": {
+  "type": "source",
+  "typecategory": "Sources",
+  "description": "GIFMod external flux, soil",
+  "icon": {
+   "filename": "build_up.png"
+  },
+  "coefficient": {
+   "type": "expression",
+   "expression": "coefficient_value*_pos(theta_s-theta)*(saturation-concentration)*volume",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "coefficient_value": {
+   "type": "value",
+   "description": "Coefficient",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "saturation": {
+   "type": "value",
+   "description": "Saturation",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  }
+ },
+ "GIFMod_Flux_Free_Surface": {
+  "type": "source",
+  "typecategory": "Sources",
+  "description": "GIFMod external flux, free surface",
+  "icon": {
+   "filename": "build_up.png"
+  },
+  "coefficient": {
+   "type": "expression",
+   "expression": "coefficient_value*(gifmod_velocity^velocity_exponent)*((head-bottom_elevation)^depth_exponent)*(saturation-concentration)*Storage",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "coefficient_value": {
+   "type": "value",
+   "description": "Coefficient",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "saturation": {
+   "type": "value",
+   "description": "Saturation",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "velocity_exponent": {
+   "type": "value",
+   "description": "Velocity exponent",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
+  },
+  "depth_exponent": {
+   "type": "value",
+   "description": "Depth exponent",
+   "ask_user": "true",
+   "default": "0",
+   "delegate": "ValueBox",
+   "estimate": "true"
   }
  }
 }

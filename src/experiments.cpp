@@ -13,25 +13,40 @@ namespace gifmodui {
 
 namespace {
 
+bool IsInitialConcentration(const std::string &q)
+{
+    static const std::string suffix = ":concentration";
+    return q.size() > suffix.size() && q.compare(q.size() - suffix.size(), suffix.size(), suffix) == 0;
+}
+
 bool Wanted(Object *o, const std::string &q)
 {
     if (q == "name" || q == "x" || q == "y" || q == "_width" || q == "_height") return false;
     Quan *v = o->Variable(q);
-    return v && v->AskFromUser() && v->GetType() != Quan::_type::expression;
+    if (!v) return false;
+    // A constituent's initial concentration is an expression quantity that
+    // holds a value; it differs between experiments too.
+    if (IsInitialConcentration(q)) return true;
+    return v->AskFromUser() && v->GetType() != Quan::_type::expression;
+}
+
+std::string Value(Object *o, const std::string &q)
+{
+    return o->Variable(q)->GetProperty(IsInitialConcentration(q));
 }
 
 void Take(Object *o, std::map<std::string, std::string> &out)
 {
     for (auto &kv : *o->GetVars())
         if (Wanted(o, kv.first))
-            out[kv.first] = o->Variable(kv.first)->GetProperty();
+            out[kv.first] = Value(o, kv.first);
 }
 
 void Put(Object *o, const std::map<std::string, std::string> &in)
 {
     for (const auto &kv : in)
         if (o->HasQuantity(kv.first) && Wanted(o, kv.first)
-            && o->Variable(kv.first)->GetProperty() != kv.second)
+            && Value(o, kv.first) != kv.second)
             o->SetProperty(kv.first, kv.second, true, false);
 }
 

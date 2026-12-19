@@ -1,0 +1,6 @@
+[{"find": {"GUI": "Block", "Name": "Pond"},
+  "set": {"Constituent Initial Conditions": ["experiment1;Dissolved Oxygen;;;10"]}},
+ {"find": {"GUI": "Block", "Name": "Soil Column (1)"},
+  "set": {"Constituent Initial Conditions": ["experiment1;Dissolved Oxygen;Soil;;2"]}},
+ {"find": {"GUI": "Entity", "Name": "Dissolved Oxygen"},
+  "set": {"Solid exchange parameters": ["Soil;1;0.5"]}}]

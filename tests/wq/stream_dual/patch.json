@@ -1,0 +1,307 @@
+[
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Stream (1)"
+  },
+  "set": {
+   "Constituent Initial Conditions": [
+    "experiment1;Dissolved Oxygen;;;8"
+   ],
+   "Particle Initial Conditions": [
+    "experiment1;TSS;Mobile;100"
+   ]
+  },
+  "props": {
+   "externalflux": "Reaeration"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Stream (2)"
+  },
+  "set": {
+   "Constituent Initial Conditions": [
+    "experiment1;Dissolved Oxygen;;;8"
+   ]
+  },
+  "props": {
+   "externalflux": "Reaeration"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Stream (3)"
+  },
+  "set": {
+   "Constituent Initial Conditions": [
+    "experiment1;Dissolved Oxygen;;;8"
+   ]
+  },
+  "props": {
+   "externalflux": "Reaeration"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Stream (4)"
+  },
+  "set": {
+   "Constituent Initial Conditions": [
+    "experiment1;Dissolved Oxygen;;;8"
+   ]
+  },
+  "props": {
+   "externalflux": "Reaeration"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Stream (5)"
+  },
+  "set": {
+   "Constituent Initial Conditions": [
+    "experiment1;Dissolved Oxygen;;;8"
+   ]
+  },
+  "props": {
+   "externalflux": "Reaeration"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Stream (6)"
+  },
+  "set": {
+   "Constituent Initial Conditions": [
+    "experiment1;Dissolved Oxygen;;;8"
+   ]
+  },
+  "props": {
+   "externalflux": "Reaeration"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Stream (7)"
+  },
+  "set": {
+   "Constituent Initial Conditions": [
+    "experiment1;Dissolved Oxygen;;;8"
+   ]
+  },
+  "props": {
+   "externalflux": "Reaeration"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Stream (8)"
+  },
+  "set": {
+   "Constituent Initial Conditions": [
+    "experiment1;Dissolved Oxygen;;;8"
+   ]
+  },
+  "props": {
+   "externalflux": "Reaeration"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Stream (9)"
+  },
+  "set": {
+   "Constituent Initial Conditions": [
+    "experiment1;Dissolved Oxygen;;;8"
+   ]
+  },
+  "props": {
+   "externalflux": "Reaeration"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Stream (10)"
+  },
+  "set": {
+   "Constituent Initial Conditions": [
+    "experiment1;Dissolved Oxygen;;;8"
+   ]
+  },
+  "props": {
+   "externalflux": "Reaeration"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Connector",
+   "Name": "Stream-Sediment (0)"
+  },
+  "props": {
+   "settling": "Yes"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Connector",
+   "Name": "Stream-Sediment (1)"
+  },
+  "props": {
+   "settling": "Yes"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Connector",
+   "Name": "Stream-Sediment (2)"
+  },
+  "props": {
+   "settling": "Yes"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Connector",
+   "Name": "Stream-Sediment (3)"
+  },
+  "props": {
+   "settling": "Yes"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Connector",
+   "Name": "Stream-Sediment (4)"
+  },
+  "props": {
+   "settling": "Yes"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Connector",
+   "Name": "Stream-Sediment (5)"
+  },
+  "props": {
+   "settling": "Yes"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Connector",
+   "Name": "Stream-Sediment (6)"
+  },
+  "props": {
+   "settling": "Yes"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Connector",
+   "Name": "Stream-Sediment (7)"
+  },
+  "props": {
+   "settling": "Yes"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Connector",
+   "Name": "Stream-Sediment (8)"
+  },
+  "props": {
+   "settling": "Yes"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Connector",
+   "Name": "Stream-Sediment (9)"
+  },
+  "props": {
+   "settling": "Yes"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Entity",
+   "Name": "TSS"
+  },
+  "set": {
+   "SubType": "Dual phase"
+  },
+  "props": {
+   "vs": "1",
+   "attachmenteff": "0.5",
+   "collectioneff": "0.1",
+   "specsurfarea": "10",
+   "gmax": "1000",
+   "releasecoeff": "0.1",
+   "critvel": "0",
+   "bulkdensity": "1500",
+   "dispersivity": "0.01"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Entity",
+   "Name": "Dissolved Oxygen"
+  },
+  "set": {
+   "Solid exchange parameters": [
+    "TSS;1;0.2",
+    "Soil;0.5;1"
+   ]
+  }
+ },
+ {
+  "new": {
+   "GUI": "Entity",
+   "Name": "Reaeration",
+   "Type": "External flux",
+   "SubType": "External flux"
+  },
+  "props": {
+   "external_flux_model": "Free surface",
+   "coefficient": "1",
+   "saturation": "9",
+   "constituent": "Dissolved Oxygen",
+   "velocity_exponent": "0.5",
+   "depth_exponent": "-0.5"
+  }
+ },
+ {
+  "new": {
+   "GUI": "Entity",
+   "Name": "DOload",
+   "Type": "Build-up",
+   "SubType": "Build-up"
+  },
+  "props": {
+   "Model": "Exponential",
+   "acc_rate": "2",
+   "Constituent": "Dissolved Oxygen",
+   "sorb": "Yes",
+   "saturation": "20"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Sediments (5)"
+  },
+  "props": {
+   "buildup": "DOload"
+  }
+ }
+]

@@ -9,8 +9,10 @@
 #pragma once
 #include <QMap>
 
+#include <QJsonArray>
 #include <QJsonObject>
 #include <QString>
+#include <map>
 #include <QStringList>
 
 class System;
@@ -25,6 +27,11 @@ struct ImportResult {
     QStringList warnings;
     QStringList experiments;
     QString experiment;      // the one imported
+    // Water quality, for writing back: GIFMod entity name -> OHQ object name,
+    // and OHQ constituent (compartment) -> its initial-condition key:
+    // "C|constituent|solid|phase label" or "P|particle|phase label".
+    std::map<QString, QString> wqObjects;
+    std::map<QString, QString> wqCompartments;
 };
 
 // model: output of ReadGifm. modelDir: folder of the .GIFM (relative file
@@ -48,6 +55,13 @@ bool WriteGifm(System *sys, const QString &path, const QString &original,
 // Copies the .GIFM `source` to `path` with the experiment list replaced by
 // `experiments`: experiments not in the list lose their values, new ones get a
 // copy of the values of copyFrom[new] (default: the source's first experiment).
+// Applies edits to the raw items of a .GIFM (for building test models):
+// ops is a list of {"find": {key: value...}} or {"new": {item}}, each with
+// optional "set" (raw item keys), "props" (GIFMod property codes, written for
+// all experiments) and "delete": true.
+bool PatchGifm(const QString &in, const QJsonArray &ops, const QString &out, const QString &resourceDir,
+               QString *error);
+
 bool RestructureExperiments(const QString &source, const QString &path, const QStringList &experiments,
                             const QMap<QString, QString> &copyFrom, QString *error);
 
