@@ -10,6 +10,9 @@
 #include <QTextStream>
 
 #include <QRegularExpression>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <algorithm>
 #include <cmath>
 #include <map>
 #include <sstream>
@@ -66,8 +69,15 @@ bool Retype(System *sys, Link *l, const string &type)
     if (!l->SetQuantities(sys, type))
         return false;
     for (const auto &kv : keep)
-        if (l->HasQuantity(kv.first) && kv.first != "flow" && kv.first != "gifmod_formula")
-            l->SetProperty(kv.first, kv.second, true, false);
+    {
+        // Quantities that are expressions in the new type (e.g. area of a
+        // variable-area "_va" connector) keep the new type's expression.
+        if (!l->HasQuantity(kv.first) || kv.first == "flow" || kv.first == "gifmod_formula")
+            continue;
+        if (l->Variable(kv.first)->GetType() == Quan::_type::expression)
+            continue;
+        l->SetProperty(kv.first, kv.second, true, false);
+    }
     return true;
 }
 
@@ -138,10 +148,15 @@ bool UseTables(Object *o)
     return StringProp(o, "retention_curve") != "Exact formula";
 }
 
+// When set (by ExportOhq), records every expression PrepareForRun assigns,
+// keyed by object name, so the export can turn them into model-specific types.
+std::map<string, std::map<string, string>> *g_exprLog = nullptr;
+
 bool SetExpressionOf(Object *o, const string &q, const string &expr)
 {
     Quan *v = o->Variable(q);
     if (!v) return false;
+    if (g_exprLog) (*g_exprLog)[o->GetName()][q] = expr;
     v->SetType(Quan::_type::expression);
     return v->SetExpression(expr);
 }
@@ -479,3 +494,132 @@ QStringList PrepareForRun(System *sys)
 }
 
 } // namespace gifmodui
+
+
+// ---------------------------------------------------------------------------
+// Export to a plain OpenHydroQual model.
+//
+// The model is prepared exactly as for a run (connector types, inherited
+// values, GIFMod lookup tables, user expressions). Expressions that differ per
+// object become model-specific types in <name>_gifmod_types.json; that file and
+// gifmod_components.json are written next to the .ohq so stock OpenHydroQual
+// can open it.
+bool gifmodui::ExportOhq(System *sys, const QString &path, const QString &resourceDir,
+               QStringList *notes, QString *error)
+{
+    System copy(*sys);
+    std::map<string, std::map<string, string>> log;
+    g_exprLog = &log;
+    const QStringList prep = PrepareForRun(&copy);
+    g_exprLog = nullptr;
+    if (notes) *notes << prep;
+
+    const QFileInfo out(path);
+    const QDir dir = out.absoluteDir();
+    QDir().mkpath(dir.absolutePath());
+    const QString compsSrc = resourceDir + "/gifmod_components.json";
+    const QString compsDst = dir.absoluteFilePath("gifmod_components.json");
+    QFile cf(compsSrc);
+    if (!cf.open(QIODevice::ReadOnly))
+    {
+        if (error) *error = "Cannot read " + compsSrc;
+        return false;
+    }
+    const QByteArray compsBytes = cf.readAll();
+    cf.close();
+    const QJsonObject comps = QJsonDocument::fromJson(compsBytes).object();
+    if (QFileInfo(compsSrc).canonicalFilePath() != QFileInfo(compsDst).canonicalFilePath())
+    {
+        QFile df(compsDst);
+        if (!df.open(QIODevice::WriteOnly | QIODevice::Truncate))
+        {
+            if (error) *error = "Cannot write " + compsDst;
+            return false;
+        }
+        df.write(compsBytes);
+    }
+
+    // One type per distinct (base type, expressions) combination.
+    QJsonObject custom;
+    std::map<string, string> typeKeyToName, objectType;
+    for (const auto &entry : log)
+    {
+        Object *o = copy.object(entry.first);
+        if (!o) continue;
+        const string base = o->GetType();
+        if (!comps.contains(QString::fromStdString(base))) continue;
+        string key = base;
+        for (const auto &qe : entry.second) key += "\n" + qe.first + "=" + qe.second;
+        auto it = typeKeyToName.find(key);
+        if (it == typeKeyToName.end())
+        {
+            const string name = base + "_m" + std::to_string(typeKeyToName.size() + 1);
+            QJsonObject t = comps.value(QString::fromStdString(base)).toObject();
+            for (const auto &qe : entry.second)
+            {
+                const QString q = QString::fromStdString(qe.first);
+                QJsonObject qo = t.value(q).toObject();
+                qo["type"] = "expression";
+                qo["expression"] = QString::fromStdString(qe.second);
+                t[q] = qo;
+            }
+            t["description"] = t.value("description").toString() + " (GIFMod, model-specific)";
+            t["typecategory"] = "Model-specific";
+            custom[QString::fromStdString(name)] = t;
+            it = typeKeyToName.emplace(key, name).first;
+        }
+        objectType[entry.first] = it->second;
+    }
+
+    std::vector<string> added = copy.addedtemplates;
+    for (auto &a : added)
+        if (QFileInfo(QString::fromStdString(a)).fileName() == "gifmod_components.json")
+            a = compsDst.toStdString();
+    if (std::find(added.begin(), added.end(), compsDst.toStdString()) == added.end())
+        added.push_back(compsDst.toStdString());
+    if (!custom.isEmpty())
+    {
+        const QString typesPath = dir.absoluteFilePath(out.completeBaseName() + "_gifmod_types.json");
+        QFile tf(typesPath);
+        if (!tf.open(QIODevice::WriteOnly | QIODevice::Truncate))
+        {
+            if (error) *error = "Cannot write " + typesPath;
+            return false;
+        }
+        tf.write(QJsonDocument(custom).toJson(QJsonDocument::Indented));
+        tf.close();
+        added.push_back(typesPath.toStdString());
+    }
+
+    const string tmp = (path + ".tmp").toStdString();
+    if (!copy.SavetoScriptFile(tmp, "main_components.json", added))
+    {
+        if (error) *error = "Cannot write " + path;
+        return false;
+    }
+    // Point objects at their model-specific types.
+    QFile sf(QString::fromStdString(tmp));
+    sf.open(QIODevice::ReadOnly);
+    QStringList lines = QString::fromUtf8(sf.readAll()).split('\n');
+    sf.close();
+    QFile::remove(QString::fromStdString(tmp));
+    static const QRegularExpression nameRe("(?:^|[;,])\\s*name\\s*=\\s*([^,;]+)");
+    static const QRegularExpression typeRe("([;,]\\s*type\\s*=\\s*)([^,;]+)");
+    for (QString &line : lines)
+    {
+        if (!line.startsWith("create block;") && !line.startsWith("create link;")) continue;
+        const auto m = nameRe.match(line);
+        if (!m.hasMatch()) continue;
+        auto ot = objectType.find(m.captured(1).trimmed().toStdString());
+        if (ot == objectType.end()) continue;
+        line.replace(typeRe, "\\1" + QString::fromStdString(ot->second));
+    }
+    QFile of(path);
+    if (!of.open(QIODevice::WriteOnly | QIODevice::Truncate))
+    {
+        if (error) *error = "Cannot write " + path;
+        return false;
+    }
+    of.write(lines.join('\n').toUtf8());
+    return true;
+}

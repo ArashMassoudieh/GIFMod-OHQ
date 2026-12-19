@@ -42,8 +42,16 @@ are meant to go upstream into OpenHydroQual.
   drawn between two blocks gets its flow law from the block types and their
   elevations. Connector parameters, area and length left at 0 are filled from
   the blocks at run time, as GIFMod does.
-- Next: open and save legacy `.GIFM` files directly, experiments, a GIFMod-style
-  Project Explorer, water quality, calibration.
+- Opens and saves legacy `.GIFM` files directly (File > Open, Save, Save As).
+- File > Export to OpenHydroQual writes a plain `.ohq` model that stock
+  OpenHydroQual opens and runs with the same results as the app. Next to it go
+  `gifmod_components.json` (GIFMod's equations as an OHQ plugin) and, when the
+  model needs them, `<name>_gifmod_types.json` (per-model types holding GIFMod's
+  lookup tables and user expressions). Keep these files together when you move
+  the model. From the command line: `GIFMod model.GIFM --export-ohq model.ohq`.
+- Project Explorer and toolbar arranged like GIFMod's. PID controllers are not
+  carried over.
+- Next: experiments, water quality, calibration.
 
 The test scripts in `tools/gifmod2ohq` still use the absolute paths of the
 development machine. They need a small config step before others can run them.

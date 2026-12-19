@@ -55,4 +55,9 @@ bool SaveLegacy(System *sys, const QString &path, const QString &resourceDir,
 // does when it builds its model. Returns notes for the log.
 QStringList PrepareForRun(System *sys);
 
+// Write the model as a plain OpenHydroQual .ohq script (prepared as for a run),
+// with gifmod_components.json and any model-specific types next to it.
+bool ExportOhq(System *sys, const QString &path, const QString &resourceDir,
+               QStringList *notes, QString *error);
+
 }
