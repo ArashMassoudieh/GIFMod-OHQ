@@ -1,6 +1,7 @@
 import random, math, sys
 import gexpr, ohq_eval, formulas
-F = formulas.load('/root/src/GIFMod/bindata/formulas.txt')
+from gfm2ohq import FORMULAS
+F = formulas.load(FORMULAS)
 random.seed(1)
 items = [('block', k, v) for k, v in F['h-s'].items()]
 for kind in ('flow', 'flow2', 'area'):

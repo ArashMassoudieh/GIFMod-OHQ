@@ -114,7 +114,7 @@
    "id": "Soil Column (3)",
    "quan": "h",
    "experiment": "experiment1",
-   "observed_data": "/root/work/calib/obs_exp1.txt",
+   "observed_data": "@WORK@/obs_exp1.txt",
    "error_structure": "Normal"
   }
  },
@@ -129,7 +129,7 @@
    "id": "Soil Column (3)",
    "quan": "h",
    "experiment": "experiment2",
-   "observed_data": "/root/work/calib/obs_exp2.txt",
+   "observed_data": "@WORK@/obs_exp2.txt",
    "error_structure": "Normal"
   }
  },

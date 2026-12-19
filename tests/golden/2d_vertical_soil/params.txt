@@ -1,0 +1,10 @@
+precipitation_filename=@CLIMATE@/Belts&Washairpot_Decm_2012.txt
+Length=10[m]
+Width=1[m]
+nx=5
+Soil_Type=Loam
+Total_Depth=2[m]
+B_elev=0[m]
+n_Layers=5
+project_start_date=9/1/2010 12:00 AM
+project_end_date=9/30/2010 12:00 AM

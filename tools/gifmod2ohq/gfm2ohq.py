@@ -19,8 +19,10 @@ import units
 import gexpr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROPLIST = '/root/src/GIFMod/bindata/GIFModGUIPropList.csv'
-FORMULAS = '/root/src/GIFMod/bindata/formulas.txt'
+REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
+PROPLIST = os.path.join(REPO, 'resources', 'GIFModGUIPropList.csv')
+# formulas.txt is GIFMod's own file: GIFMOD_SRC = checkout of the GIFMod repository.
+FORMULAS = os.path.join(os.environ.get('GIFMOD_SRC', os.path.join(REPO, '..', 'GIFMod')), 'bindata', 'formulas.txt')
 
 BLOCK_SETTERS = {  # CMBBlock::set_val single-name codes -> fs_params slot
     'ks': 0, 'theta_s': 1, 'porosity': 1, 'theta_r': 2, 'vg_alpha': 3, 'vg_n': 4,
@@ -630,7 +632,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('model')
     ap.add_argument('out')
-    ap.add_argument('--templates', default='/root/src/OpenHydroQual/resources')
+    ap.add_argument('--templates', default=os.path.join(REPO, 'external', 'OpenHydroQual', 'resources'))
     ap.add_argument('--components', default=os.path.join(HERE, 'gifmod_components.json'))
     ap.add_argument('--experiment')
     # Default (Arash, 2026-12-18): reproduce GIFMod's smoothed lookup tables.

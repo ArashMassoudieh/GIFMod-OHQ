@@ -1,0 +1,11 @@
+precipitation_filename=@CLIMATE@/Belts&Washairpot_Decm_2012.txt
+Length=100[m]
+Width=100[m]
+nx=5
+max_elev=10[m]
+ny=5
+project_start_date=9/1/2010 12:00 AM
+project_end_date=9/30/2010 12:00 AM
+x_slope=0.01
+y_slope=0.01
+Manning_Coeff=0.015

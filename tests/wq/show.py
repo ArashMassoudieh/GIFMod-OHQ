@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/root/src/GIFMod-OHQ/tools/gifmod2ohq')
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../tools/gifmod2ohq'))
 from compare import read_pairs, interp
 from compare_wq import ohq_name
 g=read_pairs('legacy/prtcl_output_experiment1.txt'); g.update(read_pairs('legacy/wq_output_experiment1.txt')); g.update(read_pairs('legacy/hydro_output_experiment1.txt'))

@@ -2,11 +2,12 @@
 # Checks the GIFMod app's run pass (GIFModApp/gifmodui.cpp PrepareForRun):
 # connectors written with their stored (zero) values must give the same
 # results as the translator's own resolve().
-cd "$(dirname "$0")"
+source "$(dirname "$0")/../../tests/env.sh"; cd "$(dirname "$0")"
+OHQ_RES=${OHQ_RES:-$REPO/external/OpenHydroQual/resources}
 for c in ${@:-soil_column 2d_vertical_soil 2d_impervious_catchment BioswaleWithoutPipe InfiltrationTrench ShallowPermeablePavement stream_sediment}; do
   d=runs_rawconn/$c; mkdir -p $d
-  GFM_RAW_CONNECTORS=1 python3 gfm2ohq.py --exact /root/work/golden/$c/run/model.json $d/model.ohq 2> $d/translate_warnings.txt
-  ( cd $d && timeout 1800 /root/work/ohqrun/build/ohq_run $PWD/model.ohq /root/src/OpenHydroQual/resources /root/src/OpenHydroQual/resources/settings.json --gifmod-prepare > run.log 2>&1 )
+  GFM_RAW_CONNECTORS=1 python3 gfm2ohq.py --exact $GOLDEN/$c/run/model.json $d/model.ohq 2> $d/translate_warnings.txt
+  ( cd $d && timeout 1800 $OHQ_RUN $PWD/model.ohq $OHQ_RES $OHQ_RES/settings.json --gifmod-prepare > run.log 2>&1 )
   python3 - "$d/output.txt" "runs/$c/output.txt" <<'PY'
 import sys
 def load(p):

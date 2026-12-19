@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(gfm2json CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(Qt6 REQUIRED COMPONENTS Core)
+add_executable(gfm2json gfm2json.cpp)
+target_link_libraries(gfm2json Qt6::Core)

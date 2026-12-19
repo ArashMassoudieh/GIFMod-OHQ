@@ -1,0 +1,16 @@
+project_start_date=9/1/2010 12:00 AM
+project_end_date=9/30/2010 12:00 AM
+precipitation_filename=@CLIMATE@/Belts&Washairpot_Decm_2012.txt
+Section_width=5[m]
+Manning_Coeff=0.01
+Section_Slope=2
+Street_Slope=1
+Street_L=50[m]
+D_Pavement=0.1[m]
+D_Gravel=0.2[m]
+D_WT=2[m]
+n_soil=3
+Nativesoil_type=Loam
+ks_pavement=300[m/day]
+thetas_Pavement=0.4
+thetas_Gravel=0.4

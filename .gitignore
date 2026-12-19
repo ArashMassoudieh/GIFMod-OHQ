@@ -3,3 +3,5 @@ build/
 __pycache__/
 recentFiles.txt
 tools/gifmod2ohq/runs_cpp/
+tools/gifmod2ohq/runs*/
+tools/gifmod2ohq/__pycache__/

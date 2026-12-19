@@ -1,0 +1,12 @@
+project_start_date=9/1/2010 12:00 AM
+project_end_date=9/30/2010 12:00 AM
+ini_Depth=1[m]
+Area=100[m~^2]
+mu_n=0.5
+mu_s=5
+Kn=1
+Kon=0.1
+Kos=0.05
+Ks=50
+mu_anox=10
+KNo3=10

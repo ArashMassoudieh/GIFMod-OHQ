@@ -1371,7 +1371,14 @@ bool ToScript(const QJsonObject &model, const QString &modelDir, const QString &
     {
         const Block &b = blocks[n];
         const QString t = "GIFMod_" + b.type;
-        if (!comps.contains(t)) { warn << QObject::tr("%1: block type %2 is not translated yet").arg(b.name, b.type); continue; }
+        if (!comps.contains(t))
+        {   // Plant blocks have no menu item in GIFMod's released GUI, so only
+            // hand-made files carry them; their growth model is not ported.
+            warn << (b.type == "Plant"
+                         ? QObject::tr("%1: plant blocks are not supported; the block and its connectors are left out").arg(b.name)
+                         : QObject::tr("%1: block type %2 is not translated yet").arg(b.name, b.type));
+            continue;
+        }
         QStringList kv = {"type=" + t, "name=" + Clean(b.name), "area=" + Num(b.A), "volume=" + Num(b.V),
                           "bottom_elevation=" + Num(b.z0), "Storage=" + Num(b.S),
                           "vapor_diffusion=" + Num(b.vapor), "bulk_density=" + Num(b.bd)};
