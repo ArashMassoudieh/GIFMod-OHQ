@@ -1,0 +1,13 @@
+Package: gifmod
+Version: @VERSION@
+Section: science
+Priority: optional
+Architecture: amd64
+Depends: @DEPENDS@
+Maintainer: Arash Massoudieh <arash.massoudieh@enviroinformatics.co>
+Homepage: https://www.gifmod.com
+Description: GIFMod - Green Infrastructure Flexible Model on the OpenHydroQual engine
+ GIFMod's look and component set (soil, pond, storage, catchment, Darcy and
+ stream blocks, experiments, water quality and inverse modeling) running on
+ the OpenHydroQual engine. Opens and saves legacy GIFMod .GIFM files and
+ exports models to OpenHydroQual.
