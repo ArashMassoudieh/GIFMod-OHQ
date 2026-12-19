@@ -22,8 +22,8 @@ for(var, $$list(SOURCES HEADERS FORMS RESOURCES INCLUDEPATH DISTFILES)) {
 }
 
 SOURCES -= $$OHQ/main.cpp
-SOURCES += src/gifmod_main.cpp src/calibration.cpp src/experiments.cpp src/gifmodui.cpp src/gexpr.cpp src/legacy.cpp src/gifmodtree.cpp
-HEADERS += src/calibration.h src/experiments.h src/gifmodui.h src/gifmod_paths.h src/gexpr.h src/legacy.h src/gifmodtree.h
+SOURCES += src/gifmod_about.cpp src/gifmod_main.cpp src/calibration.cpp src/experiments.cpp src/gifmodui.cpp src/gexpr.cpp src/legacy.cpp src/gifmodtree.cpp
+HEADERS += src/gifmod_version.h src/calibration.h src/experiments.h src/gifmodui.h src/gifmod_paths.h src/gexpr.h src/legacy.h src/gifmodtree.h
 INCLUDEPATH += $$PWD/src $$OHQ
 
 TARGET = GIFMod

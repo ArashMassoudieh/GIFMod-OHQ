@@ -15,7 +15,14 @@
 class System;
 class Link;
 
+class AboutDialog;
+class QString;
+
 namespace gifmodui {
+
+// Fills OpenHydroQual's About dialog with GIFMod's name, version and credits.
+void ConfigureAbout(AboutDialog *dialog, const QString &engineVersion);
+
 
 // Name of the single connector action on the Links toolbar.
 inline const char *ConnectorTool() { return "GIFMod_connector"; }
