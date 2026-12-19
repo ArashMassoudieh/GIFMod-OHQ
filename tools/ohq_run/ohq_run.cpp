@@ -17,6 +17,9 @@
 #include "gifmodui.h"
 #include "experiments.h"
 #include "legacy.h"
+#include "calibration.h"
+#include "GA.h"
+#include "MCMC.h"
 #include <QDir>
 #include <QFile>
 #include <QTextStream>
@@ -33,7 +36,7 @@ int main(int argc, char *argv[])
         return 0;
     }
     if (argc < 4) { std::cerr << "usage: ohq_run model template_dir settings.json [--gifmod-prepare] [--save-json f]\n"; return 2; }
-    bool prepare = false; std::string savejson, experiment, savegifm, exportohq, compareohq; std::vector<std::pair<std::string, std::string>> ops;
+    bool prepare = false, optimize = false, objectiveOnly = false, mcmcRun = false; std::string savejson, experiment, savegifm, exportohq, compareohq; std::vector<std::pair<std::string, std::string>> ops;
     for (int i = 4; i < argc; i++)
     {
         std::string s = argv[i];
@@ -41,6 +44,9 @@ int main(int argc, char *argv[])
         else if (s == "--save-json" && i + 1 < argc) savejson = argv[++i];
         else if (s == "--experiment" && i + 1 < argc) experiment = argv[++i];
         else if (s == "--save-gifm" && i + 1 < argc) savegifm = argv[++i];
+        else if (s == "--optimize") optimize = true;
+        else if (s == "--mcmc") mcmcRun = true;
+        else if (s == "--objective") objectiveOnly = true;
         else if ((s == "--set" || s == "--add-experiment" || s == "--select-experiment" || s == "--remove-experiment") && i + 1 < argc)
             ops.push_back({s, argv[++i]});
         else if (s == "--export-ohq" && i + 1 < argc) exportohq = argv[++i];
@@ -103,6 +109,40 @@ int main(int argc, char *argv[])
         {   if (!system->SetSystemSettingsObjectProperties(q, v, false)) std::cerr << "could not set " << st << "\n"; continue; }
         Object *o = system->object(obj);
         if (!o || !o->SetProperty(q, v, true, false)) std::cerr << "could not set " << st << "\n";
+    }
+    if (optimize || objectiveOnly || mcmcRun)
+    {   // calibration across experiments, as the app's Optimize button
+        system->SetSystemSettings();
+        std::string shown;
+        const auto exps = gifmodui::CurrentExperiments(system, &shown);
+        gifmodui::ExperimentModel model(*system, exps, shown);
+        if (objectiveOnly)
+        {
+            model.Solve();
+            for (const auto &[e, m] : model.ExperimentMisfits()) std::cerr << "misfit " << e << " " << m << "\n";
+            std::cerr << "objective " << model.GetObjectiveFunctionValue() << "\n";
+            return 0;
+        }
+        if (mcmcRun)
+        {
+            CMCMC<gifmodui::ExperimentModel> mc(&model);
+            mc.FileInformation.outputpath = QFileInfo(QString::fromStdString(model.GetWorkingFolder())).absoluteFilePath().toStdString() + "/";
+            mc.SetParameters(system->object("MCMC"));
+            model.SetParameterEstimationMode(parameter_estimation_options::inverse_model);
+            mc.Perform();
+            std::cerr << "mcmc done\n";
+            return 0;
+        }
+        CGA<gifmodui::ExperimentModel> ga(&model);
+        ga.SetParameters(system->object("Optimizer"));
+        ga.filenames.pathname = QFileInfo(QString::fromStdString(model.GetWorkingFolder())).absoluteFilePath().toStdString() + "/";
+        model.SetParameterEstimationMode(parameter_estimation_options::optimize);
+        if (ga.optimize() < 0) { std::cerr << "optimize: " << ga.last_error << "\n"; return 1; }
+        for (unsigned int i = 0; i < ga.Model_out.Parameters().size(); i++)
+            std::cerr << "parameter " << ga.Model_out.Parameters().getKeyAtIndex(i) << " = "
+                      << ga.Model_out.Parameters()[i]->GetValue() << "\n";
+        for (const auto &[e, m] : ga.Model_out.ExperimentMisfits()) std::cerr << "misfit " << e << " " << m << "\n";
+        return 0;
     }
     if (!savegifm.empty())
     {   // as the app's Save: every experiment

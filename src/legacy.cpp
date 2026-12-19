@@ -980,6 +980,203 @@ WaterQuality ImportWaterQuality(const QJsonArray &items, const PropList &plist, 
 
 } // namespace
 
+namespace {
+
+// GIFMod entity property code -> OHQ quantity, by entity type.
+QList<std::pair<QString, QString>> EntityQuantities(const QString &type)
+{
+    if (type == "Constituent")
+        return {{"diffusion", "diffusion_coefficient"}, {"vs", "settling_velocity"}, {"r_hin", "r_hin"},
+                {"r_floc", "r_floc"}, {"x_min", "x_min"}};
+    if (type == "Particle")
+        return {{"kair", "air_partitioning"}, {"bulkdensity", "particle_bulk_density"}, {"diffusion", "diffusion_coefficient"},
+                {"dispersivity", "particle_dispersivity"}, {"vs", "settling_velocity"}, {"r_hin", "r_hin"},
+                {"r_floc", "r_floc"}, {"x_min", "x_min"}, {"irrevcolfraction", "irrevcolfraction"},
+                {"specsurfarea", "specsurfarea"}, {"attachmenteff", "attachmenteff"}, {"collectioneff", "collectioneff"},
+                {"gmax", "gmax"}, {"releasecoeff", "releasecoeff"}, {"critvel", "critvel"}};
+    if (type == "Reaction parameter") return {{"value", "base_value"}};
+    if (type == "Build-up") return {{"acc_rate", "accumulation_rate"}, {"saturation", "saturation"}};
+    if (type == "External flux")
+        return {{"coefficient", "coefficient_value"}, {"saturation", "saturation"},
+                {"velocity_exponent", "velocity_exponent"}, {"depth_exponent", "depth_exponent"}};
+    return {};
+}
+
+// GIFMod property code -> OHQ quantity for properties that may name a
+// calibration parameter (blocks and connectors).
+const std::map<QString, QString> kParamTargets = {
+    {"a", "area"}, {"z0", "bottom_elevation"}, {"ks", "ks"}, {"theta_s", "theta_s"}, {"theta_r", "theta_r"},
+    {"vg_alpha", "vg_alpha"}, {"vg_n", "vg_n"}, {"vg_m", "vg_m"}, {"lambda", "lambda"},
+    {"storativity", "storativity"}, {"depression", "depression_storage"}, {"vapor_diffusion", "vapor_diffusion"},
+    {"bd", "bulk_density"}, {"d", "length"}, {"nmanning", "n_manning"}, {"diameter", "diameter"},
+    {"pipe_c", "pipe_c"}, {"width", "width"}, {"rating_curve_coeff", "rating_curve_coeff"},
+    {"rating_curve_power", "rating_curve_power"}, {"rating_curve_datum", "rating_curve_datum"}};
+
+// Parameters, their targets, observations and the GA / MCMC settings.
+QStringList ImportInverse(const QJsonArray &items, const PropList &plist, const QString &experiment,
+                          const QString &modelDir, const QString &outDir,
+                          const std::map<QString, Block> &blocks, const QList<Connector> &conns,
+                          const WaterQuality &wq, QStringList &warn)
+{
+    QStringList L;
+    std::map<QString, QString> paramName;   // GIFMod -> OHQ
+    std::set<QString> used;
+    for (const QJsonValue &v : items)
+    {
+        const QJsonObject it = v.toObject();
+        if (it["GUI"].toString() != "Entity" || it["Type"].toString() != "Parameter") continue;
+        const GObject g(it, plist, experiment);
+        const QString n = it["Name"].toString();
+        QString on = OhqName(n);
+        for (int i = 2; used.count(on); i++) on = OhqName(n) + QString::number(i);
+        used.insert(on);
+        paramName[n] = on;
+        const double low = g.fval("low"), high = g.fval("high");
+        const bool logn = g.val("log").trimmed().toLower() != "normal";
+        double value = g.fval("value");
+        if (g.val("value").trimmed().isEmpty())
+            value = logn ? (low < 0 ? -1 : 1) * std::sqrt(std::fabs(low * high)) : 0.5 * (low + high);
+        L << QString("create parameter;type=Parameter,name=%1,low=%2,high=%3,value=%4,prior_distribution=%5")
+                 .arg(on, Num(low), Num(high), Num(value), logn ? "log-normal" : "normal");
+    }
+
+    // Properties whose value is a parameter's name.
+    auto bind = [&](const QString &object, const QString &quantity, const QString &raw) {
+        if (!paramName.count(raw.trimmed())) return false;
+        L << QString("setasparameter; object=%1, parametername=%2, quantity=%3").arg(Clean(object), paramName[raw.trimmed()], quantity);
+        return true;
+    };
+    auto scan = [&](const GObject &g, const QString &object) {
+        for (const QString &code : g.codes())
+        {
+            const QString raw = g.val(code).trimmed();
+            if (raw.isEmpty() || !paramName.count(raw)) continue;
+            if (!kParamTargets.count(code) || !bind(object, kParamTargets.at(code), raw))
+                warn << QObject::tr("%1: property %2 uses parameter %3, which this app cannot calibrate yet").arg(object, code, raw);
+        }
+    };
+    for (const auto &[n, b] : blocks) scan(b.g, n);
+    for (const Connector &c : conns) scan(c.g, c.name);
+    for (const QJsonValue &v : items)
+    {
+        const QJsonObject it = v.toObject();
+        if (it["GUI"].toString() != "Entity") continue;
+        const QString type = it["Type"].toString(), n = it["Name"].toString();
+        if (type == "Parameter" || type == "Observation") continue;
+        const auto map = EntityQuantities(type);   // water quality
+        const GObject g(it, plist, experiment);
+        for (const QString &code : g.codes())
+        {
+            const QString raw = g.val(code).trimmed();
+            if (raw.isEmpty() || !paramName.count(raw)) continue;
+            QString q;
+            for (const auto &[c, qq] : map) if (c == code) q = qq;
+            if (q.isEmpty() || !wq.objects.count(n) || !bind(wq.objects.at(n), q, raw))
+                warn << QObject::tr("%1: property %2 uses parameter %3, which this app cannot calibrate yet").arg(n, code, raw);
+        }
+    }
+
+    // Observations. GIFMod estimates one error standard deviation per group
+    // (std_no, else observation@quantity) as a log-normal parameter.
+    std::map<QString, QString> compByQuan;   // "TSS:Mobile" -> compartment
+    for (const auto &[comp, key] : wq.compartments)
+    {
+        const QStringList f = key.split('|');
+        if (f[0] == "P") compByQuan[(f[1] + ":" + f[2]).toLower()] = comp;
+        else if (f[2].isEmpty()) compByQuan[(f[1] + ":aqueous").toLower()] = comp;
+        else if (f[2] == "Soil") compByQuan[(f[1] + ":soil").toLower()] = comp;
+        else compByQuan[(f[1] + ":" + f[2] + ":" + f[3]).toLower()] = comp + "|" + OhqName(f[2]) + "_" + PhaseName(f[3]);
+    }
+    QStringList stdGroups;
+    for (const QJsonValue &v : items)
+    {
+        const QJsonObject it = v.toObject();
+        if (it["GUI"].toString() != "Entity" || it["Type"].toString() != "Observation") continue;
+        const GObject g(it, plist, experiment);
+        const QString n = it["Name"].toString();
+        QStringList ids = g.val("id").split('+');
+        const QString loc = ids.value(0).trimmed();
+        if (ids.size() > 1) warn << QObject::tr("observation %1: only the first of its locations (%2) is used").arg(n, loc);
+        const bool isBlock = g.val("loc_type") != "Connector";
+        const QString quan = g.val("quan").trimmed();
+        QString expr;
+        if (isBlock)
+        {
+            const QString ql = quan.toLower();
+            if (ql == "h") expr = "head";
+            else if (ql == "s") expr = "Storage";
+            else if (ql == "~theta" || ql == "theta" || ql == "\u03b8") expr = "(Storage/volume)";
+            else if (ql == "se") expr = "((Storage/volume-theta_r)/(theta_s-theta_r))";
+            else if (compByQuan.count(ql))
+            {
+                const QStringList c = compByQuan[ql].split('|');
+                // GIFMod reports a constituent on particles per particle mass.
+                expr = c.size() > 1 ? c[0] + ":concentration/" + c[1] + ":concentration" : c[0] + ":concentration";
+            }
+        }
+        else
+        {
+            const QString ql = quan.toLower();
+            if (ql == "q") expr = "flow";
+            else if (ql == "v") expr = "(flow/area)";
+            else if (ql == "a") expr = "area";
+        }
+        if (expr.isEmpty() || loc.isEmpty())
+        {
+            warn << QObject::tr("observation %1: quantity %2 at %3 is not translated; left out").arg(n, quan, loc);
+            continue;
+        }
+        QString data = g.val("observed_data").trimmed();
+        if (!data.isEmpty()) data = ConvertSeries(data, outDir, modelDir, "", &warn);
+        QString group = g.val("std_no").trimmed();
+        if (group.isEmpty()) group = n + "@" + quan;
+        if (!stdGroups.contains(group)) stdGroups << group;
+        const QString exp = g.val("experiment").trimmed();
+        QStringList kv = {"type=GIFMod_Observation", "name=" + OhqName(n), "object=" + Clean(loc), "expression=" + expr,
+                          "error_structure=" + QString(g.val("error_structure") == "Log-Normal" ? "log-normal" : "normal"),
+                          "error_standard_deviation=1", "gifmod_experiment=" + (exp.isEmpty() ? QString("All experiments") : exp),
+                          "gifmod_std_group=" + Clean(group)};
+        if (!data.isEmpty()) kv << "observed_data=" + data;
+        L << "create observation;" + kv.join(',');
+        L << QString("setasparameter; object=%1, parametername=std_%2, quantity=error_standard_deviation")
+                 .arg(OhqName(n)).arg(stdGroups.indexOf(group));
+    }
+    // The standard-deviation parameters go before the observations that use them.
+    QStringList stds;
+    for (int i = 0; i < stdGroups.size(); i++)
+        stds << QString("create parameter;type=Parameter,name=std_%1,low=%2,high=%3,value=1,prior_distribution=log-normal")
+                    .arg(i).arg(Num(std::exp(-4.0)), Num(std::exp(4.0)));
+    int at = 0;
+    while (at < L.size() && L[at].startsWith("create parameter;")) at++;
+    for (int i = 0; i < stds.size(); i++) L.insert(at + i, stds[i]);
+
+    // Genetic algorithm and MCMC settings.
+    for (const QJsonValue &v : items)
+    {
+        const QJsonObject it = v.toObject();
+        if (it["GUI"].toString() != "Entity") continue;
+        const GObject g(it, plist, experiment);
+        auto set = [&](const QString &code, const QString &q) {
+            const QString x = g.val(code).trimmed();
+            if (!x.isEmpty()) L << QString("setvalue; object=system, quantity=%1, value=%2").arg(q, Num(ToFloat(x)));
+        };
+        if (it["Type"].toString() == "Genetic algorithm")
+        {
+            set("maxpop", "maxpop"); set("ngen", "ngen"); set("pcross", "pcross"); set("pmute", "pmute");
+            set("shakescale", "shakescale"); set("shakescalered", "shakescalered"); set("number_of_threads", "numthreads");
+        }
+        if (it["Type"].toString() == "Markov chain Monte Carlo")
+        {
+            set("nmcmcsamples", "number_of_samples"); set("nchains", "number_of_chains");
+            set("burnout", "number_of_burnout_samples"); set("purtfac", "initual_purturbation_factor");
+            set("writeinterval", "record_interval"); set("nrealizations", "number_of_post_estimate_realizations");
+        }
+    }
+    return L;
+}
+
+} // namespace
+
 bool ToScript(const QJsonObject &model, const QString &modelDir, const QString &outDir,
               const QString &resourceDir, const QString &experimentIn, ImportResult *out,
               QString *error)
@@ -1173,6 +1370,7 @@ bool ToScript(const QJsonObject &model, const QString &modelDir, const QString &
         if (wq.linkKv.count(c.name)) kv << wq.linkKv.at(c.name);
         L << "create link;" + kv.join(',');
     }
+    L << ImportInverse(items, plist, experiment, modelDir, outDir, blocks, conns, wq, warn);
     out->script = L.join('\n') + "\n";
     return true;
 }
@@ -1203,7 +1401,7 @@ void ParseScript(const QString &script, std::map<QString, Values> *blocks, std::
     {
         const bool isBlock = line.startsWith("create block;"), isLink = line.startsWith("create link;");
         const bool isOther = line.startsWith("create constituent;") || line.startsWith("create source;")
-                             || line.startsWith("create reaction_parameter;");
+                             || line.startsWith("create reaction_parameter;") || line.startsWith("create parameter;");
         if (isOther && others)
         {
             Values v;
@@ -1358,26 +1556,6 @@ QString LinkGifmodType(const QString &ohqType)
     for (const auto &[g, t] : kConnectorTypes)
         if (t == ohqType) return g;
     return "Default";
-}
-
-// GIFMod entity property code -> OHQ quantity, by entity type.
-QList<std::pair<QString, QString>> EntityQuantities(const QString &type)
-{
-    if (type == "Constituent")
-        return {{"diffusion", "diffusion_coefficient"}, {"vs", "settling_velocity"}, {"r_hin", "r_hin"},
-                {"r_floc", "r_floc"}, {"x_min", "x_min"}};
-    if (type == "Particle")
-        return {{"kair", "air_partitioning"}, {"bulkdensity", "particle_bulk_density"}, {"diffusion", "diffusion_coefficient"},
-                {"dispersivity", "particle_dispersivity"}, {"vs", "settling_velocity"}, {"r_hin", "r_hin"},
-                {"r_floc", "r_floc"}, {"x_min", "x_min"}, {"irrevcolfraction", "irrevcolfraction"},
-                {"specsurfarea", "specsurfarea"}, {"attachmenteff", "attachmenteff"}, {"collectioneff", "collectioneff"},
-                {"gmax", "gmax"}, {"releasecoeff", "releasecoeff"}, {"critvel", "critvel"}};
-    if (type == "Reaction parameter") return {{"value", "base_value"}};
-    if (type == "Build-up") return {{"acc_rate", "accumulation_rate"}, {"saturation", "saturation"}};
-    if (type == "External flux")
-        return {{"coefficient", "coefficient_value"}, {"saturation", "saturation"},
-                {"velocity_exponent", "velocity_exponent"}, {"depth_exponent", "depth_exponent"}};
-    return {};
 }
 
 // Rewrites a block's initial concentrations for the experiment when any
@@ -1668,10 +1846,11 @@ bool WriteGifm(System *sys, const QString &path, const QString &original,
     {
         if (items[i].value("GUI").toString() != "Entity") continue;
         const QString n = items[i].value("Name").toString(), type = items[i].value("Type").toString();
-        const auto map = EntityQuantities(type);
-        if (map.isEmpty() || !wqObjects.count(n)) continue;
-        const QString on = wqObjects[n];
-        Object *obj = sys->constituent(on.toStdString());
+        const auto map = type == "Parameter" ? QList<std::pair<QString, QString>>{{"value", "value"}, {"low", "low"}, {"high", "high"}}
+                                             : EntityQuantities(type);
+        if (map.isEmpty() || (!wqObjects.count(n) && type != "Parameter")) continue;
+        const QString on = type == "Parameter" ? OhqName(n) : wqObjects[n];
+        Object *obj = type == "Parameter" ? sys->object(on.toStdString()) : sys->constituent(on.toStdString());
         if (!obj) obj = sys->source(on.toStdString());
         if (!obj) obj = sys->reactionparameter(on.toStdString());
         if (!obj || !baseOthers.count(on)) continue;

@@ -19,6 +19,7 @@ GIFMod water quality (CMedium::getres_C / getres_Q, arma versions) in OHQ terms:
   with that phase.
 * Reactions: rate * stoichiometry * (S + 0.001) where "Conduct reactions" is on.
 """
+import copy
 import json
 import sys
 from pathlib import Path
@@ -247,8 +248,19 @@ def main():
         {"coefficient_value": ("Coefficient", "0"), "saturation": ("Saturation", "0"),
          "velocity_exponent": ("Velocity exponent", "0"), "depth_exponent": ("Depth exponent", "0")})
 
+    # Inverse modeling: OHQ's Observation, tagged with the GIFMod experiment
+    # whose run it is compared with.
+    main = json.loads((PATH.parent.parent / "external/OpenHydroQual/resources/main_components.json").read_text())
+    obs = copy.deepcopy(main["Observation"])
+    obs["description"] = "GIFMod observation"
+    obs["gifmod_experiment"] = {"description": "Experiment", "type": "string", "ask_user": "true",
+                                "delegate": "String", "default": "All experiments"}
+    obs["gifmod_std_group"] = {"description": "Standard deviation group", "type": "string",
+                               "ask_user": "true", "delegate": "String"}
+    d["GIFMod_Observation"] = obs
+
     PATH.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
-    print("water-quality types written to", PATH)
+    print("water-quality and observation types written to", PATH)
 
 
 if __name__ == "__main__":

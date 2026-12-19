@@ -1,0 +1,147 @@
+[
+ {
+  "new": {
+   "GUI": "Entity",
+   "Name": "Ks",
+   "Type": "Parameter",
+   "SubType": "Parameter"
+  },
+  "props": {
+   "low": "0.02",
+   "high": "2",
+   "log": "Log-Normal",
+   "value": "0.08"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Soil Column (1)"
+  },
+  "props": {
+   "ks": "Ks"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Soil Column (2)"
+  },
+  "props": {
+   "ks": "Ks"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Soil Column (3)"
+  },
+  "props": {
+   "ks": "Ks"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Soil Column (4)"
+  },
+  "props": {
+   "ks": "Ks"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Soil Column (5)"
+  },
+  "props": {
+   "ks": "Ks"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Soil Column (6)"
+  },
+  "props": {
+   "ks": "Ks"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Soil Column (7)"
+  },
+  "props": {
+   "ks": "Ks"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Soil Column (8)"
+  },
+  "props": {
+   "ks": "Ks"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Soil Column (9)"
+  },
+  "props": {
+   "ks": "Ks"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Block",
+   "Name": "Soil Column (10)"
+  },
+  "props": {
+   "ks": "Ks"
+  }
+ },
+ {
+  "new": {
+   "GUI": "Entity",
+   "Name": "S3_exp1",
+   "Type": "Observation",
+   "SubType": "Block"
+  },
+  "props": {
+   "id": "Soil Column (3)",
+   "quan": "h",
+   "experiment": "experiment1",
+   "observed_data": "/root/work/calib/obs_exp1.txt",
+   "error_structure": "Normal"
+  }
+ },
+ {
+  "new": {
+   "GUI": "Entity",
+   "Name": "S3_exp2",
+   "Type": "Observation",
+   "SubType": "Block"
+  },
+  "props": {
+   "id": "Soil Column (3)",
+   "quan": "h",
+   "experiment": "experiment2",
+   "observed_data": "/root/work/calib/obs_exp2.txt",
+   "error_structure": "Normal"
+  }
+ },
+ {
+  "find": {
+   "GUI": "Entity",
+   "Type": "Genetic algorithm"
+  },
+  "props": {
+   "maxpop": "16",
+   "ngen": "10",
+   "number_of_threads": "8"
+  }
+ }
+]

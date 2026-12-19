@@ -623,6 +623,9 @@ void PrepareWaterQuality(System *sys, QStringList &notes)
 QStringList PrepareForRun(System *sys)
 {
     QStringList notes;
+    // Calibration parameters first: connector values are filled from the
+    // blocks' (possibly parameter-driven) values below.
+    if (sys->ParametersCount() > 0) sys->ApplyParameters();
     for (unsigned int i = 0; i < sys->BlockCount(); i++)
     {
         const QString n = ApplyBlockFormula(sys->block(i));
