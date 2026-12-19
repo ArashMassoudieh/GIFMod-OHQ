@@ -1257,6 +1257,12 @@ bool ToScript(const QJsonObject &model, const QString &modelDir, const QString &
     L << QString("setvalue; object=system, quantity=simulation_start_time, value=%1").arg(Num(proj ? proj->fval("time_min") : 0))
       << QString("setvalue; object=system, quantity=simulation_end_time, value=%1").arg(Num(proj ? proj->fval("time_max") : 1))
       << QString("setvalue; object=system, quantity=initial_time_step, value=%1").arg(Num(solver ? solver->fval("dt") : 0.01));
+    {   // GIFMod grows its time step by 1/dt_change_rate per step at most; a
+        // faster growth smears wetting fronts differently (deep soil flows ~10%).
+        const double rate = solver && !solver->val("dt_change_rate").trimmed().isEmpty() ? solver->fval("dt_change_rate") : 0.95;
+        if (rate > 0 && rate < 1)
+            L << QString("setvalue; object=system, quantity=max_timestep_increase_factor, value=%1").arg(Num(1.0 / rate));
+    }
 
     QStringList rainFiles;
     if (climate)
