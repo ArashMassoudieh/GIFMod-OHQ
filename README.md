@@ -48,7 +48,7 @@ evapotranspiration (warned about on import).
 
 | Path | What |
 |---|---|
-| `external/OpenHydroQual` | OHQ as a git submodule, on its `gifmod-hooks` branch (a few generic hooks, meant to go upstream) |
+| `external/OpenHydroQual` | OHQ as a git submodule (master; the GIFMod hooks were merged there on 2026-12-19) |
 | `resources/gifmod_components.json` | GIFMod's governing equations as an ordinary OHQ plugin. This file is the source of truth: edit it by hand like any OHQ template. |
 | `resources/GIFModGUIPropList.csv` | GIFMod's property list (labels, units, defaults), used to read and write `.GIFM` files |
 | `src/` | App entry point, `.GIFM` reader and writer (`legacy.*`), run preparation (`gifmodui.*`), experiments, calibration across experiments, Project Explorer, GIFMod expression syntax (`gexpr.*`) |
