@@ -4,7 +4,7 @@
   "typecategory": "Evapotranspiration",
   "description": "GIFMod Penman evapotranspiration",
   "icon": {
-   "filename": "GIFMod_ET.png"
+   "filename": "GIFMod_ET_Penman.png"
   },
   "temperature": {
    "type": "timeseries",
@@ -123,7 +123,7 @@
   "typecategory": "Evapotranspiration",
   "description": "GIFMod Priestley-Taylor evapotranspiration",
   "icon": {
-   "filename": "GIFMod_ET.png"
+   "filename": "GIFMod_ET_Priestley_Taylor.png"
   },
   "temperature": {
    "type": "timeseries",
@@ -242,7 +242,7 @@
   "typecategory": "Evapotranspiration",
   "description": "GIFMod Aerodynamic evapotranspiration",
   "icon": {
-   "filename": "GIFMod_ET.png"
+   "filename": "GIFMod_ET_Aerodynamic.png"
   },
   "temperature": {
    "type": "timeseries",
@@ -361,7 +361,7 @@
   "typecategory": "Evapotranspiration",
   "description": "GIFMod time-series evapotranspiration",
   "icon": {
-   "filename": "GIFMod_ET.png"
+   "filename": "GIFMod_ET_Time_Series.png"
   },
   "name": {
    "description": "Name",
@@ -12131,7 +12131,7 @@
   "typecategory": "Evapotranspiration",
   "description": "GIFMod transpiration based on moisture content. The moisture stress factor is applied through the coefficient when the GIFMod app runs or exports the model.",
   "icon": {
-   "filename": "GIFMod_ET.png"
+   "filename": "GIFMod_ET_Transpiration_Moisture.png"
   },
   "temperature": {
    "type": "timeseries",
@@ -12268,7 +12268,7 @@
   "typecategory": "Evapotranspiration",
   "description": "GIFMod transpiration based on matric potential. The moisture stress factor is applied through the coefficient when the GIFMod app runs or exports the model.",
   "icon": {
-   "filename": "GIFMod_ET.png"
+   "filename": "GIFMod_ET_Transpiration_Suction.png"
   },
   "temperature": {
    "type": "timeseries",
@@ -12405,7 +12405,7 @@
   "typecategory": "Evapotranspiration",
   "description": "GIFMod FAO-56 evapotranspiration. The moisture stress factor is applied through the coefficient when the GIFMod app runs or exports the model.",
   "icon": {
-   "filename": "GIFMod_ET.png"
+   "filename": "GIFMod_ET_FAO_56.png"
   },
   "temperature": {
    "type": "timeseries",

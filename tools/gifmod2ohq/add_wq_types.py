@@ -291,6 +291,10 @@ def main():
         t["et_moisture"] = {"type": "expression", "description": "Moisture seen by evapotranspiration (GIFMod f[10])",
                             "expression": expr, "ask_user": "false", "includeinoutput": "false"}
 
+    # One icon per evapotranspiration model (resources/Icons/GIFMod_ET_<model>.png).
+    for k in [k for k in d if k.startswith("GIFMod_ET_")]:
+        d[k]["icon"] = {"filename": k + ".png"}
+
     # Inverse modeling: OHQ's Observation, tagged with the GIFMod experiment
     # whose run it is compared with.
     main = json.loads((PATH.parent.parent / "external/OpenHydroQual/resources/main_components.json").read_text())
