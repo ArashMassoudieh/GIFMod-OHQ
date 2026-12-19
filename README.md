@@ -51,7 +51,12 @@ are meant to go upstream into OpenHydroQual.
   the model. From the command line: `GIFMod model.GIFM --export-ohq model.ohq`.
 - Project Explorer and toolbar arranged like GIFMod's. PID controllers are not
   carried over.
-- Next: experiments, water quality, calibration.
+- Experiments, as in GIFMod: the toolbar combo box picks "All experiments" or
+  one experiment; New / Copy from current / Remove current are on the toolbar
+  and the Experiments menu. A value changed under "All experiments" goes to
+  every experiment. Run runs the experiment shown. Saving writes every
+  experiment to the .GIFM; export writes one .ohq per experiment.
+- Next: water quality, calibration across experiments.
 
 The test scripts in `tools/gifmod2ohq` still use the absolute paths of the
 development machine. They need a small config step before others can run them.

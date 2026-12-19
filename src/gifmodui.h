@@ -59,5 +59,9 @@ QStringList PrepareForRun(System *sys);
 // with gifmod_components.json and any model-specific types next to it.
 bool ExportOhq(System *sys, const QString &path, const QString &resourceDir,
                QStringList *notes, QString *error);
+// The same for every experiment: one file, or <name>_<experiment>.ohq each
+// when the model has several. *written lists the .ohq files.
+bool ExportOhqExperiments(System *sys, const QString &path, const QString &resourceDir,
+                          QStringList *notes, QString *error, QStringList *written);
 
 }

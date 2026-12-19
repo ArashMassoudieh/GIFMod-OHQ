@@ -14,6 +14,7 @@
 #include <iostream>
 #include <vector>
 #include "gifmodui.h"
+#include "experiments.h"
 #include "legacy.h"
 #include <QDir>
 #include <QFile>
@@ -22,7 +23,7 @@ int main(int argc, char *argv[])
 {
     QCoreApplication a(argc, argv);
     if (argc < 4) { std::cerr << "usage: ohq_run model template_dir settings.json [--gifmod-prepare] [--save-json f]\n"; return 2; }
-    bool prepare = false; std::string savejson, experiment, savegifm, exportohq, compareohq; std::vector<std::string> sets;
+    bool prepare = false; std::string savejson, experiment, savegifm, exportohq, compareohq; std::vector<std::pair<std::string, std::string>> ops;
     for (int i = 4; i < argc; i++)
     {
         std::string s = argv[i];
@@ -30,7 +31,8 @@ int main(int argc, char *argv[])
         else if (s == "--save-json" && i + 1 < argc) savejson = argv[++i];
         else if (s == "--experiment" && i + 1 < argc) experiment = argv[++i];
         else if (s == "--save-gifm" && i + 1 < argc) savegifm = argv[++i];
-        else if (s == "--set" && i + 1 < argc) sets.push_back(argv[++i]);
+        else if ((s == "--set" || s == "--add-experiment" || s == "--select-experiment" || s == "--remove-experiment") && i + 1 < argc)
+            ops.push_back({s, argv[++i]});
         else if (s == "--export-ohq" && i + 1 < argc) exportohq = argv[++i];
         else if (s == "--compare-ohq" && i + 1 < argc) compareohq = argv[++i];
     }
@@ -67,27 +69,45 @@ int main(int argc, char *argv[])
     }
     system->SetSilent(true);
     for (int i = 0; i < system->GetErrorHandler()->Count(); i++) std::cerr << "error: " << system->GetErrorHandler()->at(i)->objectname << ": " << system->GetErrorHandler()->at(i)->description << "\n";
-    for (const std::string &st : sets)
+    // Experiments: all of a .GIFM's, or one for other models.
+    auto &ex = gifmodui::Experiments::instance();
+    ex.Reset();
+    if (QFileInfo(argv[1]).suffix().toLower() == "gifm")
     {
+        QString err;
+        if (!ex.Load(QFileInfo(argv[1]).absoluteFilePath(), argv[2], system, &err, QString::fromStdString(experiment)))
+            std::cerr << "experiments: " << err.toStdString() << "\n";
+        gifmodui::SetLegacySource(QFileInfo(argv[1]).absoluteFilePath(), ex.Current());
+    }
+    for (const auto &[op, st] : ops)
+    {
+        if (op == "--add-experiment")
+        {   std::cerr << "added " << ex.Add(system, st == "-" ? QString() : QString::fromStdString(st)).toStdString() << "\n"; continue; }
+        if (op == "--select-experiment")
+        {   if (!ex.Select(system, QString::fromStdString(st))) std::cerr << "no experiment " << st << "\n"; continue; }
+        if (op == "--remove-experiment")
+        {   if (!ex.Remove(system, QString::fromStdString(st))) std::cerr << "cannot remove " << st << "\n"; continue; }
         const size_t c = st.find(':'), e = st.find('=');
         const std::string obj = st.substr(0, c), q = st.substr(c + 1, e - c - 1), v = st.substr(e + 1);
-        Object *o = system->block(obj) ? (Object *)system->block(obj) : (Object *)system->link(obj);
+        if (obj == "system")
+        {   if (!system->SetSystemSettingsObjectProperties(q, v, false)) std::cerr << "could not set " << st << "\n"; continue; }
+        Object *o = system->object(obj);
         if (!o || !o->SetProperty(q, v, true, false)) std::cerr << "could not set " << st << "\n";
     }
     if (!savegifm.empty())
-    {
-        QStringList w; QString err;
-        const std::string orig = QFileInfo(argv[1]).suffix().toLower() == "gifm" ? QFileInfo(argv[1]).absoluteFilePath().toStdString() : std::string();
-        const bool ok = legacy::WriteGifm(system, QString::fromStdString(savegifm), QString::fromStdString(orig), argv[2],
-                                          QString::fromStdString(experiment), &w, &err);
-        for (const QString &x : w) std::cerr << "warning: " << x.toStdString() << "\n";
+    {   // as the app's Save: every experiment
+        QStringList notes; QString err;
+        const bool ok = gifmodui::SaveLegacy(system, QFileInfo(QString::fromStdString(savegifm)).absoluteFilePath(), argv[2], &notes, &err);
+        for (const QString &x : notes) std::cerr << x.toStdString() << "\n";
         std::cerr << (ok ? "saved " : "failed: " + err.toStdString() + " ") << savegifm << "\n";
         return ok ? 0 : 1;
     }
     if (!exportohq.empty())
     {   // same as the app's File > Export to OpenHydroQual
         QStringList notes; QString err;
-        const bool ok = gifmodui::ExportOhq(system, QFileInfo(QString::fromStdString(exportohq)).absoluteFilePath(), argv[2], &notes, &err);
+        QStringList written;
+        const bool ok = gifmodui::ExportOhqExperiments(system, QFileInfo(QString::fromStdString(exportohq)).absoluteFilePath(), argv[2], &notes, &err, &written);
+        for (const QString &w : written) std::cerr << "wrote " << w.toStdString() << "\n";
         std::cerr << (ok ? "exported " : "failed: " + err.toStdString() + " ") << exportohq << "\n";
         return ok ? 0 : 1;
     }

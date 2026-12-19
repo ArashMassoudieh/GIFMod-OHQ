@@ -1135,4 +1135,61 @@ bool WriteGifm(System *sys, const QString &path, const QString &original,
     return o.status() == QDataStream::Ok;
 }
 
+bool RestructureExperiments(const QString &source, const QString &path, const QStringList &experiments,
+                            const QMap<QString, QString> &copyFrom, QString *error)
+{
+    QString header;
+    Items items;
+    if (!ReadRaw(source, &header, &items))
+    {
+        if (error) *error = QObject::tr("cannot read %1").arg(source);
+        return false;
+    }
+    QStringList old;
+    for (const auto &it : items)
+        if (it.value("GUI").toString() == "Graphic Widget")
+            old = it.value("Experiments").toStringList();
+    if (old.isEmpty()) old << "experiment1";
+    for (auto &it : items)
+    {
+        if (it.value("GUI").toString() == "Graphic Widget")
+            it["Experiments"] = experiments;
+        if (!it.contains("Properties")) continue;
+        const PropEntries pe(it.value("Properties").toString());
+        PropEntries out(QString{});
+        // "All experiments" entries and those of experiments that stay.
+        for (const auto &[x, n, r] : pe.e)
+            if (x == "All experiments" || x == "Global" || experiments.contains(x))
+                out.e.append({x, n, r});
+        // New experiments start as a copy of another (GIFMod's "copy from
+        // current experiment"), or of the first experiment of the source.
+        for (const QString &x : experiments)
+        {
+            if (old.contains(x)) continue;
+            const QString from = copyFrom.value(x, old.first());
+            for (const auto &[y, n, r] : pe.e)
+                if (y == from) out.set(x, n, r);
+            // Values only held for all experiments are copied too.
+            for (const auto &[y, n, r] : pe.e)
+                if (y == "All experiments" || y == "Global")
+                {
+                    bool have = false;
+                    for (const auto &[z, m, q] : out.e) if (z == x && m == n) have = true;
+                    if (!have) out.set(x, n, r);
+                }
+        }
+        it["Properties"] = out.compact();
+    }
+    QFile f(path);
+    if (!f.open(QIODevice::WriteOnly))
+    {
+        if (error) *error = QObject::tr("cannot write %1").arg(path);
+        return false;
+    }
+    QDataStream o(&f);
+    o.setVersion(QDataStream::Qt_4_5);
+    o << (header.isEmpty() ? QString("GIFMod Data File version 1.3") : header) << items;
+    return o.status() == QDataStream::Ok;
+}
+
 } // namespace legacy

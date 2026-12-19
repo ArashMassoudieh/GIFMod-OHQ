@@ -7,6 +7,7 @@
 // expressions) is done by gifmodui::PrepareForRun when the model runs, so the
 // imported model stays editable. C++ port of tools/gifmod2ohq/gfm2ohq.py.
 #pragma once
+#include <QMap>
 
 #include <QJsonObject>
 #include <QString>
@@ -43,5 +44,11 @@ bool ToScript(const QJsonObject &model, const QString &modelDir, const QString &
 bool WriteGifm(System *sys, const QString &path, const QString &original,
                const QString &resourceDir, const QString &experiment,
                QStringList *warnings, QString *error);
+
+// Copies the .GIFM `source` to `path` with the experiment list replaced by
+// `experiments`: experiments not in the list lose their values, new ones get a
+// copy of the values of copyFrom[new] (default: the source's first experiment).
+bool RestructureExperiments(const QString &source, const QString &path, const QStringList &experiments,
+                            const QMap<QString, QString> &copyFrom, QString *error);
 
 }

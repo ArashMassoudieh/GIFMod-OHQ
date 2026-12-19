@@ -3,6 +3,7 @@
 #include "System.h"
 #include "gexpr.h"
 #include "legacy.h"
+#include "experiments.h"
 
 #include <QDir>
 #include <QFile>
@@ -387,24 +388,70 @@ QString LegacySource() { return g_legacySource; }
 bool SaveLegacy(System *sys, const QString &path, const QString &resourceDir,
                 QStringList *notes, QString *error)
 {
-    // Write to a temporary file first: the source may be the file being replaced.
-    const QString tmp = path + ".saving";
-    QStringList warnings;
+    // Every experiment is written in turn, each pass starting from the file the
+    // previous one wrote. Temporary files sit next to the target (relative file
+    // names in the model resolve from there) and replace it at the end.
+    Experiments &ex = Experiments::instance();
+    ex.Capture(sys);
+    QStringList warnings, temps;
+    auto cleanup = [&]() { for (const QString &t : temps) QFile::remove(t); };
     QString source = g_legacySource;
     if (!source.isEmpty() && !QFileInfo::exists(source)) source.clear();
-    if (!legacy::WriteGifm(sys, tmp, source, resourceDir, g_legacyExperiment, &warnings, error))
+    if (source.isEmpty()) source = QDir(resourceDir).absoluteFilePath("gifmod_template.GIFM");
+    const bool fresh = g_legacySource.isEmpty() || !QFileInfo::exists(g_legacySource);
+
+    QStringList sourceExps;
     {
-        QFile::remove(tmp);
-        return false;
+        QString err;
+        const QJsonObject m = legacy::ReadGifm(source, &err);
+        for (const QJsonValue &v : m["items"].toArray())
+            if (v.toObject()["GUI"].toString() == "Graphic Widget")
+                for (const QJsonValue &e : v.toObject()["Experiments"].toArray()) sourceExps << e.toString();
+        if (sourceExps.isEmpty()) sourceExps << "experiment1";
+    }
+    const QStringList names = ex.Names();
+    if (names != sourceExps)
+    {
+        const QString t = path + ".experiments.saving";
+        temps << t;
+        if (!legacy::RestructureExperiments(source, t, names, ex.NewExperiments(), error))
+        {
+            cleanup();
+            return false;
+        }
+        source = t;
+    }
+    for (int i = 0; i < names.size(); i++)
+    {
+        System copy(*sys);
+        if (const Snapshot *v = ex.Values(names[i])) ApplySnapshot(&copy, *v);
+        const QString t = path + QString(".%1.saving").arg(i);
+        temps << t;
+        // A model started in the app has no original: compare with GIFMod's defaults.
+        const QString orig = (fresh && source.endsWith("gifmod_template.GIFM")) ? QString() : source;
+        QStringList w;
+        if (!legacy::WriteGifm(&copy, t, orig, resourceDir, names[i], &w, error))
+        {
+            cleanup();
+            return false;
+        }
+        for (const QString &x : w)
+            warnings << (names.size() > 1 ? names[i] + ": " + x : x);
+        source = t;
     }
     QFile::remove(path);
-    if (!QFile::rename(tmp, path))
+    if (!QFile::copy(source, path))
     {
         if (error) *error = QObject::tr("cannot write %1").arg(path);
+        cleanup();
         return false;
     }
+    cleanup();
+    warnings.removeDuplicates();
     if (notes) for (const QString &w : warnings) *notes << QObject::tr("Save: %1").arg(w);
     g_legacySource = QFileInfo(path).absoluteFilePath();
+    g_legacyExperiment = names.first();
+    ex.MarkSaved();
     return true;
 }
 
@@ -621,5 +668,29 @@ bool gifmodui::ExportOhq(System *sys, const QString &path, const QString &resour
         return false;
     }
     of.write(lines.join('\n').toUtf8());
+    return true;
+}
+
+bool gifmodui::ExportOhqExperiments(System *sys, const QString &path, const QString &resourceDir,
+                                    QStringList *notes, QString *error, QStringList *written)
+{
+    Experiments &ex = Experiments::instance();
+    ex.Capture(sys);
+    const QStringList names = ex.Names();
+    if (names.size() < 2)
+    {
+        if (written) *written << path;
+        return ExportOhq(sys, path, resourceDir, notes, error);
+    }
+    // OpenHydroQual has no experiments: one model per experiment.
+    const QFileInfo fi(path);
+    for (const QString &e : names)
+    {
+        System copy(*sys);
+        if (const Snapshot *v = ex.Values(e)) ApplySnapshot(&copy, *v);
+        const QString p = fi.absoluteDir().absoluteFilePath(fi.completeBaseName() + "_" + e + ".ohq");
+        if (!ExportOhq(&copy, p, resourceDir, notes, error)) return false;
+        if (written) *written << p;
+    }
     return true;
 }
