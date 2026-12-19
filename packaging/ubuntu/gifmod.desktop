@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=GIFMod
+GenericName=Green Infrastructure Flexible Model
+Exec=/opt/GIFMod/GIFMod %f
+Icon=gifmod
+Type=Application
+Categories=Science;Education;
+Comment=Green infrastructure modeling on the OpenHydroQual engine
+Terminal=false

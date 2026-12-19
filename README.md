@@ -56,6 +56,7 @@ evapotranspiration (warned about on import).
 | `tools/legacy-harness/` | Headless driver for legacy GIFMod, to make reference runs |
 | `tools/gfm2json/` | Small reader that dumps a `.GIFM` file as JSON (for the Python converter) |
 | `tools/gifmod2ohq/` | The first, Python converter and the generator that bootstrapped `gifmod_components.json`. Superseded by `src/legacy.cpp`; see its README. |
+| `packaging/ubuntu/` | Ubuntu `.deb` build and release script, control template and desktop entry |
 | `tests/` | Checks against legacy GIFMod (see below) |
 
 ## Build (Linux)
@@ -75,6 +76,25 @@ qmake6 ../GIFMod.pro CONFIG+=release && make -j$(nproc)
 
 The build copies OHQ's resources and GIFMod's into `build/resources`. If you
 cloned without `--recurse-submodules`, run `git submodule update --init`.
+
+### Ubuntu package (.deb)
+
+`packaging/ubuntu/build_deb.sh VERSION` builds a portable release (no
+`-march=native`) in `build-deb/` and packages it as `gifmod_amd64.deb`, the
+same way OpenHydroQual's `build_OHQ_and_push.sh` makes
+`openhydroqual_amd64.deb`. It also needs `dpkg-dev`. The package installs to
+`/opt/GIFMod` (resources next to the executable), adds `/usr/bin/gifmod` and a
+desktop entry, and takes its library dependencies from `dpkg-shlibdeps`, so
+build it on the Ubuntu release it is meant for (24.04).
+
+```
+packaging/ubuntu/build_deb.sh 2.0.0            # build gifmod_amd64.deb
+packaging/ubuntu/build_deb.sh 2.0.0 --upload   # also upload to GitHub release v2.0.0 (gh)
+sudo apt install ./gifmod_amd64.deb
+```
+
+`GITHUB_REPO` picks the repository the release goes to (default
+`ArashMassoudieh/GIFMod-OHQ`).
 
 The command-line runner and the expression test (needed only for the tests):
 

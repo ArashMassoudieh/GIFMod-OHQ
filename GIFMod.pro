@@ -29,6 +29,11 @@ INCLUDEPATH += $$PWD/src $$OHQ
 TARGET = GIFMod
 DEFINES += GIFMOD_APP
 
+# For packages that run on other machines (packaging/ubuntu/build_deb.sh
+# passes CONFIG+=portable): OpenHydroQual's .pro tunes for the build machine's
+# CPU, which can crash with "illegal instruction" on older CPUs.
+portable: QMAKE_CXXFLAGS -= -march=native
+
 # GIFMod keeps its resources next to the executable (see src/gifmod_paths.h),
 # merged from OpenHydroQual's resources and GIFMod's own.
 gcc|clang: QMAKE_CXXFLAGS += -include $$PWD/src/gifmod_paths.h
