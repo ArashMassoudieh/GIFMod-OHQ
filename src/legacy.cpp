@@ -4,6 +4,7 @@
 #include "gexpr.h"
 
 #include <QDataStream>
+#include <QDate>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -478,6 +479,32 @@ QString ConvertSeries(const QString &path, const QString &outDir, const QString 
         for (const QStringList &r : rows)
             if (r.size() > 2 * k + 1 && !r[2 * k].isEmpty() && !r[2 * k + 1].isEmpty())
                 ts << r[2 * k] << "," << r[2 * k + 1] << "\n";
+    }
+    return out;
+}
+
+// A by-day-of-year series (GIFMod's FAO-56 crop coefficient) laid out over the
+// Excel-date years from t0 to t1.
+QString DayOfYearSeries(const QString &path, const QString &outDir, double t0, double t1, QStringList *warnings)
+{
+    const QString two = ConvertSeries(path, outDir, QString(), "", warnings);
+    QFile f(two);
+    QList<QPair<double, double>> doy;
+    if (f.open(QIODevice::ReadOnly))
+        for (const QString &line : QString::fromLatin1(f.readAll()).split('\n'))
+        {
+            const QStringList p = line.split(',');
+            if (p.size() >= 2) doy << qMakePair(ToFloat(p[0]), ToFloat(p[1]));
+        }
+    const QString out = QDir(outDir).absoluteFilePath("gifmod_fao56_" + QFileInfo(path).completeBaseName() + ".csv");
+    QFile o(out);
+    if (doy.isEmpty() || !o.open(QIODevice::WriteOnly | QIODevice::Text)) return two;
+    QTextStream ts(&o);
+    const QDate base(1899, 12, 30);   // Excel serial date 0
+    for (int y = base.addDays(qint64(std::floor(t0))).year() - 1; y <= base.addDays(qint64(std::ceil(t1))).year() + 1; y++)
+    {
+        const double jan1 = base.daysTo(QDate(y, 1, 1));
+        for (const auto &[d, v] : doy) ts << Num(jan1 + d - 1) << "," << Num(v) << "\n";
     }
     return out;
 }
@@ -1251,6 +1278,7 @@ bool ToScript(const QJsonObject &model, const QString &modelDir, const QString &
     out->wqCompartments = wq.compartments;
     auto ent = [&](const QString &n) -> const GObject * { auto i = ents.find(n); return i == ents.end() ? nullptr : &i->second; };
     const GObject *proj = ent("Project settings"), *solver = ent("Solver settings"), *climate = ent("Climate settings");
+    const double t0 = proj ? proj->fval("time_min") : 0, t1 = proj ? proj->fval("time_max") : 1;
     QStringList L;
     L << "loadtemplate; filename = main_components.json"
       << "addtemplate; filename = gifmod_components.json";
@@ -1289,7 +1317,15 @@ bool ToScript(const QJsonObject &model, const QString &modelDir, const QString &
         if (!e) { warn << QObject::tr("evapotranspiration model %1 not found").arg(name); continue; }
         const QString sub = e->sub.toLower();
         const QMap<QString, QString> types = {{"penman", "GIFMod_ET_Penman"}, {"priestley-taylor", "GIFMod_ET_Priestley_Taylor"},
-                                              {"aerodynamic", "GIFMod_ET_Aerodynamic"}, {"time series", "GIFMod_ET_Time_Series"}};
+                                              {"aerodynamic", "GIFMod_ET_Aerodynamic"}, {"time series", "GIFMod_ET_Time_Series"},
+                                              {"transpiration based on moisture content", "GIFMod_ET_Transpiration_Moisture"},
+                                              {"transpiration based on matric potential", "GIFMod_ET_Transpiration_Suction"},
+                                              {"fao-56", "GIFMod_ET_FAO_56"}};
+        if (sub == "transpiration based on matric potential")
+            warn << QObject::tr("evapotranspiration model %1: legacy GIFMod misspells this model's name and computes no "
+                                "transpiration for it; this app computes it, so results differ").arg(name);
+        if (YesNo(e->val("uptake_constituents")) && sub != "time series")
+            warn << QObject::tr("evapotranspiration model %1: constituent uptake is not translated yet").arg(name);
         if (!types.contains(sub)) { warn << QObject::tr("evapotranspiration model %1 (%2) is not translated yet").arg(name, e->sub); continue; }
         const QString t = types[sub];
         QStringList kv = {"type=" + t, "name=" + Clean(name)};
@@ -1310,6 +1346,21 @@ bool ToScript(const QJsonObject &model, const QString &modelDir, const QString &
                << "coefficient_light=" + Num(e->fval("coefficient_light"));
             const QString psy = e->val("psychrometric_constant");
             kv << "psychrometric_constant=" + Num(psy.isEmpty() ? 66.0 : ToFloat(psy));
+            if (t != "GIFMod_ET_Penman" && t != "GIFMod_ET_Priestley_Taylor" && t != "GIFMod_ET_Aerodynamic")
+            {
+                const bool suction = t == "GIFMod_ET_Transpiration_Suction";
+                kv << "wilting_point=" + Num(e->fval(suction ? "wilting_point_matric_potential" : "wilting_point_water_content"));
+                const QString fc = e->val(suction || t == "GIFMod_ET_FAO_56" ? "field_capacity_matric_potential" : "field_capacity_moisture");
+                kv << "field_capacity=" + Num(fc.trimmed().isEmpty() ? 1.0 : ToFloat(fc));
+            }
+            if (t == "GIFMod_ET_FAO_56")
+            {   // GIFMod reads the crop coefficient by day of year; spread it over
+                // every year of the simulation.
+                const QString kc = e->val("fao_56_kc_coefficient").trimmed();
+                if (kc.isEmpty()) warn << QObject::tr("evapotranspiration model %1: no FAO-56 crop coefficient file; 0 is used").arg(name);
+                kv << "crop_coefficient=" + (kc.isEmpty() ? ConstantSeries(outDir, "fao56_kc", 0)
+                                                         : DayOfYearSeries(Resolve(kc, modelDir), outDir, t0, t1, &warn));
+            }
         }
         L << "create source;" + kv.join(',');
         createdEt.insert(name);

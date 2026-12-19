@@ -733,6 +733,13 @@
    "ask_user": "false",
    "includeinoutput": "false",
    "description": "Largest |Q|/A over the block's connectors (GIFMod's block velocity)"
+  },
+  "et_moisture": {
+   "type": "expression",
+   "description": "Moisture seen by evapotranspiration (GIFMod f[10])",
+   "expression": "Storage/volume",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Pond": {
@@ -1002,6 +1009,13 @@
    "ask_user": "false",
    "includeinoutput": "false",
    "description": "Largest |Q|/A over the block's connectors (GIFMod's block velocity)"
+  },
+  "et_moisture": {
+   "type": "expression",
+   "description": "Moisture seen by evapotranspiration (GIFMod f[10])",
+   "expression": "_max(Storage;0)/(_max(Storage;0)+(0.00001*area))",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Storage": {
@@ -1263,6 +1277,13 @@
    "ask_user": "false",
    "includeinoutput": "false",
    "description": "Largest |Q|/A over the block's connectors (GIFMod's block velocity)"
+  },
+  "et_moisture": {
+   "type": "expression",
+   "description": "Moisture seen by evapotranspiration (GIFMod f[10])",
+   "expression": "_max(Storage;0)/(_max(Storage;0)+(0.00001*area))",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment": {
@@ -1532,6 +1553,13 @@
    "ask_user": "false",
    "includeinoutput": "false",
    "description": "Largest |Q|/A over the block's connectors (GIFMod's block velocity)"
+  },
+  "et_moisture": {
+   "type": "expression",
+   "description": "Moisture seen by evapotranspiration (GIFMod f[10])",
+   "expression": "_max(Storage;0)/(_max(Storage;0)+(0.00001*area))",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Darcy": {
@@ -1793,6 +1821,13 @@
    "ask_user": "false",
    "includeinoutput": "false",
    "description": "Largest |Q|/A over the block's connectors (GIFMod's block velocity)"
+  },
+  "et_moisture": {
+   "type": "expression",
+   "description": "Moisture seen by evapotranspiration (GIFMod f[10])",
+   "expression": "Storage/volume",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Stream": {
@@ -2062,6 +2097,13 @@
    "ask_user": "false",
    "includeinoutput": "false",
    "description": "Largest |Q|/A over the block's connectors (GIFMod's block velocity)"
+  },
+  "et_moisture": {
+   "type": "expression",
+   "description": "Moisture seen by evapotranspiration (GIFMod f[10])",
+   "expression": "_max(Storage;0)/(_max(Storage;0)+(0.00001*area))",
+   "ask_user": "false",
+   "includeinoutput": "false"
   }
  },
  "GIFMod_Catchment_Catchment": {
@@ -12082,6 +12124,424 @@
    "default": "0",
    "delegate": "ValueBox",
    "estimate": "true"
+  }
+ },
+ "GIFMod_ET_Transpiration_Moisture": {
+  "type": "source",
+  "typecategory": "Evapotranspiration",
+  "description": "GIFMod transpiration based on moisture content. The moisture stress factor is applied through the coefficient when the GIFMod app runs or exports the model.",
+  "icon": {
+   "filename": "GIFMod_ET.png"
+  },
+  "temperature": {
+   "type": "timeseries",
+   "description": "Air temperature (C); GIFMod uses 20 C without a file",
+   "ask_user": "true",
+   "delegate": "Browser",
+   "includeinoutput": "true"
+  },
+  "solar_radiation": {
+   "type": "timeseries",
+   "description": "Solar radiation (W/m^2)",
+   "ask_user": "true",
+   "delegate": "Browser",
+   "includeinoutput": "true"
+  },
+  "wind": {
+   "type": "timeseries",
+   "description": "Wind speed (m/s)",
+   "ask_user": "true",
+   "delegate": "Browser",
+   "includeinoutput": "true"
+  },
+  "humidity": {
+   "type": "timeseries",
+   "description": "Relative humidity (fraction)",
+   "ask_user": "true",
+   "delegate": "Browser",
+   "includeinoutput": "true"
+  },
+  "e_s": {
+   "type": "expression",
+   "description": "Saturated vapor pressure (Pa)",
+   "expression": "611*_exp(17.27*temperature/(237.3+temperature))",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "Delta": {
+   "type": "expression",
+   "description": "Slope of the vapor pressure curve",
+   "expression": "4098*e_s/((237.3+temperature)^2)",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "l_v": {
+   "type": "expression",
+   "description": "Latent heat of evaporation",
+   "expression": "2501000-(2370*temperature)",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "Er": {
+   "type": "expression",
+   "description": "Radiation term",
+   "expression": "solar_radiation/(1000*l_v)",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "Ea": {
+   "type": "expression",
+   "description": "Aerodynamic term",
+   "expression": "0.0000000000152279*wind*e_s*(1-humidity)*coefficient_wind",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "coefficient": {
+   "type": "expression",
+   "description": "Block area",
+   "expression": "area",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "coefficient_wind": {
+   "type": "value",
+   "description": "Wind coefficient",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "ValueBox",
+   "default": "0",
+   "estimate": "true"
+  },
+  "coefficient_light": {
+   "type": "value",
+   "description": "Solar-radiation coefficient",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "ValueBox",
+   "default": "0",
+   "estimate": "true"
+  },
+  "psychrometric_constant": {
+   "type": "value",
+   "description": "Psychrometric constant (Pa/C)",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "UnitBox",
+   "unit": "Pa/~degreeC",
+   "default": "66",
+   "estimate": "true"
+  },
+  "name": {
+   "description": "Name",
+   "type": "string",
+   "ask_user": "true",
+   "delegate": "String"
+  },
+  "rate": {
+   "type": "expression",
+   "description": "Rate per unit area (m/day, negative = loss)",
+   "expression": "0-(coefficient_wind*wind*(1-humidity)*e_s)",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "wilting_point": {
+   "type": "value",
+   "description": "Wilting point water content",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "ValueBox",
+   "default": "0",
+   "estimate": "true"
+  },
+  "field_capacity": {
+   "type": "value",
+   "description": "Field capacity moisture content",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "ValueBox",
+   "default": "1",
+   "estimate": "true"
+  }
+ },
+ "GIFMod_ET_Transpiration_Suction": {
+  "type": "source",
+  "typecategory": "Evapotranspiration",
+  "description": "GIFMod transpiration based on matric potential. The moisture stress factor is applied through the coefficient when the GIFMod app runs or exports the model.",
+  "icon": {
+   "filename": "GIFMod_ET.png"
+  },
+  "temperature": {
+   "type": "timeseries",
+   "description": "Air temperature (C); GIFMod uses 20 C without a file",
+   "ask_user": "true",
+   "delegate": "Browser",
+   "includeinoutput": "true"
+  },
+  "solar_radiation": {
+   "type": "timeseries",
+   "description": "Solar radiation (W/m^2)",
+   "ask_user": "true",
+   "delegate": "Browser",
+   "includeinoutput": "true"
+  },
+  "wind": {
+   "type": "timeseries",
+   "description": "Wind speed (m/s)",
+   "ask_user": "true",
+   "delegate": "Browser",
+   "includeinoutput": "true"
+  },
+  "humidity": {
+   "type": "timeseries",
+   "description": "Relative humidity (fraction)",
+   "ask_user": "true",
+   "delegate": "Browser",
+   "includeinoutput": "true"
+  },
+  "e_s": {
+   "type": "expression",
+   "description": "Saturated vapor pressure (Pa)",
+   "expression": "611*_exp(17.27*temperature/(237.3+temperature))",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "Delta": {
+   "type": "expression",
+   "description": "Slope of the vapor pressure curve",
+   "expression": "4098*e_s/((237.3+temperature)^2)",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "l_v": {
+   "type": "expression",
+   "description": "Latent heat of evaporation",
+   "expression": "2501000-(2370*temperature)",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "Er": {
+   "type": "expression",
+   "description": "Radiation term",
+   "expression": "solar_radiation/(1000*l_v)",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "Ea": {
+   "type": "expression",
+   "description": "Aerodynamic term",
+   "expression": "0.0000000000152279*wind*e_s*(1-humidity)*coefficient_wind",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "coefficient": {
+   "type": "expression",
+   "description": "Block area",
+   "expression": "area",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "coefficient_wind": {
+   "type": "value",
+   "description": "Wind coefficient",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "ValueBox",
+   "default": "0",
+   "estimate": "true"
+  },
+  "coefficient_light": {
+   "type": "value",
+   "description": "Solar-radiation coefficient",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "ValueBox",
+   "default": "0",
+   "estimate": "true"
+  },
+  "psychrometric_constant": {
+   "type": "value",
+   "description": "Psychrometric constant (Pa/C)",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "UnitBox",
+   "unit": "Pa/~degreeC",
+   "default": "66",
+   "estimate": "true"
+  },
+  "name": {
+   "description": "Name",
+   "type": "string",
+   "ask_user": "true",
+   "delegate": "String"
+  },
+  "rate": {
+   "type": "expression",
+   "description": "Rate per unit area (m/day, negative = loss)",
+   "expression": "0-(coefficient_wind*wind*(1-humidity)*e_s)",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "wilting_point": {
+   "type": "value",
+   "description": "Wilting point matric potential",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "ValueBox",
+   "default": "0",
+   "estimate": "true"
+  },
+  "field_capacity": {
+   "type": "value",
+   "description": "Field capacity matric potential",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "ValueBox",
+   "default": "1",
+   "estimate": "true"
+  }
+ },
+ "GIFMod_ET_FAO_56": {
+  "type": "source",
+  "typecategory": "Evapotranspiration",
+  "description": "GIFMod FAO-56 evapotranspiration. The moisture stress factor is applied through the coefficient when the GIFMod app runs or exports the model.",
+  "icon": {
+   "filename": "GIFMod_ET.png"
+  },
+  "temperature": {
+   "type": "timeseries",
+   "description": "Air temperature (C); GIFMod uses 20 C without a file",
+   "ask_user": "true",
+   "delegate": "Browser",
+   "includeinoutput": "true"
+  },
+  "solar_radiation": {
+   "type": "timeseries",
+   "description": "Solar radiation (W/m^2)",
+   "ask_user": "true",
+   "delegate": "Browser",
+   "includeinoutput": "true"
+  },
+  "wind": {
+   "type": "timeseries",
+   "description": "Wind speed (m/s)",
+   "ask_user": "true",
+   "delegate": "Browser",
+   "includeinoutput": "true"
+  },
+  "humidity": {
+   "type": "timeseries",
+   "description": "Relative humidity (fraction)",
+   "ask_user": "true",
+   "delegate": "Browser",
+   "includeinoutput": "true"
+  },
+  "e_s": {
+   "type": "expression",
+   "description": "Saturated vapor pressure (Pa)",
+   "expression": "611*_exp(17.27*temperature/(237.3+temperature))",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "Delta": {
+   "type": "expression",
+   "description": "Slope of the vapor pressure curve",
+   "expression": "4098*e_s/((237.3+temperature)^2)",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "l_v": {
+   "type": "expression",
+   "description": "Latent heat of evaporation",
+   "expression": "2501000-(2370*temperature)",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "Er": {
+   "type": "expression",
+   "description": "Radiation term",
+   "expression": "solar_radiation/(1000*l_v)",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "Ea": {
+   "type": "expression",
+   "description": "Aerodynamic term",
+   "expression": "0.0000000000152279*wind*e_s*(1-humidity)*coefficient_wind",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "coefficient": {
+   "type": "expression",
+   "description": "Block area",
+   "expression": "area",
+   "ask_user": "false",
+   "includeinoutput": "false"
+  },
+  "coefficient_wind": {
+   "type": "value",
+   "description": "Wind coefficient",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "ValueBox",
+   "default": "0",
+   "estimate": "true"
+  },
+  "coefficient_light": {
+   "type": "value",
+   "description": "Solar-radiation coefficient",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "ValueBox",
+   "default": "0",
+   "estimate": "true"
+  },
+  "psychrometric_constant": {
+   "type": "value",
+   "description": "Psychrometric constant (Pa/C)",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "UnitBox",
+   "unit": "Pa/~degreeC",
+   "default": "66",
+   "estimate": "true"
+  },
+  "name": {
+   "description": "Name",
+   "type": "string",
+   "ask_user": "true",
+   "delegate": "String"
+  },
+  "rate": {
+   "type": "expression",
+   "description": "Rate per unit area (m/day, negative = loss)",
+   "expression": "0-((((coefficient_light*Delta)/(Delta+psychrometric_constant))*Er)+((psychrometric_constant/(psychrometric_constant+Delta))*Ea))*crop_coefficient*86400",
+   "ask_user": "false",
+   "includeinoutput": "true"
+  },
+  "wilting_point": {
+   "type": "value",
+   "description": "Wilting point water content",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "ValueBox",
+   "default": "0",
+   "estimate": "true"
+  },
+  "field_capacity": {
+   "type": "value",
+   "description": "Field capacity moisture content",
+   "ask_user": "true",
+   "includeinoutput": "false",
+   "delegate": "ValueBox",
+   "default": "1",
+   "estimate": "true"
+  },
+  "crop_coefficient": {
+   "type": "timeseries",
+   "description": "FAO-56 single crop coefficient (by date)",
+   "ask_user": "true",
+   "delegate": "Browser",
+   "includeinoutput": "true"
   }
  },
  "GIFMod_Observation": {

@@ -1,0 +1,16 @@
+[
+ {
+  "find": {
+   "GUI": "Entity",
+   "Type": "Evapotranspiration"
+  },
+  "set": {
+   "SubType": "Transpiration Based on moisture content"
+  },
+  "props": {
+   "wilting_point_water_content": "0.1",
+   "field_capacity_moisture": "0.35",
+   "coefficient": "0.00002"
+  }
+ }
+]

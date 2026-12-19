@@ -14,7 +14,12 @@ GOLDEN=${GOLDEN:-/root/work/golden}
 d=$(cd "$1" && pwd)
 base=${2:-$GOLDEN/$(cat $d/base 2>/dev/null)/run/model.GIFM}
 cd $d
-if [ -f patch.json ]; then $OHQ_RUN --patch-gifm $base patch.json $PWD/model.GIFM $RES || exit 1; fi
+# "@CASE@" in patch.json stands for this case folder (legacy GIFMod needs
+# absolute paths for data files such as a crop-coefficient series).
+if [ -f patch.json ]; then
+  sed "s#@CASE@#$d#g" patch.json > patch.resolved.json
+  $OHQ_RUN --patch-gifm $base patch.resolved.json $PWD/model.GIFM $RES || exit 1
+fi
 rm -rf legacy; mkdir -p legacy
 (cd "$(dirname "$(command -v $LEGACY)")" && timeout 1800 $LEGACY --model $d/model.GIFM --out $d/legacy > $d/legacy.log 2>&1)
 timeout 1800 $OHQ_RUN $d/model.GIFM $RES $RES/settings.json > run.log 2>&1

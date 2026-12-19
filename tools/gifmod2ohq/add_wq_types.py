@@ -248,6 +248,49 @@ def main():
         {"coefficient_value": ("Coefficient", "0"), "saturation": ("Saturation", "0"),
          "velocity_exponent": ("Velocity exponent", "0"), "depth_exponent": ("Depth exponent", "0")})
 
+    # More evapotranspiration models (GIFMod Evaporation.cpp), built on the
+    # Penman type's climate terms. Rates are per unit area, negative = loss.
+    pen = d["GIFMod_ET_Penman"]
+    def et(desc, rate, extra):
+        t = copy.deepcopy(pen)
+        t["description"] = desc
+        t["rate"]["expression"] = rate
+        for k, (label, default) in extra.items():
+            t[k] = {"type": "value", "description": label, "ask_user": "true", "includeinoutput": "false",
+                    "delegate": "ValueBox", "default": default, "estimate": "true"}
+        return t
+    # The soil-moisture stress factor depends on the receiving block, but OHQ
+    # evaluates only a source's "coefficient" in the receiving block's context.
+    # So the rate here is the unstressed rate and the app's run preparation
+    # (gifmodui.cpp, PrepareForRun) writes
+    #   coefficient = area*_max(_min((et_moisture-wilting_point)/(field_capacity-wilting_point);1);0)
+    # with this source's numbers filled in (head instead of et_moisture for the
+    # suction model). et_moisture is GIFMod's f[10]: S/V for soil and Darcy
+    # blocks, S/(S+1e-5*A) for the others.
+    transp = "coefficient_wind*wind*(1-humidity)*e_s"
+    stress_note = " The moisture stress factor is applied through the coefficient when the GIFMod app runs or exports the model."
+    d["GIFMod_ET_Transpiration_Moisture"] = et(
+        "GIFMod transpiration based on moisture content." + stress_note, "0-(%s)" % transp,
+        {"wilting_point": ("Wilting point water content", "0"), "field_capacity": ("Field capacity moisture content", "1")})
+    d["GIFMod_ET_Transpiration_Suction"] = et(
+        "GIFMod transpiration based on matric potential." + stress_note, "0-(%s)" % transp,
+        {"wilting_point": ("Wilting point matric potential", "0"), "field_capacity": ("Field capacity matric potential", "1")})
+    fao = et("GIFMod FAO-56 evapotranspiration." + stress_note,
+             "0-((((coefficient_light*Delta)/(Delta+psychrometric_constant))*Er)"
+             "+((psychrometric_constant/(psychrometric_constant+Delta))*Ea))*crop_coefficient*86400",
+             {"wilting_point": ("Wilting point water content", "0"), "field_capacity": ("Field capacity moisture content", "1")})
+    fao["crop_coefficient"] = {"type": "timeseries", "description": "FAO-56 single crop coefficient (by date)",
+                               "ask_user": "true", "delegate": "Browser", "includeinoutput": "true"}
+    d["GIFMod_ET_FAO_56"] = fao
+    for bt in ("Soil", "Darcy", "Pond", "Storage", "Catchment", "Stream", "Plant"):
+        t = d.get("GIFMod_" + bt)
+        if not t or "Storage" not in t:
+            continue
+        expr = "Storage/volume" if bt in ("Soil", "Darcy") else \
+            "_max(Storage;0)/(_max(Storage;0)+(0.00001*area))"
+        t["et_moisture"] = {"type": "expression", "description": "Moisture seen by evapotranspiration (GIFMod f[10])",
+                            "expression": expr, "ask_user": "false", "includeinoutput": "false"}
+
     # Inverse modeling: OHQ's Observation, tagged with the GIFMod experiment
     # whose run it is compared with.
     main = json.loads((PATH.parent.parent / "external/OpenHydroQual/resources/main_components.json").read_text())

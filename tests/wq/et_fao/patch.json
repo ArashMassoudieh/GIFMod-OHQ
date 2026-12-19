@@ -1,0 +1,18 @@
+[
+ {
+  "find": {
+   "GUI": "Entity",
+   "Type": "Evapotranspiration"
+  },
+  "set": {
+   "SubType": "FAO-56"
+  },
+  "props": {
+   "fao_56_kc_coefficient": "@CASE@/kc.txt",
+   "wilting_point_water_content": "0.1",
+   "field_capacity_matric_potential": "0.35",
+   "coefficient": "1",
+   "coefficient_light": "1"
+  }
+ }
+]

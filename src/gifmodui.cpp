@@ -620,6 +620,52 @@ void PrepareWaterQuality(System *sys, QStringList &notes)
     }
 }
 
+// GIFMod's soil-moisture stress for transpiration and FAO-56 ET
+// (Evaporation.cpp: _max(_min((f[10]-wp)/(fc-wp):1):0)). It depends on the
+// receiving block, and OHQ evaluates only a source's coefficient in that
+// block's context, so the stress goes into the coefficient with this
+// source's wilting point and field capacity written in as numbers.
+string Literal(double v)
+{
+    std::ostringstream os;
+    os << std::fixed;
+    os.precision(12);
+    os << std::fabs(v);
+    string t = os.str();
+    while (!t.empty() && t.back() == '0') t.pop_back();
+    if (!t.empty() && t.back() == '.') t.pop_back();
+    if (t.empty()) t = "0";
+    return v < 0 ? "(0-" + t + ")" : t;
+}
+
+void PrepareEvapotranspiration(System *sys, QStringList &notes)
+{
+    for (unsigned int i = 0; i < sys->SourcesCount(); i++)
+    {
+        Source *s = sys->source(i);
+        const string t = s->GetType();
+        string moisture;
+        if (t == "GIFMod_ET_Transpiration_Moisture" || t == "GIFMod_ET_FAO_56")
+            moisture = "et_moisture";
+        else if (t == "GIFMod_ET_Transpiration_Suction")
+            moisture = "head";
+        else
+            continue;
+        const double wp = Val(s, "wilting_point");
+        const double fc = Val(s, "field_capacity");
+        if (fc == wp)
+        {
+            notes << QString("%1: field capacity equals wilting point, moisture stress left out")
+                         .arg(QString::fromStdString(s->GetName()));
+            continue;
+        }
+        const string expr = "area*_max(_min((" + moisture + "-" + Literal(wp) + ")*" + Literal(1.0 / (fc - wp))
+                            + ";1);0)";
+        if (!SetExpressionOf(s, "coefficient", expr))
+            notes << QString("%1: could not set the moisture stress").arg(QString::fromStdString(s->GetName()));
+    }
+}
+
 QStringList PrepareForRun(System *sys)
 {
     QStringList notes;
@@ -705,6 +751,7 @@ QStringList PrepareForRun(System *sys)
         const QString n = ApplyLinkFormula(l, a, b);
         if (!n.isEmpty()) notes << n;
     }
+    PrepareEvapotranspiration(sys, notes);
     PrepareWaterQuality(sys, notes);
     return notes;
 }
@@ -821,9 +868,26 @@ bool gifmodui::ExportOhq(System *sys, const QString &path, const QString &resour
     QFile::remove(QString::fromStdString(tmp));
     static const QRegularExpression nameRe("(?:^|[;,])\\s*name\\s*=\\s*([^,;]+)");
     static const QRegularExpression typeRe("([;,]\\s*type\\s*=\\s*)([^,;]+)");
+    // Data files the script names relative to the model's folder (the series
+    // the importer converts, e.g. gifmod_*.csv) are copied next to the export.
+    const QDir modelDir(QString::fromStdString(sys->GetWorkingFolder()));
+    static const QRegularExpression valueRe("[;,]\\s*[A-Za-z_][A-Za-z0-9_:]*\\s*=\\s*([^,;]+)");
+    for (const QString &line : lines)
+    {
+        if (!line.startsWith("create ")) continue;
+        for (auto it = valueRe.globalMatch(line); it.hasNext();)
+        {
+            const QString v = it.next().captured(1).trimmed();
+            if (QDir::isAbsolutePath(v) || !v.contains('.')) continue;
+            const QString from = modelDir.absoluteFilePath(v), to = dir.absoluteFilePath(v);
+            if (QFileInfo(from).isFile() && !QFileInfo::exists(to) && from != to)
+                QFile::copy(from, to);
+        }
+    }
     for (QString &line : lines)
     {
-        if (!line.startsWith("create block;") && !line.startsWith("create link;")) continue;
+        if (!line.startsWith("create block;") && !line.startsWith("create link;")
+            && !line.startsWith("create source;")) continue;
         const auto m = nameRe.match(line);
         if (!m.hasMatch()) continue;
         auto ot = objectType.find(m.captured(1).trimmed().toStdString());
